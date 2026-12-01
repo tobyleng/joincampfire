@@ -73,11 +73,13 @@ main{position:relative;z-index:1}
 @media (hover:hover) and (pointer:fine){ .btn:hover{background:var(--log)} }
 
 /* ---------- top: the logo, what we do, one action ---------- */
-main{flex:1;display:flex;flex-direction:column;justify-content:center;gap:clamp(24px,5vh,64px);padding-block:clamp(20px,4vh,48px) clamp(12px,2vh,24px)}
-.hero{display:grid;place-items:center;text-align:center}
-.hero-inner{display:grid;justify-items:center;gap:clamp(20px,3.6vh,36px)}
+main{flex:1;display:flex;flex-direction:column;gap:clamp(24px,4vh,48px);padding-block:clamp(20px,4vh,48px) clamp(20px,4vh,44px)}
+/* the hero fills everything above the team, so the logo and button own the top and the founders settle near the bottom */
+.hero{flex:1;display:grid;place-items:center;text-align:center}
+.hero-inner{display:grid;justify-items:center;gap:clamp(24px,4.4vh,44px)}
 .hero h1{margin:0}
-.hero h1 img{width:clamp(260px,min(62vw,72vh),820px);height:auto}
+.hero h1 img{width:clamp(280px,min(72vw,88vh),980px);height:auto}
+.hero .btn{font-size:clamp(1.25rem,1.1rem + .5vw,1.5rem);padding:.7em 1.4em;border-radius:14px}
 
 /* ---------- team ---------- */
 .team{padding-block:0}
@@ -99,12 +101,18 @@ main{flex:1;display:flex;flex-direction:column;justify-content:center;gap:clamp(
 @media (pointer:coarse){ .chip::before{content:"";position:absolute;inset:50% auto auto 50%;width:max(100%,44px);height:max(100%,44px);translate:-50% -50%} }
 
 
-/* ---------- brands: names only, in the logo's orange, standing still ---------- */
+/* ---------- brands: each company's own wordmark, recoloured to the logo orange, standing still ---------- */
 .brands{position:relative;z-index:1;display:grid;justify-items:center;gap:10px;text-align:center;padding-block:8px 4px}
+.brands .wrap{display:grid;justify-items:center;gap:clamp(10px,1.6vh,14px)}
 .brands h2{font:600 clamp(1rem,1.6vw,1.125rem)/1.3 var(--display);letter-spacing:-.01em;color:var(--ink)}
-.brands ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 32px;max-width:52rem}
-/* a darker shade of the logo orange so the names read on the warm bottom of the page (about 4:1) */
-.brands li{font:600 clamp(1.0625rem,1.8vw,1.25rem)/1.4 var(--display);letter-spacing:-.01em;color:#B5421A;white-space:nowrap}
+.brands ul{--bh:clamp(20px,2.6vh,26px);list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 40px;max-width:56rem}
+/* the wordmarks are filled with a darker shade of the logo orange so they read on the warm bottom of the page */
+.brands li{display:flex;align-items:center}
+.brands li img{display:block;height:var(--bh);width:auto}
+/* Ditto's file is cropped tight to its letters, the others carry an icon or padding, so it runs smaller to match */
+.brands li img.b-ditto{height:calc(var(--bh) * .74)}
+.brands li img.b-unstuck{height:calc(var(--bh) * 1.12)}
+.brands li img.b-phantom{height:calc(var(--bh) * .94)}
 .foot{position:relative;z-index:1;padding-block:8px 16px;text-align:center;font:400 .8125rem/1.4 var(--body);color:var(--ash)}
 
 /* ---------- work with us: an in-page form in a modal ---------- */
@@ -169,12 +177,12 @@ textarea.input{min-height:112px;resize:vertical}
 }
 
 @media (max-width:860px){
-  .brands ul{gap:4px 20px;max-width:17rem}
+  .brands ul{--bh:20px;gap:12px 24px;max-width:22rem}
   .founders{--ph:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:520px;margin-inline:auto}
   .founder{gap:10px}
   .links{width:auto;max-width:100%}
   .founder h3{font-size:clamp(1.2rem,5vw,1.6rem)}
-  .hero h1 img{width:min(82vw,420px)}
+  .hero h1 img{width:min(88vw,460px)}
 }
 @media (max-width:760px){
   :root{--gutter:20px}
@@ -233,11 +241,11 @@ textarea.input{min-height:112px;resize:vertical}
     <div class="wrap">
       <h2 id="brands-title">300 million+ views generated</h2>
       <ul aria-label="Brands we've worked with">
-        <li>Turbo AI</li>
-        <li>Unstuck AI</li>
-        <li>Phantom</li>
-        <li>Playad</li>
-        <li>Ditto</li>
+        <li><img src="assets/brand-turbo.svg" alt="Turbo AI" width="114" height="22"></li>
+        <li><img class="b-unstuck" src="assets/brand-unstuck.svg" alt="Unstuck AI" width="117" height="34"></li>
+        <li><img class="b-phantom" src="assets/brand-phantom.svg" alt="Phantom" width="152" height="30"></li>
+        <li><img src="assets/brand-playad.svg" alt="Playad" width="92" height="25"></li>
+        <li><img class="b-ditto" src="assets/brand-ditto.png" alt="Ditto" width="494" height="168"></li>
       </ul>
     </div>
   </section>
