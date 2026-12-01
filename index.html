@@ -77,7 +77,11 @@ main{flex:1 0 auto;height:100svh;display:grid;grid-template-rows:1fr auto 1fr;ju
 .logo{display:grid;align-items:end;justify-items:center;width:100%;margin:0;padding:clamp(16px,3vh,32px) 0 clamp(14px,2.6vh,28px)}
 .logo img{width:clamp(280px,min(86vw,134vh - 200px),1240px);height:auto}
 .cta .btn{font-size:clamp(1.25rem,1.1rem + .5vw,1.5rem);padding:.7em 1.4em;border-radius:14px}
-.lower{display:flex;flex-direction:column;width:100%}
+/* the button sits a nudge below the exact centre: the margins move it down without resizing any row, so the logo stays put,
+   and the bottom row gives up the same nudge so the founders stay evenly spaced between the button and "300M" */
+:root{--nudge:clamp(12px,2.6vh,30px)}
+.cta{margin-top:var(--nudge);margin-bottom:calc(var(--nudge) * -1)}
+.lower{display:flex;flex-direction:column;width:100%;padding-top:var(--nudge)}
 
 /* ---------- team ---------- */
 .team{flex:1 1 auto;display:grid;align-content:center;padding-block:clamp(16px,3vh,32px)}
