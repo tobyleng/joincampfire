@@ -57,19 +57,15 @@ p{margin:0}
 @media (hover:hover) and (pointer:fine){ .btn:hover{background:var(--log)} }
 
 /* ---------- top: the logo, what we do, one action ---------- */
-.hero{min-height:88svh;display:grid;place-items:center;padding-block:64px;text-align:center}
+.hero{display:grid;place-items:center;padding-block:96px 56px;text-align:center}
 .hero-inner{display:grid;justify-items:center;gap:24px}
 .hero h1{margin:0}
 .hero h1 img{width:clamp(260px,46vw,620px);height:auto}
-.tagline{font:600 clamp(1.25rem,2.4vw,1.75rem)/1.2 var(--display);letter-spacing:-.01em;color:var(--ink)}
-.hero .btn{margin-top:16px}
+.hero .btn{margin-top:8px}
 
 /* ---------- team ---------- */
-.team{padding-block:32px 0}
-.team-head{display:grid;gap:16px;max-width:46rem}
-.team h2{font-size:clamp(2.2rem,5.4vw,4rem)}
-.lede{font-size:1.125rem;color:var(--ash);max-width:34rem}
-.founders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:40px}
+.team{padding-block:0}
+.founders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
 .founder{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:center;min-width:0}
 .founder .photo{aspect-ratio:4/5;max-width:100%;border-radius:16px;overflow:hidden;background:rgba(23,17,12,.06);box-shadow:var(--shadow)}
 .founder .photo img{width:100%;height:100%;object-fit:cover}
@@ -161,8 +157,7 @@ textarea.input{min-height:112px;resize:vertical}
 @media (max-width:960px){.founders{grid-template-columns:minmax(0,1fr)}.founder{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
 @media (max-width:760px){
   :root{--gutter:20px}
-  .hero{min-height:80svh;padding-block:48px}
-  .team{padding-top:16px}
+  .hero{padding-block:64px 40px}
   .founders{gap:24px}
   .clients{padding-block:48px 64px}
 }
@@ -178,20 +173,15 @@ textarea.input{min-height:112px;resize:vertical}
   <section class="hero">
     <div class="hero-inner">
       <h1><img src="assets/campfire-logo.png" alt="Campfire" width="886" height="231"></h1>
-      <p class="tagline">Social Media Marketing at scale</p>
       <a class="btn" href="#work-with-us" data-open-form aria-haspopup="dialog">Work with Us <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
     </div>
   </section>
 
-  <section class="team" id="team">
+  <section class="team" id="team" aria-label="Our team">
     <div class="wrap">
-      <div class="team-head">
-        <h2>Our team</h2>
-        <p class="lede">We've collectively generated over 250 million views and have built audiences ourselves alongside running campaigns for anyone else. Every Campfire creator will learn how to go viral.</p>
-      </div>
       <div class="founders">
         <article class="founder">
-          <div class="photo"><img src="assets/toby.jpg" alt="Toby Leng" width="960" height="1200" loading="lazy"></div>
+          <div class="photo"><img src="assets/toby.jpg" alt="Toby Leng" width="960" height="1200"></div>
           <div class="meta">
             <h3>Toby Leng</h3>
             <div class="links">
@@ -201,7 +191,7 @@ textarea.input{min-height:112px;resize:vertical}
           </div>
         </article>
         <article class="founder">
-          <div class="photo"><img src="assets/gavin.jpg" alt="Gavin Cheng" width="960" height="1200" loading="lazy"></div>
+          <div class="photo"><img src="assets/gavin.jpg" alt="Gavin Cheng" width="960" height="1200"></div>
           <div class="meta">
             <h3>Gavin Cheng</h3>
             <div class="links">
