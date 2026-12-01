@@ -1,12 +1,12 @@
 <title>Campfire</title>
-<meta name="description" content="Campfire runs creator-led UGC campaigns for consumer apps.">
+<meta name="description" content="Campfire is a social media marketing agency: UGC campaigns, AI video and creator ads.">
 <link rel="canonical" href="https://joincampfire.co/">
 <meta name="theme-color" content="#FDF8EC">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Campfire">
 <meta property="og:url" content="https://joincampfire.co/">
 <meta property="og:title" content="Campfire">
-<meta property="og:description" content="Creator-led UGC campaigns for consumer apps. We’ll put your app on every For You page.">
+<meta property="og:description" content="Social media marketing agency: UGC campaigns, AI video and creator ads.">
 <meta property="og:image" content="https://joincampfire.co/assets/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -49,7 +49,7 @@ a{color:inherit}
 :focus-visible{outline:2px solid var(--ember);outline-offset:3px;border-radius:4px}
 .wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gutter)}
 
-h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.035em;line-height:.98;margin:0;text-wrap:balance}
 h2{font-size:clamp(2.2rem,5.4vw,4rem)}
 p{margin:0}
 .label{font:500 .875rem/1.25rem var(--body);color:var(--ash)}
@@ -67,10 +67,10 @@ p{margin:0}
 .btn svg{width:.9em;height:.9em}
 .btn:active{transform:scale(.98)}
 /* the main call to action: 1.7x the secondary link next to it, padding in em so it keeps its proportions */
-.btn-xl{font-size:1.75rem;padding:.5em 1em;border-radius:12px}
+.btn-xl{font-size:1.25rem;padding:.6em 1.2em;border-radius:12px}
 .btn-ink{background:var(--ink);color:var(--cream)}
 .btn-ink:hover{background:var(--log)}
-.btn-ember{background:var(--ember);color:var(--ember-ink)}
+.btn-ember{background:var(--ember);color:var(--ink)}
 .btn-ember:hover{background:var(--cream)}
 .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 .btn-ghost:hover{background:rgba(23,17,12,.05);border-color:rgba(23,17,12,.3)}
@@ -98,7 +98,7 @@ p{margin:0}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:64px;align-items:center}
 .hero-copy{display:grid;gap:24px;min-width:0;container-type:inline-size}
 /* three fixed lines, sized to the column so the headline never wraps to a fourth */
-.hero h1{font-size:clamp(2.9rem,7.4vw,6rem);font-size:min(17cqi,6rem);line-height:.96;letter-spacing:-.03em}
+.hero h1{font-size:clamp(2.9rem,7.4vw,6rem);font-size:min(13.4cqi,5.2rem);line-height:.96;letter-spacing:-.03em}
 .hero h1 .ln{display:block;white-space:nowrap}
 .hero h1 .ln.wood{padding-block:.14em .26em;margin-block:-.14em -.26em}
 .hero .lede{font-size:clamp(1.05rem,1.4vw,1.2rem)}
@@ -112,13 +112,10 @@ p{margin:0}
 .fan{position:relative;height:clamp(400px,46vw,560px);min-width:0}
 .fan .phone{position:absolute;top:50%;left:50%;width:clamp(170px,19vw,236px);aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:var(--ink);box-shadow:var(--shadow);color:var(--cream);transform-origin:50% 90%;transition:transform .5s var(--ease)}
 .fan .phone img{width:100%;height:100%;object-fit:cover}
-.fan .p1{transform:translate(-118%,-46%) rotate(-9deg)}
+.fan .p1{transform:translate(-110%,-46%) rotate(-8deg)}
 .fan .p2{transform:translate(-50%,-54%) rotate(0deg);z-index:2}
-.fan .p3{transform:translate(18%,-46%) rotate(9deg)}
-.fan .p3 .views{left:auto;right:12px}
+.fan .p3{transform:translate(10%,-46%) rotate(8deg)}
 .is-loading .fan .p1,.is-loading .fan .p3{transform:translate(-50%,-50%) rotate(0)}
-.views{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:4px;font:500 .75rem/1rem var(--mono);font-variant-numeric:tabular-nums;padding:4px 8px;border-radius:6px;background:rgba(23,17,12,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:var(--cream)}
-.views svg{width:9px;height:9px;fill:currentColor}
 
 @media (max-width:860px){
   .hero .wrap{grid-template-columns:minmax(0,1fr)}
@@ -141,7 +138,7 @@ p{margin:0}
 .belt img,.reel video{-webkit-user-drag:none}
 .client{display:flex;align-items:center;gap:12px;flex:none}
 .client img{width:48px;height:48px;border-radius:12px;flex:none;box-shadow:var(--shadow)}
-.client b{display:block;font:600 1rem/1.25 var(--display);white-space:nowrap}
+.client b{display:block;font:600 1.02rem/1.2 var(--display);letter-spacing:-.01em;white-space:nowrap}
 .client span{display:block;font-size:.8125rem;color:var(--ash);line-height:1.25;white-space:nowrap}
 
 /* ---------- page: one gradient from cream at the top to black at the bottom ---------- */
@@ -159,11 +156,8 @@ p{margin:0}
 .on-dark h2,.on-dark h3{color:var(--cream)}
 
 /* ---------- work ---------- */
-.work{padding-top:80px}
-.work-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 32px}
-.work-head .titles{display:grid;gap:16px}
-.work-head p{color:var(--ash)}
-.reels{--card-w:clamp(176px,17vw,300px);--gap:20px;position:relative;margin-top:40px;height:calc(var(--card-w) * 16 / 9);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.work{padding-top:64px}
+.reels{--card-w:clamp(176px,17vw,300px);--gap:20px;position:relative;height:calc(var(--card-w) * 16 / 9);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .reel{position:absolute;top:0;left:calc(var(--gutter) + var(--i) * (var(--card-w) + var(--gap)));width:var(--card-w);aspect-ratio:9/16;margin:0;border-radius:16px;overflow:hidden;background:var(--char);box-shadow:var(--shadow);will-change:transform}
 .reel video{width:100%;height:100%;object-fit:cover;display:block}
 .reel::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(23,17,12,0) 58%,rgba(23,17,12,.85) 100%)}
@@ -174,19 +168,16 @@ p{margin:0}
 .sound .on,.sound[aria-pressed="true"] .off{display:none}
 .sound[aria-pressed="true"] .on{display:block}
 .sound[aria-pressed="true"]{background:var(--ember);color:var(--ember-ink)}
-.reel figcaption{position:absolute;left:16px;right:16px;bottom:16px;z-index:1;display:flex;align-items:baseline;justify-content:space-between;gap:8px;color:var(--cream)}
-.reel figcaption b{font:600 clamp(1.5rem,2.4vw,2.2rem)/1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.reel figcaption span{font:500 .75rem/1 var(--mono);color:var(--smoke)}
 
 /* ---------- team ---------- */
 .team{padding-block:64px 0}
 .team-head{display:grid;gap:16px;max-width:46rem}
 .founders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:40px}
-.founder{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:end;min-width:0}
+.founder{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:center;min-width:0}
 .founder .photo{aspect-ratio:4/5;max-width:100%;border-radius:16px;overflow:hidden;background:rgba(23,17,12,.06);box-shadow:var(--shadow)}
 .founder .photo img{width:100%;height:100%;object-fit:cover;filter:saturate(.92) contrast(1.02)}
-.founder .meta{display:grid;gap:16px;padding-bottom:4px;min-width:0}
-.founder h3{font-size:clamp(1.7rem,2.8vw,2.3rem);letter-spacing:-.01em;line-height:1.15}
+.founder .meta{display:grid;gap:16px;min-width:0}
+.founder h3{font-size:clamp(1.7rem,2.8vw,2.3rem)}
 .links{display:flex;flex-wrap:wrap;gap:8px}
 .chip{display:inline-flex;align-items:center;gap:8px;font:500 .875rem/1.4 var(--body);text-decoration:none;color:var(--ink);padding:6px 12px;border-radius:8px;border:1px solid var(--line);transition:border-color .16s var(--ease),background-color .16s var(--ease)}
 .chip:hover{border-color:var(--ink);background:rgba(23,17,12,.05)}
@@ -194,32 +185,11 @@ p{margin:0}
 @media (max-width:960px){.founders{grid-template-columns:minmax(0,1fr)}.founder{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
 @media (max-width:480px){.founder{grid-template-columns:minmax(0,1fr)}.founder .photo{aspect-ratio:4/3}.founder .photo img{object-position:50% 35%}}
 
-/* ---------- process: the timeline fills with fire as you scroll ---------- */
-.process{padding-block:80px 0}
-.process .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px 96px;align-items:start}
-.process-head{display:grid;gap:16px}
-.steps{list-style:none;margin:0;padding:0 0 0 48px;display:grid;gap:48px;position:relative}
-.steps .track,.steps .fill{position:absolute;left:7px;top:0;width:2px;border-radius:2px}
-.steps .track{background:var(--line-dark)}
-.steps .fill{background:linear-gradient(180deg,#F59447,var(--ember) 60%,var(--log));transform-origin:top;transform:scaleY(var(--p,0))}
-.step{position:relative;display:grid;gap:8px;align-content:start;min-width:0}
-.step::before{content:"";position:absolute;top:2px;left:-48px;width:16px;height:16px;border-radius:50%;background:var(--ink);border:2px solid rgba(253,248,236,.35);transition:background-color .18s var(--ease),border-color .18s var(--ease)}
-.step.lit::before{background:var(--ember);border-color:var(--ember)}
-.step .when{font:500 .8125rem/1.25rem var(--mono);color:var(--smoke);margin-bottom:4px;transition:color .18s var(--ease)}
-.step.lit .when{color:var(--ember)}
-.step h3{font-size:clamp(1.45rem,2.2vw,1.8rem);letter-spacing:-.01em;line-height:1.2}
-.step p{color:var(--smoke);font-size:1rem;max-width:40ch}
-@media (max-width:860px){
-  .process .wrap{grid-template-columns:minmax(0,1fr)}
-  .steps{padding-left:40px;gap:40px}
-  .step::before{left:-40px}
-}
-
 /* ---------- contact ---------- */
 .contact{position:relative;padding-block:96px 0;overflow:hidden}
 .contact .inner{display:grid;justify-items:start;gap:24px;max-width:48rem}
-.contact h2{font-size:clamp(3rem,9vw,7.4rem);letter-spacing:-.03em;line-height:1.05}
-.contact .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.contact h2{font-size:clamp(3rem,9vw,7.4rem);letter-spacing:-.055em;line-height:.88}
+.contact .actions{display:flex;flex-wrap:wrap;gap:12px}
 .foot{margin-top:80px;border-top:1px solid var(--line-dark);padding-block:24px 32px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;font:400 .8rem/1.4 var(--mono);color:var(--smoke)}
 .foot img{height:24px;width:auto}
 .foot nav{display:flex;flex-wrap:wrap;gap:20px}
@@ -231,7 +201,7 @@ p{margin:0}
 
 @media (max-width:760px){
   :root{--gutter:20px}
-  .work,.process{padding-top:56px}
+  .work{padding-top:48px}
   .team{padding-top:48px}
   .contact{padding-top:64px}
   .foot{margin-top:56px}
@@ -252,7 +222,6 @@ p{margin:0}
     <nav class="nav" aria-label="Primary">
       <a href="#team">Team</a>
       <a href="#work">Work</a>
-      <a href="#process">Process</a>
       <a class="btn btn-ghost" href="https://calendly.com/gavin-joincampfire/call" target="_blank" rel="noopener">Book a call</a>
     </nav>
   </div>
@@ -262,8 +231,8 @@ p{margin:0}
   <section class="hero is-loading" id="hero">
     <div class="wrap">
       <div class="hero-copy">
-        <h1><span class="ln">We’ll put your</span> <span class="ln">app on every</span> <span class="ln wood">for you page.</span></h1>
-        <p class="lede">Campfire runs creator-led UGC campaigns. We find the creators, approve every script and video, and keep posting until your view goals are hit.</p>
+        <h1><span class="ln">UGC, AI video</span> <span class="ln">and creator ads</span> <span class="ln wood">that get seen</span></h1>
+        <p class="lede">Campfire is a social media marketing agency. UGC is our core, alongside AI video and creator ads. We find the creators, approve every script and video, and keep posting until your view goals are hit.</p>
         <div class="hero-actions">
           <a class="btn btn-ink btn-xl" href="https://calendly.com/gavin-joincampfire/call" target="_blank" rel="noopener">Book a call <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
           <a class="textlink" href="#work">See videos</a>
@@ -274,19 +243,10 @@ p{margin:0}
         </div>
       </div>
 
-      <div class="fan" aria-label="Campaign videos">
-        <div class="phone p1">
-          <img src="assets/vid-2.jpg" alt="Campaign video, 3.7 million views" width="540" height="960">
-          <span class="views"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z"/></svg>3.7M</span>
-        </div>
-        <div class="phone p2">
-          <img src="assets/vid-1.jpg" alt="Campaign video, 5.3 million views" width="540" height="960">
-          <span class="views"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z"/></svg>5.3M</span>
-        </div>
-        <div class="phone p3">
-          <img src="assets/vid-3.jpg" alt="Campaign video, 1.1 million views" width="540" height="960">
-          <span class="views"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z"/></svg>1.1M</span>
-        </div>
+      <div class="fan" aria-label="Campfire creators">
+        <div class="phone p1"><img src="assets/hero-lizzie.jpg" alt="Lizzie, a Campfire creator" width="540" height="960"></div>
+        <div class="phone p2"><img src="assets/hero-alisha.jpg" alt="Alisha, a Campfire creator" width="540" height="960"></div>
+        <div class="phone p3"><img src="assets/hero-lydia.jpg" alt="Lydia, a Campfire creator" width="540" height="960"></div>
       </div>
     </div>
   </section>
@@ -296,13 +256,10 @@ p{margin:0}
     <div class="belt">
       <div class="belt-track">
         <ul>
-          <li class="client"><img src="assets/logo-fizz.jpg" alt="" width="48" height="48"><div><b>Fizz</b><span>Social networking app</span></div></li>
           <li class="client"><img src="assets/logo-turbo.jpg" alt="" width="48" height="48"><div><b>Turbo AI</b><span>AI study app</span></div></li>
           <li class="client"><img src="assets/logo-quizard.jpg" alt="" width="48" height="48"><div><b>Quizard AI</b><span>AI homework helper</span></div></li>
           <li class="client"><img src="assets/logo-unstuck.jpg" alt="" width="48" height="48"><div><b>Unstuck AI</b><span>AI study tool</span></div></li>
           <li class="client"><img src="assets/logo-phantom.jpg" alt="" width="48" height="48"><div><b>Phantom</b><span>Crypto wallet</span></div></li>
-          <li class="client"><img src="assets/logo-shapes.jpg" alt="" width="48" height="48"><div><b>Shapes Inc.</b><span>AI group chats</span></div></li>
-          <li class="client"><img src="assets/logo-craftbook.jpg" alt="" width="48" height="48"><div><b>Craftbook</b><span>Crochet made easy</span></div></li>
           <li class="client"><img src="assets/logo-playad.jpg" alt="" width="48" height="48"><div><b>Playad</b><span>AI marketing tool</span></div></li>
           <li class="client"><img src="assets/logo-ditto.jpg" alt="" width="48" height="48"><div><b>Ditto</b><span>Campus matchmaker</span></div></li>
         </ul>
@@ -313,7 +270,7 @@ p{margin:0}
     <section class="team" id="team">
       <div class="wrap">
         <div class="team-head">
-          <h2>Our team.</h2>
+          <h2>Our team</h2>
           <p class="lede">We've collectively generated over 250 million views and have built audiences ourselves alongside running campaigns for anyone else. Every Campfire creator will learn how to go viral.</p>
         </div>
         <div class="founders">
@@ -342,66 +299,30 @@ p{margin:0}
     </section>
 
     <section class="work" id="work">
-      <div class="wrap">
-        <div class="work-head">
-          <div class="titles">
-            <h2>Our top performing videos.</h2>
-          </div>
-        </div>
-      </div>
-    <div class="reels" role="group" aria-label="Top performing campaign videos">
-      <figure class="reel" style="--i:0" aria-label="Campaign video, 1.1 million views"><video src="assets/tt-2.mp4" poster="assets/tt-2.jpg" muted loop playsinline preload="metadata" disablepictureinpicture disableremoteplayback aria-hidden="true"></video><button class="sound" type="button" aria-pressed="false" aria-label="Unmute video"><svg class="off" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13.5 7.5l5 5M18.5 7.5l-5 5"/></svg><svg class="on" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13.5 7.2a4 4 0 0 1 0 5.6M15.8 5a7 7 0 0 1 0 10"/></svg></button><figcaption><b>1.1M</b><span>views</span></figcaption></figure>
-      <figure class="reel" style="--i:1" aria-label="Campaign video, 5.3 million views"><video src="assets/vid-1.mp4" poster="assets/vid-1.jpg" muted loop playsinline preload="metadata" disablepictureinpicture disableremoteplayback aria-hidden="true"></video><button class="sound" type="button" aria-pressed="false" aria-label="Unmute video"><svg class="off" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13.5 7.5l5 5M18.5 7.5l-5 5"/></svg><svg class="on" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13.5 7.2a4 4 0 0 1 0 5.6M15.8 5a7 7 0 0 1 0 10"/></svg></button><figcaption><b>5.3M</b><span>views</span></figcaption></figure>
-      <figure class="reel" style="--i:2" aria-label="Campaign video, 101 thousand views"><video src="assets/tt-3.mp4" poster="assets/tt-3.jpg" muted loop playsinline preload="metadata" disablepictureinpicture disableremoteplayback aria-hidden="true"></video><button class="sound" type="button" aria-pressed="false" aria-label="Unmute video"><svg class="off" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13.5 7.5l5 5M18.5 7.5l-5 5"/></svg><svg class="on" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13.5 7.2a4 4 0 0 1 0 5.6M15.8 5a7 7 0 0 1 0 10"/></svg></button><figcaption><b>101K</b><span>views</span></figcaption></figure>
-      <figure class="reel" style="--i:3" aria-label="Campaign video, 3.7 million views"><video src="assets/vid-2.mp4" poster="assets/vid-2.jpg" muted loop playsinline preload="metadata" disablepictureinpicture disableremoteplayback aria-hidden="true"></video><button class="sound" type="button" aria-pressed="false" aria-label="Unmute video"><svg class="off" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13.5 7.5l5 5M18.5 7.5l-5 5"/></svg><svg class="on" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13.5 7.2a4 4 0 0 1 0 5.6M15.8 5a7 7 0 0 1 0 10"/></svg></button><figcaption><b>3.7M</b><span>views</span></figcaption></figure>
-      <figure class="reel" style="--i:4" aria-label="Campaign video, 1.5 million views"><video src="assets/tt-1.mp4" poster="assets/tt-1.jpg" muted loop playsinline preload="metadata" disablepictureinpicture disableremoteplayback aria-hidden="true"></video><button class="sound" type="button" aria-pressed="false" aria-label="Unmute video"><svg class="off" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13.5 7.5l5 5M18.5 7.5l-5 5"/></svg><svg class="on" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13.5 7.2a4 4 0 0 1 0 5.6M15.8 5a7 7 0 0 1 0 10"/></svg></button><figcaption><b>1.5M</b><span>views</span></figcaption></figure>
-      <figure class="reel" style="--i:5" aria-label="Campaign video, 202.8 thousand views"><video src="assets/vid-4.mp4" poster="assets/vid-4.jpg" muted loop playsinline preload="metadata" disablepictureinpicture disableremoteplayback aria-hidden="true"></video><button class="sound" type="button" aria-pressed="false" aria-label="Unmute video"><svg class="off" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13.5 7.5l5 5M18.5 7.5l-5 5"/></svg><svg class="on" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13.5 7.2a4 4 0 0 1 0 5.6M15.8 5a7 7 0 0 1 0 10"/></svg></button><figcaption><b>202.8K</b><span>views</span></figcaption></figure>
-      <figure class="reel" style="--i:6" aria-label="Campaign video, 1.1 million views"><video src="assets/tt-4.mp4" poster="assets/tt-4.jpg" muted loop playsinline preload="metadata" disablepictureinpicture disableremoteplayback aria-hidden="true"></video><button class="sound" type="button" aria-pressed="false" aria-label="Unmute video"><svg class="off" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13.5 7.5l5 5M18.5 7.5l-5 5"/></svg><svg class="on" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13.5 7.2a4 4 0 0 1 0 5.6M15.8 5a7 7 0 0 1 0 10"/></svg></button><figcaption><b>1.1M</b><span>views</span></figcaption></figure>
-      <figure class="reel" style="--i:7" aria-label="Campaign video, 1.1 million views"><video src="assets/vid-3.mp4" poster="assets/vid-3.jpg" muted loop playsinline preload="metadata" disablepictureinpicture disableremoteplayback aria-hidden="true"></video><button class="sound" type="button" aria-pressed="false" aria-label="Unmute video"><svg class="off" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13.5 7.5l5 5M18.5 7.5l-5 5"/></svg><svg class="on" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13.5 7.2a4 4 0 0 1 0 5.6M15.8 5a7 7 0 0 1 0 10"/></svg></button><figcaption><b>1.1M</b><span>views</span></figcaption></figure>
+    <div class="reels" role="group" aria-label="Campaign videos">
+      <figure class="reel" style="--i:0" aria-label="Campaign video"><video src="assets/tt-2.mp4" poster="assets/tt-2.jpg" muted loop playsinline preload="metadata" disablepictureinpicture disableremoteplayback aria-hidden="true"></video><button class="sound" type="button" aria-pressed="false" aria-label="Unmute video"><svg class="off" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13.5 7.5l5 5M18.5 7.5l-5 5"/></svg><svg class="on" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13.5 7.2a4 4 0 0 1 0 5.6M15.8 5a7 7 0 0 1 0 10"/></svg></button></figure>
+      <figure class="reel" style="--i:1" aria-label="AI video"><video src="assets/ai-1.mp4" poster="assets/ai-1.jpg" muted loop playsinline preload="metadata" disablepictureinpicture disableremoteplayback aria-hidden="true"></video><button class="sound" type="button" aria-pressed="false" aria-label="Unmute video"><svg class="off" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13.5 7.5l5 5M18.5 7.5l-5 5"/></svg><svg class="on" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13.5 7.2a4 4 0 0 1 0 5.6M15.8 5a7 7 0 0 1 0 10"/></svg></button></figure>
+      <figure class="reel" style="--i:2" aria-label="Campaign video"><video src="assets/vid-1.mp4" poster="assets/vid-1.jpg" muted loop playsinline preload="metadata" disablepictureinpicture disableremoteplayback aria-hidden="true"></video><button class="sound" type="button" aria-pressed="false" aria-label="Unmute video"><svg class="off" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13.5 7.5l5 5M18.5 7.5l-5 5"/></svg><svg class="on" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13.5 7.2a4 4 0 0 1 0 5.6M15.8 5a7 7 0 0 1 0 10"/></svg></button></figure>
+      <figure class="reel" style="--i:3" aria-label="Campaign video"><video src="assets/tt-3.mp4" poster="assets/tt-3.jpg" muted loop playsinline preload="metadata" disablepictureinpicture disableremoteplayback aria-hidden="true"></video><button class="sound" type="button" aria-pressed="false" aria-label="Unmute video"><svg class="off" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13.5 7.5l5 5M18.5 7.5l-5 5"/></svg><svg class="on" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13.5 7.2a4 4 0 0 1 0 5.6M15.8 5a7 7 0 0 1 0 10"/></svg></button></figure>
+      <figure class="reel" style="--i:4" aria-label="AI video"><video src="assets/ai-2.mp4" poster="assets/ai-2.jpg" muted loop playsinline preload="metadata" disablepictureinpicture disableremoteplayback aria-hidden="true"></video><button class="sound" type="button" aria-pressed="false" aria-label="Unmute video"><svg class="off" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13.5 7.5l5 5M18.5 7.5l-5 5"/></svg><svg class="on" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13.5 7.2a4 4 0 0 1 0 5.6M15.8 5a7 7 0 0 1 0 10"/></svg></button></figure>
+      <figure class="reel" style="--i:5" aria-label="Campaign video"><video src="assets/vid-2.mp4" poster="assets/vid-2.jpg" muted loop playsinline preload="metadata" disablepictureinpicture disableremoteplayback aria-hidden="true"></video><button class="sound" type="button" aria-pressed="false" aria-label="Unmute video"><svg class="off" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13.5 7.5l5 5M18.5 7.5l-5 5"/></svg><svg class="on" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13.5 7.2a4 4 0 0 1 0 5.6M15.8 5a7 7 0 0 1 0 10"/></svg></button></figure>
+      <figure class="reel" style="--i:6" aria-label="Campaign video"><video src="assets/tt-1.mp4" poster="assets/tt-1.jpg" muted loop playsinline preload="metadata" disablepictureinpicture disableremoteplayback aria-hidden="true"></video><button class="sound" type="button" aria-pressed="false" aria-label="Unmute video"><svg class="off" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13.5 7.5l5 5M18.5 7.5l-5 5"/></svg><svg class="on" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13.5 7.2a4 4 0 0 1 0 5.6M15.8 5a7 7 0 0 1 0 10"/></svg></button></figure>
+      <figure class="reel" style="--i:7" aria-label="AI video"><video src="assets/ai-3.mp4" poster="assets/ai-3.jpg" muted loop playsinline preload="metadata" disablepictureinpicture disableremoteplayback aria-hidden="true"></video><button class="sound" type="button" aria-pressed="false" aria-label="Unmute video"><svg class="off" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13.5 7.5l5 5M18.5 7.5l-5 5"/></svg><svg class="on" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13.5 7.2a4 4 0 0 1 0 5.6M15.8 5a7 7 0 0 1 0 10"/></svg></button></figure>
+      <figure class="reel" style="--i:8" aria-label="Campaign video"><video src="assets/vid-4.mp4" poster="assets/vid-4.jpg" muted loop playsinline preload="metadata" disablepictureinpicture disableremoteplayback aria-hidden="true"></video><button class="sound" type="button" aria-pressed="false" aria-label="Unmute video"><svg class="off" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13.5 7.5l5 5M18.5 7.5l-5 5"/></svg><svg class="on" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13.5 7.2a4 4 0 0 1 0 5.6M15.8 5a7 7 0 0 1 0 10"/></svg></button></figure>
+      <figure class="reel" style="--i:9" aria-label="Campaign video"><video src="assets/tt-4.mp4" poster="assets/tt-4.jpg" muted loop playsinline preload="metadata" disablepictureinpicture disableremoteplayback aria-hidden="true"></video><button class="sound" type="button" aria-pressed="false" aria-label="Unmute video"><svg class="off" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13.5 7.5l5 5M18.5 7.5l-5 5"/></svg><svg class="on" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13.5 7.2a4 4 0 0 1 0 5.6M15.8 5a7 7 0 0 1 0 10"/></svg></button></figure>
+      <figure class="reel" style="--i:10" aria-label="Campaign video"><video src="assets/vid-3.mp4" poster="assets/vid-3.jpg" muted loop playsinline preload="metadata" disablepictureinpicture disableremoteplayback aria-hidden="true"></video><button class="sound" type="button" aria-pressed="false" aria-label="Unmute video"><svg class="off" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13.5 7.5l5 5M18.5 7.5l-5 5"/></svg><svg class="on" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13.5 7.2a4 4 0 0 1 0 5.6M15.8 5a7 7 0 0 1 0 10"/></svg></button></figure>
     </div>
     </section>
 
 
-    <section class="process on-dark" id="process">
-      <div class="wrap">
-        <div class="process-head">
-          <h2>First posts go live within 7–10 days.</h2>
-          <p class="lede">Two calls to get aligned, then we take it from there.</p>
-        </div>
-        <ol class="steps">
-          <li class="track" aria-hidden="true"></li>
-          <li class="fill" aria-hidden="true"></li>
-          <li class="step">
-            <span class="when">Call 1</span>
-            <h3>Consultation</h3>
-            <p>We learn your product, positioning and goals, and make sure we're the right fit before anything starts.</p>
-          </li>
-          <li class="step">
-            <span class="when">Call 2</span>
-            <h3>Onboarding &amp; strategy</h3>
-            <p>We define the campaign, the audience and the hooks, and set the view goal we're working toward.</p>
-          </li>
-          <li class="step">
-            <span class="when">Day 7–10</span>
-            <h3>Creators start posting</h3>
-            <p>We source and brief creators. Every script and every video is approved by hand before it goes live.</p>
-          </li>
-          <li class="step">
-            <span class="when">Day 30+</span>
-            <h3>Run until the goal is hit</h3>
-            <p>We double down on what's working and keep the campaign running until your view goal is reached.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
 
     <section class="contact on-dark" id="contact">
       <div class="wrap">
         <div class="inner">
-          <h2>Pull up a <span class="wood">chair.</span></h2>
+          <h2>Pull up a <span class="wood">chair</span></h2>
           <p class="lede">Reach out to start your campaign today.</p>
           <div class="actions">
-            <a class="btn btn-ember btn-xl" href="https://calendly.com/gavin-joincampfire/call" target="_blank" rel="noopener">Reach out <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+            <a class="btn btn-ember" href="https://calendly.com/gavin-joincampfire/call" target="_blank" rel="noopener">Reach out <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
           </div>
         </div>
         <footer class="foot">
@@ -443,18 +364,6 @@ p{margin:0}
   const page = document.getElementById('page');
   const reels = document.querySelector('.reels');
   const embersCv = document.querySelector('.embers');
-  const steps = document.querySelector('.steps');
-  const trackEl = steps.querySelector('.track');
-  const fillEl = steps.querySelector('.fill');
-  const stepEls = [...steps.querySelectorAll('.step')];
-
-  // the timeline runs from the first dot to the last one
-  const DOT = 8; // half the dot size
-  const layoutTimeline = () => {
-    const first = stepEls[0], last = stepEls[stepEls.length - 1];
-    const top = first.offsetTop + DOT + 2, height = last.offsetTop - first.offsetTop;
-    for (const el of [trackEl, fillEl]) { el.style.top = top + 'px'; el.style.height = height + 'px'; }
-  };
 
   // page gradient, anchored to where the sections actually sit
   const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
@@ -463,19 +372,18 @@ p{margin:0}
   let stops = [], reelsMid = 0;
   const docTop = el => el.getBoundingClientRect().top + scrollY;
   const measure = () => {
-    layoutTimeline();
     const H = page.offsetHeight;
     const heroB = docTop(hero) + hero.offsetHeight;
     const rT = docTop(reels), rH = reels.offsetHeight;
-    const process = document.getElementById('process');
-    const processB = docTop(process) + process.offsetHeight;
-    const pH = docTop(process.querySelector('.process-head')), span = pH - rT;
-    const ys = [0, heroB, docTop(document.getElementById('team')), docTop(document.getElementById('work')), rT, rT + span * .25, rT + span * .5, rT + span * .75, pH, pH + (processB - pH) * .5, processB, H];
+    // orange behind the videos, dark brown by the closing headline, black by the footer
+    const contact = document.getElementById('contact');
+    const pH = docTop(contact.querySelector('.inner')), footT = docTop(contact.querySelector('.foot')), span = pH - rT;
+    const ys = [0, heroB, docTop(document.getElementById('team')), docTop(document.getElementById('work')), rT, rT + span * .25, rT + span * .5, rT + span * .75, pH, pH + (footT - pH) * .5, footT, H];
     for (let i = 1; i < ys.length; i++) ys[i] = Math.max(ys[i], ys[i - 1] + 1);
     stops = ys.map((y, i) => [y, COLS[i]]);
     page.style.backgroundImage = 'linear-gradient(180deg,' + stops.map(([y, c]) => `rgb(${c}) ${Math.round(y)}px`).join(',') + ')';
     page.style.setProperty('--glow-y', Math.round(rT + rH * .5) + 'px');
-    page.style.setProperty('--glow2-y', Math.round(docTop(document.getElementById('process'))) + 'px');
+    page.style.setProperty('--glow2-y', Math.round(docTop(document.getElementById('contact'))) + 'px');
     reelsMid = rT + rH * .5;
   };
   const colorAt = y => {
@@ -506,16 +414,6 @@ p{margin:0}
     // embers fade in as the page darkens
     emberLevel = clamp((scrollY + innerHeight * .75 - reelsMid) / 700, 0, 1);
     embersCv.style.opacity = emberLevel.toFixed(3);
-
-    // timeline fill follows a line a little below the middle of the screen
-    const anchor = innerHeight * .6;
-    const tr = trackEl.getBoundingClientRect();
-    const p = clamp((anchor - tr.top) / tr.height, 0, 1);
-    steps.style.setProperty('--p', p.toFixed(4));
-    for (const s of stepEls) {
-      const dotY = s.getBoundingClientRect().top + DOT;
-      s.classList.toggle('lit', dotY <= anchor + 1);
-    }
   };
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', () => { measure(); onScroll(); });
