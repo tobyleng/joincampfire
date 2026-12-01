@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Instrument+Sans:wght@400;500;600&display=swap">
 <style>
-/* Layout: one screen. The logo, the one action and the two founders sit as a single group centred in the viewport, on cream that warms to a light orange at the bottom. */
+/* Layout: one screen. The logo, the one action, the two founders and the brands, on cream that warms to a light orange at the bottom. */
 :root{
   color-scheme: light;
   --cream:#FDF8EC;        /* logo ground */
@@ -50,16 +50,20 @@ a{color:inherit}
 h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.035em;line-height:.98;margin:0;text-wrap:balance}
 p{margin:0}
 
-/* ---------- smoke: two slow layers of warm haze behind everything, thicker toward the bottom ---------- */
-/* each layer drifts up by exactly one tile, so the loop has no seam; linear because the motion is time itself */
-.smoke{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
-  -webkit-mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.85) 40%,rgba(0,0,0,.45) 75%,rgba(0,0,0,.15) 100%);
-  mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.85) 40%,rgba(0,0,0,.45) 75%,rgba(0,0,0,.15) 100%)}
-.smoke::before,.smoke::after{content:"";position:absolute;left:-10%;right:-10%;top:0;will-change:transform}
-.smoke::before{height:calc(100% + 1024px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1024' height='1024'%3E%3Cfilter id='s' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0039 0.0068' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.40  0 0 0 0 0.34  0 0 0 0 0.29  0 0 0 2.3 -0.82'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23s%29'/%3E%3C/svg%3E") 0 0/1024px 1024px repeat;opacity:.34;animation:smoke-a 36s linear infinite}
-.smoke::after{height:calc(100% + 1400px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1400' height='1400'%3E%3Cfilter id='s' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0029 0.0049' numOctaves='3' seed='23' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.40  0 0 0 0 0.34  0 0 0 0 0.29  0 0 0 2.3 -0.82'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23s%29'/%3E%3C/svg%3E") 0 0/1400px 1400px repeat;opacity:.26;animation:smoke-b 56s linear infinite}
-@keyframes smoke-a{to{transform:translate3d(0,-1024px,0)}}
-@keyframes smoke-b{to{transform:translate3d(0,-1400px,0)}}
+/* ---------- smoke: flat cartoon puffs, drawn like the logo's flame (solid fills, round shapes, no texture) ---------- */
+/* four plumes rise from the bottom edge, two on each side of the content; each plume is a chain of puffs that start
+   small, swell as they climb and fade near the top. Negative delays mean the plumes are already up on load. */
+.smoke{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.puff{position:absolute;left:var(--x);bottom:0;width:clamp(96px,11vw,180px);aspect-ratio:4/3;translate:-50% 60%;opacity:0;
+  animation:puff-rise var(--d) cubic-bezier(.33,.3,.6,1) var(--t) infinite;will-change:transform,opacity}
+.puff svg{display:block;width:100%;height:100%;overflow:visible;animation:puff-sway calc(var(--d) / 3.2) ease-in-out var(--t) infinite alternate}
+@keyframes puff-rise{
+  0%{transform:translateY(0) scale(.35);opacity:0}
+  10%{opacity:var(--o)}
+  60%{opacity:calc(var(--o) * .8)}
+  100%{transform:translateY(calc(-100vh - 40%)) scale(1.5);opacity:0}
+}
+@keyframes puff-sway{from{transform:translateX(calc(var(--w) * -1))}to{transform:translateX(var(--w))}}
 main{position:relative;z-index:1}
 
 /* ---------- sparks off the logo ---------- */
@@ -73,19 +77,19 @@ main{position:relative;z-index:1}
 @media (hover:hover) and (pointer:fine){ .btn:hover{background:var(--log)} }
 
 /* ---------- top: the logo, what we do, one action ---------- */
-main{flex:1;display:flex;flex-direction:column;gap:clamp(24px,4vh,48px);padding-block:clamp(20px,4vh,48px) clamp(20px,4vh,44px)}
-/* the hero fills everything above the team, so the logo and button own the top and the founders settle near the bottom */
-.hero{flex:1;display:grid;place-items:center;text-align:center}
-.hero-inner{display:grid;justify-items:center;gap:clamp(24px,4.4vh,44px)}
-.hero h1{margin:0}
-.hero h1 img{width:clamp(280px,min(72vw,88vh),980px);height:auto}
+/* Two regions share the leftover height equally: the logo's (top of the page down to the button) and the team's
+   (button down to the brands). Each centres its content, so all four gaps come out the same:
+   top→logo = logo→button = button→photos = links→"300 million+". Sizes follow the screen height so it all fits. */
+main{flex:1;display:flex;flex-direction:column}
+.hero{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;text-align:center}
+.hero h1{flex:1 1 auto;display:grid;place-items:center;margin:0;width:100%}
+.hero h1 img{width:clamp(280px,min(86vw,134vh - 200px),1240px);height:auto}
 .hero .btn{font-size:clamp(1.25rem,1.1rem + .5vw,1.5rem);padding:.7em 1.4em;border-radius:14px}
 
 /* ---------- team ---------- */
-.team{padding-block:0}
-/* photo size follows the screen height so the whole page always fits on one screen */
+.team{flex:1 1 auto;display:grid;align-content:center}
 /* photo width follows the screen height so the page always fits on one screen */
-.founders{--ph:clamp(110px,18vh,210px);display:grid;grid-template-columns:repeat(2,var(--ph));justify-content:center;gap:clamp(40px,8vw,120px)}
+.founders{--ph:clamp(110px,24vh - 40px,260px);display:grid;grid-template-columns:repeat(2,var(--ph));justify-content:center;gap:clamp(40px,8vw,120px)}
 .founder{display:grid;justify-items:center;gap:14px;text-align:center;min-width:0}
 .founder .photo{width:100%;aspect-ratio:4/5;max-width:100%;border-radius:16px;overflow:hidden;background:rgba(23,17,12,.06);box-shadow:var(--shadow)}
 .founder .photo img{width:100%;height:100%;object-fit:cover}
@@ -102,7 +106,7 @@ main{flex:1;display:flex;flex-direction:column;gap:clamp(24px,4vh,48px);padding-
 
 
 /* ---------- brands: each company's own wordmark, recoloured to the logo orange, standing still ---------- */
-.brands{position:relative;z-index:1;display:grid;justify-items:center;gap:10px;text-align:center;padding-block:8px 4px}
+.brands{position:relative;z-index:1;display:grid;justify-items:center;text-align:center;padding-block:0 4px}
 .brands .wrap{display:grid;justify-items:center;gap:clamp(10px,1.6vh,14px)}
 .brands h2{font:600 clamp(1rem,1.6vw,1.125rem)/1.3 var(--display);letter-spacing:-.01em;color:var(--ink)}
 .brands ul{--bh:clamp(20px,2.6vh,26px);list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 40px;max-width:56rem}
@@ -177,12 +181,14 @@ textarea.input{min-height:112px;resize:vertical}
 }
 
 @media (max-width:860px){
+  .puff.inner{display:none}
+  .puff{width:96px}
   .brands ul{--bh:20px;gap:12px 24px;max-width:22rem}
   .founders{--ph:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:520px;margin-inline:auto}
   .founder{gap:10px}
   .links{width:auto;max-width:100%}
   .founder h3{font-size:clamp(1.2rem,5vw,1.6rem)}
-  .hero h1 img{width:min(88vw,460px)}
+  .hero h1 img{width:min(92vw,520px)}
 }
 @media (max-width:760px){
   :root{--gutter:20px}
@@ -193,20 +199,58 @@ textarea.input{min-height:112px;resize:vertical}
 }
 
 @media (prefers-reduced-motion:reduce){
-  .smoke::before,.smoke::after{animation:none}
+  .puff,.puff svg{animation-play-state:paused}
   .btn,.chip{transition:background-color var(--dur-press) ease,color var(--dur-press) ease,border-color var(--dur-press) ease}
   .btn:active:not(:disabled),.chip:active,.form-close:active{scale:none}
 }
 </style>
 
-<div class="smoke" aria-hidden="true"></div>
+<div class="smoke" aria-hidden="true">
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <!-- each puff: a darker underside drawn first, then the light body nudged up, like a cartoon cloud -->
+      <g id="pa"><g fill="#DCC4A8"><circle cx="48" cy="79" r="30"/><circle cx="80" cy="57" r="38"/><circle cx="114" cy="77" r="28"/><circle cx="82" cy="91" r="26"/></g>
+        <g fill="#EEDFCC"><circle cx="48" cy="72" r="28"/><circle cx="80" cy="50" r="36"/><circle cx="113" cy="70" r="26"/><circle cx="82" cy="83" r="24"/></g></g>
+      <g id="pb"><g fill="#DCC4A8"><circle cx="58" cy="77" r="26"/><circle cx="80" cy="53" r="31"/><circle cx="104" cy="74" r="24"/></g>
+        <g fill="#EEDFCC"><circle cx="58" cy="71" r="24"/><circle cx="80" cy="47" r="29"/><circle cx="103" cy="68" r="22"/></g></g>
+      <g id="pc"><g fill="#DCC4A8"><circle cx="64" cy="73" r="22"/><circle cx="88" cy="63" r="27"/><circle cx="104" cy="82" r="17"/></g>
+        <g fill="#EEDFCC"><circle cx="64" cy="67" r="20"/><circle cx="88" cy="57" r="25"/><circle cx="103" cy="76" r="15"/></g></g>
+    </defs>
+  </svg>
+  <span class="puff" style="--x:6%;--d:24s;--t:-0.0s;--w:16px;--o:0.5"><svg viewBox="0 0 160 120"><use href="#pa"/></svg></span>
+  <span class="puff" style="--x:6%;--d:24s;--t:-3.43s;--w:16px;--o:0.5"><svg viewBox="0 0 160 120"><use href="#pb" transform="matrix(-1 0 0 1 160 0)"/></svg></span>
+  <span class="puff" style="--x:6%;--d:24s;--t:-6.86s;--w:16px;--o:0.5"><svg viewBox="0 0 160 120"><use href="#pc"/></svg></span>
+  <span class="puff" style="--x:6%;--d:24s;--t:-10.29s;--w:16px;--o:0.5"><svg viewBox="0 0 160 120"><use href="#pa" transform="matrix(-1 0 0 1 160 0)"/></svg></span>
+  <span class="puff" style="--x:6%;--d:24s;--t:-13.71s;--w:16px;--o:0.5"><svg viewBox="0 0 160 120"><use href="#pb"/></svg></span>
+  <span class="puff" style="--x:6%;--d:24s;--t:-17.14s;--w:16px;--o:0.5"><svg viewBox="0 0 160 120"><use href="#pc" transform="matrix(-1 0 0 1 160 0)"/></svg></span>
+  <span class="puff" style="--x:6%;--d:24s;--t:-20.57s;--w:16px;--o:0.5"><svg viewBox="0 0 160 120"><use href="#pa"/></svg></span>
+  <span class="puff inner" style="--x:28%;--d:27s;--t:-7.0s;--w:20px;--o:0.42"><svg viewBox="0 0 160 120"><use href="#pb" transform="matrix(-1 0 0 1 160 0)"/></svg></span>
+  <span class="puff inner" style="--x:28%;--d:27s;--t:-10.86s;--w:20px;--o:0.42"><svg viewBox="0 0 160 120"><use href="#pc"/></svg></span>
+  <span class="puff inner" style="--x:28%;--d:27s;--t:-14.71s;--w:20px;--o:0.42"><svg viewBox="0 0 160 120"><use href="#pa" transform="matrix(-1 0 0 1 160 0)"/></svg></span>
+  <span class="puff inner" style="--x:28%;--d:27s;--t:-18.57s;--w:20px;--o:0.42"><svg viewBox="0 0 160 120"><use href="#pb"/></svg></span>
+  <span class="puff inner" style="--x:28%;--d:27s;--t:-22.43s;--w:20px;--o:0.42"><svg viewBox="0 0 160 120"><use href="#pc" transform="matrix(-1 0 0 1 160 0)"/></svg></span>
+  <span class="puff inner" style="--x:28%;--d:27s;--t:-26.29s;--w:20px;--o:0.42"><svg viewBox="0 0 160 120"><use href="#pa"/></svg></span>
+  <span class="puff inner" style="--x:28%;--d:27s;--t:-30.14s;--w:20px;--o:0.42"><svg viewBox="0 0 160 120"><use href="#pb" transform="matrix(-1 0 0 1 160 0)"/></svg></span>
+  <span class="puff inner" style="--x:72%;--d:25s;--t:-3.0s;--w:18px;--o:0.42"><svg viewBox="0 0 160 120"><use href="#pc"/></svg></span>
+  <span class="puff inner" style="--x:72%;--d:25s;--t:-6.57s;--w:18px;--o:0.42"><svg viewBox="0 0 160 120"><use href="#pa" transform="matrix(-1 0 0 1 160 0)"/></svg></span>
+  <span class="puff inner" style="--x:72%;--d:25s;--t:-10.14s;--w:18px;--o:0.42"><svg viewBox="0 0 160 120"><use href="#pb"/></svg></span>
+  <span class="puff inner" style="--x:72%;--d:25s;--t:-13.71s;--w:18px;--o:0.42"><svg viewBox="0 0 160 120"><use href="#pc" transform="matrix(-1 0 0 1 160 0)"/></svg></span>
+  <span class="puff inner" style="--x:72%;--d:25s;--t:-17.29s;--w:18px;--o:0.42"><svg viewBox="0 0 160 120"><use href="#pa"/></svg></span>
+  <span class="puff inner" style="--x:72%;--d:25s;--t:-20.86s;--w:18px;--o:0.42"><svg viewBox="0 0 160 120"><use href="#pb" transform="matrix(-1 0 0 1 160 0)"/></svg></span>
+  <span class="puff inner" style="--x:72%;--d:25s;--t:-24.43s;--w:18px;--o:0.42"><svg viewBox="0 0 160 120"><use href="#pc"/></svg></span>
+  <span class="puff" style="--x:94%;--d:23s;--t:-11.0s;--w:14px;--o:0.5"><svg viewBox="0 0 160 120"><use href="#pa" transform="matrix(-1 0 0 1 160 0)"/></svg></span>
+  <span class="puff" style="--x:94%;--d:23s;--t:-14.29s;--w:14px;--o:0.5"><svg viewBox="0 0 160 120"><use href="#pb"/></svg></span>
+  <span class="puff" style="--x:94%;--d:23s;--t:-17.57s;--w:14px;--o:0.5"><svg viewBox="0 0 160 120"><use href="#pc" transform="matrix(-1 0 0 1 160 0)"/></svg></span>
+  <span class="puff" style="--x:94%;--d:23s;--t:-20.86s;--w:14px;--o:0.5"><svg viewBox="0 0 160 120"><use href="#pa"/></svg></span>
+  <span class="puff" style="--x:94%;--d:23s;--t:-24.14s;--w:14px;--o:0.5"><svg viewBox="0 0 160 120"><use href="#pb" transform="matrix(-1 0 0 1 160 0)"/></svg></span>
+  <span class="puff" style="--x:94%;--d:23s;--t:-27.43s;--w:14px;--o:0.5"><svg viewBox="0 0 160 120"><use href="#pc"/></svg></span>
+  <span class="puff" style="--x:94%;--d:23s;--t:-30.71s;--w:14px;--o:0.5"><svg viewBox="0 0 160 120"><use href="#pa" transform="matrix(-1 0 0 1 160 0)"/></svg></span>
+</div>
 <canvas class="sparks" aria-hidden="true"></canvas>
 <main>
   <section class="hero">
-    <div class="hero-inner">
       <h1><img src="assets/campfire-logo.png" alt="Campfire" width="886" height="231"></h1>
       <a class="btn" href="#work-with-us" data-open-form aria-haspopup="dialog">Work with Us <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
-    </div>
   </section>
 
   <section class="team" id="team" aria-label="Our team">
