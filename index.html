@@ -56,8 +56,8 @@ p{margin:0}
   -webkit-mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.85) 40%,rgba(0,0,0,.45) 75%,rgba(0,0,0,.15) 100%);
   mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.85) 40%,rgba(0,0,0,.45) 75%,rgba(0,0,0,.15) 100%)}
 .smoke::before,.smoke::after{content:"";position:absolute;left:-10%;right:-10%;top:0;will-change:transform}
-.smoke::before{height:calc(100% + 1024px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1024' height='1024'%3E%3Cfilter id='s' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0039 0.0068' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.40  0 0 0 0 0.34  0 0 0 0 0.29  0 0 0 2.3 -0.82'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23s%29'/%3E%3C/svg%3E") 0 0/1024px 1024px repeat;opacity:.55;animation:smoke-a 48s linear infinite}
-.smoke::after{height:calc(100% + 1400px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1400' height='1400'%3E%3Cfilter id='s' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0029 0.0049' numOctaves='3' seed='23' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.40  0 0 0 0 0.34  0 0 0 0 0.29  0 0 0 2.3 -0.82'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23s%29'/%3E%3C/svg%3E") 0 0/1400px 1400px repeat;opacity:.42;animation:smoke-b 74s linear infinite}
+.smoke::before{height:calc(100% + 1024px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1024' height='1024'%3E%3Cfilter id='s' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0039 0.0068' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.40  0 0 0 0 0.34  0 0 0 0 0.29  0 0 0 2.3 -0.82'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23s%29'/%3E%3C/svg%3E") 0 0/1024px 1024px repeat;opacity:.34;animation:smoke-a 36s linear infinite}
+.smoke::after{height:calc(100% + 1400px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1400' height='1400'%3E%3Cfilter id='s' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0029 0.0049' numOctaves='3' seed='23' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.40  0 0 0 0 0.34  0 0 0 0 0.29  0 0 0 2.3 -0.82'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23s%29'/%3E%3C/svg%3E") 0 0/1400px 1400px repeat;opacity:.26;animation:smoke-b 56s linear infinite}
 @keyframes smoke-a{to{transform:translate3d(0,-1024px,0)}}
 @keyframes smoke-b{to{transform:translate3d(0,-1400px,0)}}
 main{position:relative;z-index:1}
@@ -73,22 +73,23 @@ main{position:relative;z-index:1}
 @media (hover:hover) and (pointer:fine){ .btn:hover{background:var(--log)} }
 
 /* ---------- top: the logo, what we do, one action ---------- */
-main{flex:1;display:flex;flex-direction:column;justify-content:center;gap:clamp(28px,6vh,72px);padding-block:clamp(24px,4vh,56px)}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;gap:clamp(24px,5vh,64px);padding-block:clamp(20px,4vh,48px) clamp(12px,2vh,24px)}
 .hero{display:grid;place-items:center;text-align:center}
 .hero-inner{display:grid;justify-items:center;gap:clamp(20px,3.6vh,36px)}
 .hero h1{margin:0}
-.hero h1 img{width:clamp(240px,min(54vw,66vh),760px);height:auto}
+.hero h1 img{width:clamp(260px,min(62vw,72vh),820px);height:auto}
 
 /* ---------- team ---------- */
 .team{padding-block:0}
 /* photo size follows the screen height so the whole page always fits on one screen */
-.founders{--ph:clamp(130px,22vh,250px);display:grid;grid-template-columns:repeat(2,max-content);justify-content:center;gap:clamp(32px,6vw,96px)}
-.founder{display:grid;grid-template-columns:var(--ph) auto;gap:24px;align-items:center;min-width:0}
-.founder .photo{aspect-ratio:4/5;max-width:100%;border-radius:16px;overflow:hidden;background:rgba(23,17,12,.06);box-shadow:var(--shadow)}
+/* photo width follows the screen height so the page always fits on one screen */
+.founders{--ph:clamp(110px,18vh,210px);display:grid;grid-template-columns:repeat(2,var(--ph));justify-content:center;gap:clamp(40px,8vw,120px)}
+.founder{display:grid;justify-items:center;gap:14px;text-align:center;min-width:0}
+.founder .photo{width:100%;aspect-ratio:4/5;max-width:100%;border-radius:16px;overflow:hidden;background:rgba(23,17,12,.06);box-shadow:var(--shadow)}
 .founder .photo img{width:100%;height:100%;object-fit:cover}
-.founder .meta{display:grid;gap:16px;min-width:0}
-.founder h3{font-size:clamp(1.7rem,2.8vw,2.3rem)}
-.links{display:flex;flex-wrap:wrap;gap:8px}
+.founder .meta{display:grid;justify-items:center;gap:10px;min-width:0}
+.founder h3{font-size:clamp(1.35rem,2.2vw,1.85rem);white-space:nowrap}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:max-content;max-width:calc(var(--ph) + 140px)}
 .chip{position:relative;display:inline-flex;align-items:center;gap:8px;font:500 .875rem/1.4 var(--body);text-decoration:none;color:var(--ink);padding:6px 12px;border-radius:8px;border:1px solid var(--line);
   transition:border-color var(--dur-press) ease,background-color var(--dur-press) ease,scale var(--dur-press) var(--ease-out)}
 .chip svg{width:14px;height:14px}
@@ -99,12 +100,12 @@ main{flex:1;display:flex;flex-direction:column;justify-content:center;gap:clamp(
 
 
 /* ---------- brands: names only, in the logo's orange, standing still ---------- */
-.brands{display:grid;justify-items:center;gap:12px;text-align:center}
+.brands{position:relative;z-index:1;display:grid;justify-items:center;gap:10px;text-align:center;padding-block:8px 4px}
 .brands h2{font:600 clamp(1rem,1.6vw,1.125rem)/1.3 var(--display);letter-spacing:-.01em;color:var(--ink)}
 .brands ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 32px;max-width:52rem}
 /* a darker shade of the logo orange so the names read on the warm bottom of the page (about 4:1) */
 .brands li{font:600 clamp(1.0625rem,1.8vw,1.25rem)/1.4 var(--display);letter-spacing:-.01em;color:#B5421A;white-space:nowrap}
-.foot{position:relative;z-index:1;padding-block:12px 20px;text-align:center;font:400 .8125rem/1.4 var(--body);color:var(--ash)}
+.foot{position:relative;z-index:1;padding-block:8px 16px;text-align:center;font:400 .8125rem/1.4 var(--body);color:var(--ash)}
 
 /* ---------- work with us: an in-page form in a modal ---------- */
 /* modal and its overlay share one duration and one curve; the exit is shorter than the entrance */
@@ -168,11 +169,12 @@ textarea.input{min-height:112px;resize:vertical}
 }
 
 @media (max-width:860px){
-  .brands ul{gap:4px 20px}
+  .brands ul{gap:4px 20px;max-width:17rem}
   .founders{--ph:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:520px;margin-inline:auto}
-  .founder{grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}
-  .founder .meta{gap:10px}
-  .founder h3{font-size:clamp(1.3rem,5vw,1.7rem)}
+  .founder{gap:10px}
+  .links{width:auto;max-width:100%}
+  .founder h3{font-size:clamp(1.2rem,5vw,1.6rem)}
+  .hero h1 img{width:min(82vw,420px)}
 }
 @media (max-width:760px){
   :root{--gutter:20px}
@@ -226,12 +228,12 @@ textarea.input{min-height:112px;resize:vertical}
     </div>
   </section>
 
+</main>
   <section class="brands" aria-labelledby="brands-title">
     <div class="wrap">
       <h2 id="brands-title">300 million+ views generated</h2>
       <ul aria-label="Brands we've worked with">
         <li>Turbo AI</li>
-        <li>Quizard AI</li>
         <li>Unstuck AI</li>
         <li>Phantom</li>
         <li>Playad</li>
@@ -239,7 +241,6 @@ textarea.input{min-height:112px;resize:vertical}
       </ul>
     </div>
   </section>
-</main>
 <footer class="foot">© 2026 Campfire</footer>
 
 <dialog class="form-dialog" id="brand-dialog" aria-labelledby="form-title">
