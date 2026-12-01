@@ -1,12 +1,12 @@
 <title>Campfire</title>
-<meta name="description" content="Campfire is a social media marketing agency: UGC campaigns, AI video and creator ads.">
+<meta name="description" content="Campfire: social media marketing at scale.">
 <link rel="canonical" href="https://joincampfire.co/">
 <meta name="theme-color" content="#FDF8EC">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Campfire">
 <meta property="og:url" content="https://joincampfire.co/">
 <meta property="og:title" content="Campfire">
-<meta property="og:description" content="Social media marketing agency: UGC campaigns, AI video and creator ads.">
+<meta property="og:description" content="Social media marketing at scale.">
 <meta property="og:image" content="https://joincampfire.co/assets/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -16,320 +16,300 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Instrument+Sans:wght@400;500;600&display=swap">
 <style>
-/* Layout: one continuous page on the logo's cream, from the hero through the team, the content belt and the booking call. */
+/* Layout: one cream page in three parts. The logo and the one action centred on the first screen, then the team, then a quiet strip of brands as the close. */
 :root{
   color-scheme: light;
   --cream:#FDF8EC;        /* logo ground */
-  --ink:#17110C;          /* deck black, warm */
-  --char:#251B14;         /* raised surface on black */
+  --ink:#17110C;          /* warm black */
   --ember:#E8632B;        /* logo orange */
   --log:#B8361A;          /* deep wood red */
   --ash:#6F6155;          /* muted text on cream */
-  --smoke:#B4A595;        /* muted text on black */
-  --ember-ink:#3A1405;    /* dark shade of the logo orange, for text on orange (white only reaches 3.4:1) */
-  --ease:cubic-bezier(.22,1,.36,1);
-  --shadow:0 0 0 1px rgba(23,17,12,.08),0 2px 4px rgba(23,17,12,.08),0 12px 28px -6px rgba(23,17,12,.16);
   --line:rgba(23,17,12,.13);
-  --line-dark:rgba(253,248,236,.13);
+  --shadow:0 0 0 1px rgba(23,17,12,.08),0 2px 4px rgba(23,17,12,.08),0 12px 28px -6px rgba(23,17,12,.16);
+
+  /* motion: one set of named durations and curves, used everywhere */
+  --dur-press:150ms;      /* press, hover, colour */
+  --ease-out:cubic-bezier(.32,.72,0,1);
 
   --display:"Outfit", "Futura", "Avenir Next", system-ui, sans-serif;
   --body:"Instrument Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
-  --mono:"DM Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
   --gutter:40px;
   --wrap:1180px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
+[hidden]{display:none!important}
 body{margin:0;background:var(--cream);color:var(--ink);font:400 1rem/1.5 var(--body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 img{max-width:100%;display:block}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--ember);outline-offset:3px;border-radius:4px}
 .wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gutter)}
-
 h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.035em;line-height:.98;margin:0;text-wrap:balance}
-h2{font-size:clamp(2.2rem,5.4vw,4rem)}
 p{margin:0}
-.label{font:500 .875rem/1.25rem var(--body);letter-spacing:0;color:var(--ash);margin:0}
-.lede{font-size:1.125rem;color:var(--ash);max-width:34rem}
 
-.wood{
-  background:url(assets/wood.jpg) 0 45%/cover,var(--ember);
-  -webkit-box-decoration-break:clone;box-decoration-break:clone;
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  padding-bottom:.08em; /* keep descenders inside the clip */
-}
-
-/* buttons */
-.btn{display:inline-flex;align-items:center;gap:8px;font:600 .9375rem/1.4 var(--body);text-decoration:none;padding:10px 20px;border-radius:10px;border:1px solid transparent;transition:background-color .16s var(--ease),color .16s var(--ease),border-color .16s var(--ease);white-space:nowrap}
+/* ---------- buttons: press scales to .97, colour eases; hover only where a real pointer hovers ---------- */
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 1.25rem/1.4 var(--body);text-decoration:none;padding:.6em 1.2em;border-radius:12px;border:1px solid transparent;background:var(--ink);color:var(--cream);white-space:nowrap;
+  transition:background-color var(--dur-press) ease,color var(--dur-press) ease,transform var(--dur-press) var(--ease-out)}
 .btn svg{width:.9em;height:.9em}
-.btn:active{transform:scale(.98)}
-/* the main call to action: 1.7x the secondary link next to it, padding in em so it keeps its proportions */
-.btn-xl{font-size:1.25rem;padding:.6em 1.2em;border-radius:12px}
-.btn-ink{background:var(--ink);color:var(--cream)}
-.btn-ink:hover{background:var(--log)}
-.btn-ember{background:var(--ember);color:var(--ink)}
-.btn-ember:hover{background:var(--cream)}
-.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
-.btn-ghost:hover{background:rgba(23,17,12,.05);border-color:rgba(23,17,12,.3)}
-.textlink{font-weight:600;text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:2px}
-.textlink:hover{color:var(--log)}
+.btn:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){ .btn:hover{background:var(--log)} }
 
-/* ---------- header: follows the page from cream into night ---------- */
-.site-head{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(253,248,236,.9);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:background-color .3s var(--ease),border-color .3s var(--ease)}
-.site-head.scrolled{border-bottom-color:var(--line)}
-.site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
-.brand img{height:28px;width:auto}
-.nav{display:flex;align-items:center;gap:32px}
-.nav a:not(.btn){font-size:.92rem;font-weight:500;text-decoration:none;color:var(--ash);transition:color .16s var(--ease)}
-.nav a:not(.btn):hover{color:var(--ink)}
-.nav .btn{padding:8px 16px;font-size:.875rem}
-@media (max-width:820px){.nav a:not(.btn){display:none}}
-
-/* ---------- hero ---------- */
-.hero{padding-block:64px 32px;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:64px;align-items:center}
-.hero-copy{display:grid;gap:24px;min-width:0;container-type:inline-size}
-/* three fixed lines, sized to the column so the headline never wraps to a fourth */
-.hero h1{font-size:clamp(2.9rem,7.4vw,6rem);font-size:min(16cqi,6rem);line-height:.96;letter-spacing:-.03em}
-.hero h1 .ln{display:block;white-space:nowrap}
-.hero h1 .ln.wood{padding-block:.14em .26em;margin-block:-.14em -.26em}
-.hero .lede{font-size:clamp(1.05rem,1.4vw,1.2rem)}
-.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:20px 28px;margin-top:8px}
-.proof{display:flex;align-items:center;gap:12px;padding-top:24px;border-top:1px solid var(--line);margin-top:8px;font-size:.875rem;color:var(--ash)}
-.proof b{color:var(--ink);font-weight:600}
-.faces{display:flex;flex:none}
-.faces img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--cream)}
-.faces img+img{margin-left:-12px}
-
-.fan{position:relative;height:clamp(400px,46vw,560px);min-width:0}
-.fan .phone{position:absolute;top:50%;left:50%;width:clamp(170px,19vw,236px);aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:var(--ink);box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 30px 60px -20px rgba(60,25,8,.45),0 8px 18px -6px rgba(60,25,8,.25);color:var(--cream);transform-origin:50% 90%;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
-.fan .phone img{width:100%;height:100%;object-fit:cover}
-.fan .p1{transform:translate(-110%,-52%) rotate(-8deg)}
-.fan .p2{transform:translate(-50%,-60%) rotate(0deg);z-index:2}
-.fan .p3{transform:translate(10%,-52%) rotate(8deg)}
-.fan .phone:hover{z-index:3}
-.fan .p1:hover{transform:translate(-110%,-56%) rotate(-6deg)}
-.fan .p3:hover{transform:translate(10%,-56%) rotate(6deg)}
-.fan .p2:hover{transform:translate(-50%,-64%)}
-.is-loading .fan .p1,.is-loading .fan .p3{transform:translate(-50%,-56%) rotate(0)}
-
-@media (max-width:860px){
-  .hero .wrap{grid-template-columns:minmax(0,1fr)}
-  .fan{height:auto;display:flex;gap:12px;justify-content:center}
-  .fan .phone,.is-loading .fan .phone{position:relative;top:auto;left:auto;transform:none!important;width:min(31%,180px)}
-  .hero{padding-block:40px 24px}
-  .hero .wrap{gap:32px}
-  .fan .p2{margin-top:-16px}
-}
-
-/* ---------- companies: conveyor belt ---------- */
-.clients{padding-block:8px;display:grid;gap:12px}
-.clients>.wrap{width:100%}
-.belt{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
-.belt-track{display:flex;width:max-content;will-change:transform}
-.belt ul{list-style:none;margin:0;padding:0 3.5rem 0 0;display:flex;gap:3.5rem;flex:none}
-/* both belts drift on their own, pause under the mouse, and can be dragged or swiped sideways */
-.belt,.reels{cursor:grab;-webkit-user-select:none;user-select:none;touch-action:pan-y;overscroll-behavior-x:contain}
-.belt.dragging,.reels.dragging{cursor:grabbing}
-.belt img,.reel video{-webkit-user-drag:none}
-.client{display:flex;align-items:center;gap:12px;flex:none}
-.client img{width:48px;height:48px;border-radius:12px;flex:none;box-shadow:var(--shadow)}
-.client b{display:block;font:600 1.02rem/1.2 var(--display);letter-spacing:-.01em;white-space:nowrap}
-.client span{display:block;font-size:.8125rem;color:var(--ash);line-height:1.25;white-space:nowrap}
-
-.page{position:relative;background:var(--cream)}
-
-/* ---------- work ---------- */
-.work{padding-top:64px}
-.reels{--card-w:clamp(200px,21vw,320px);--gap:20px;position:relative;margin-top:20px;height:calc(var(--card-w) * 16 / 9);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.reel{position:absolute;top:0;left:calc(var(--gutter) + var(--i) * (var(--card-w) + var(--gap)));width:var(--card-w);aspect-ratio:9/16;margin:0;border-radius:16px;overflow:hidden;background:var(--char);box-shadow:var(--shadow);will-change:transform}
-.reel video{width:100%;height:100%;object-fit:cover;display:block}
-.reel::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(23,17,12,0) 58%,rgba(23,17,12,.85) 100%)}
-.reel.has-sound{box-shadow:0 0 0 2px var(--ember),0 2px 4px rgba(23,17,12,.08),0 12px 28px -6px rgba(23,17,12,.16)}
-.sound{position:absolute;top:12px;right:12px;z-index:5;touch-action:manipulation;width:40px;height:40px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:rgba(23,17,12,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--cream);cursor:pointer;transition:background-color .16s var(--ease),color .16s var(--ease)}
-.sound:hover{background:rgba(23,17,12,.82)}
-.sound svg{width:18px;height:18px}
-.sound .on,.sound[aria-pressed="true"] .off{display:none}
-.sound[aria-pressed="true"] .on{display:block}
-.sound[aria-pressed="true"]{background:var(--ember);color:var(--ember-ink)}
+/* ---------- top: the logo, what we do, one action ---------- */
+.hero{min-height:88svh;display:grid;place-items:center;padding-block:64px;text-align:center}
+.hero-inner{display:grid;justify-items:center;gap:24px}
+.hero h1{margin:0}
+.hero h1 img{width:clamp(260px,46vw,620px);height:auto}
+.tagline{font:600 clamp(1.25rem,2.4vw,1.75rem)/1.2 var(--display);letter-spacing:-.01em;color:var(--ink)}
+.hero .btn{margin-top:16px}
 
 /* ---------- team ---------- */
-.team{padding-block:48px 0}
+.team{padding-block:32px 0}
 .team-head{display:grid;gap:16px;max-width:46rem}
+.team h2{font-size:clamp(2.2rem,5.4vw,4rem)}
+.lede{font-size:1.125rem;color:var(--ash);max-width:34rem}
 .founders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:40px}
 .founder{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:center;min-width:0}
 .founder .photo{aspect-ratio:4/5;max-width:100%;border-radius:16px;overflow:hidden;background:rgba(23,17,12,.06);box-shadow:var(--shadow)}
-.founder .photo img{width:100%;height:100%;object-fit:cover;filter:saturate(.92) contrast(1.02)}
+.founder .photo img{width:100%;height:100%;object-fit:cover}
 .founder .meta{display:grid;gap:16px;min-width:0}
 .founder h3{font-size:clamp(1.7rem,2.8vw,2.3rem)}
 .links{display:flex;flex-wrap:wrap;gap:8px}
-.chip{display:inline-flex;align-items:center;gap:8px;font:500 .875rem/1.4 var(--body);text-decoration:none;color:var(--ink);padding:6px 12px;border-radius:8px;border:1px solid var(--line);transition:border-color .16s var(--ease),background-color .16s var(--ease)}
-.chip:hover{border-color:var(--ink);background:rgba(23,17,12,.05)}
+.chip{position:relative;display:inline-flex;align-items:center;gap:8px;font:500 .875rem/1.4 var(--body);text-decoration:none;color:var(--ink);padding:6px 12px;border-radius:8px;border:1px solid var(--line);
+  transition:border-color var(--dur-press) ease,background-color var(--dur-press) ease,transform var(--dur-press) var(--ease-out)}
 .chip svg{width:14px;height:14px}
-@media (max-width:960px){.founders{grid-template-columns:minmax(0,1fr)}.founder{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
-@media (max-width:480px){.founder{grid-template-columns:minmax(0,1fr)}.founder .photo{aspect-ratio:4/3}.founder .photo img{object-position:50% 35%}}
+.chip:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){ .chip:hover{border-color:var(--ink);background:rgba(23,17,12,.05)} }
+/* touch: the chips are 34px tall, so grow what a finger can hit to 44px without changing how they look */
+@media (pointer:coarse){ .chip::before{content:"";position:absolute;inset:50% auto auto 50%;width:max(100%,44px);height:max(100%,44px);translate:-50% -50%} }
 
-/* ---------- contact ---------- */
-.contact{position:relative;padding-block:96px 0;overflow:hidden}
-.contact .inner{display:grid;justify-items:start;gap:24px;max-width:48rem}
-.contact h2{font-size:clamp(3rem,9vw,7.4rem);letter-spacing:-.055em;line-height:.88}
-.contact .actions{display:flex;flex-wrap:wrap;gap:12px}
-.foot{margin-top:80px;border-top:1px solid var(--line);padding-block:24px 32px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;font:400 .8rem/1.4 var(--mono);color:var(--ash)}
-.foot img{height:24px;width:auto}
-.foot nav{display:flex;flex-wrap:wrap;gap:20px}
-.foot a{text-decoration:none}
-.foot a:hover{color:var(--ink)}
+/* ---------- brands: the close, kept small ---------- */
+.clients{padding-block:64px 80px;display:grid;gap:16px}
+.clients>.wrap{width:100%}
+.label{font:500 .875rem/1.25rem var(--body);color:var(--ash)}
+.belt{overflow:hidden;cursor:grab;-webkit-user-select:none;user-select:none;touch-action:pan-y;overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.belt.dragging{cursor:grabbing}
+.belt-track{display:flex;width:max-content;will-change:transform}
+.belt ul{list-style:none;margin:0;padding:0 40px 0 0;display:flex;gap:40px;flex:none}
+.client{display:flex;align-items:center;gap:12px;flex:none}
+.client img{width:36px;height:36px;border-radius:9px;flex:none;box-shadow:var(--shadow);-webkit-user-drag:none}
+.client b{display:block;font:600 .9375rem/1.2 var(--display);letter-spacing:-.01em;white-space:nowrap}
+.client span{display:block;font-size:.75rem;color:var(--ash);line-height:1.3;white-space:nowrap}
 
-
-@media (max-width:760px){
-  :root{--gutter:20px}
-  .work{padding-top:48px}
-  .team{padding-top:40px}
-  .contact{padding-top:64px}
-  .foot{margin-top:56px}
-  .reels{--gap:12px}
-  .founders{gap:24px}
+/* ---------- work with us: an in-page form in a modal ---------- */
+/* modal and its overlay share one duration and one curve; the exit is shorter than the entrance */
+:root{--dur-modal-in:260ms;--dur-modal-out:190ms;--dur-move:220ms;--ease-in-out:cubic-bezier(.77,0,.175,1)}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+dialog.form-dialog{padding:0;border:0;margin:0;max-width:none;max-height:none;width:100%;height:100%;background:transparent;overflow:hidden}
+dialog.form-dialog::backdrop{background:transparent}
+.form-scrim{position:fixed;inset:0;background:rgba(23,17,12,.42);opacity:0;transition:opacity var(--dur-modal-in) var(--ease-out)}
+.form-scroll{position:fixed;inset:0;overflow-y:auto;display:grid;place-items:center;padding:32px 20px;overscroll-behavior:contain}
+.form-panel{position:relative;width:min(100%,560px);background:#FFFDF7;border-radius:20px;padding:40px;box-shadow:0 0 0 1px rgba(23,17,12,.06),0 2px 4px rgba(23,17,12,.06),0 12px 28px -6px rgba(23,17,12,.16);
+  opacity:0;transform:scale(.97);transition:opacity var(--dur-modal-in) var(--ease-out),transform var(--dur-modal-in) var(--ease-out)}
+.form-dialog.is-open .form-scrim{opacity:1}
+.form-dialog.is-open .form-panel{opacity:1;transform:none}
+.form-dialog.is-closing .form-scrim{opacity:0;transition-duration:var(--dur-modal-out)}
+.form-dialog.is-closing .form-panel{opacity:0;transform:scale(.97);transition-duration:var(--dur-modal-out)}
+.form-close{position:absolute;top:20px;right:20px;width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:10px;background:transparent;color:var(--ash);cursor:pointer;
+  transition:background-color var(--dur-press) ease,color var(--dur-press) ease,transform var(--dur-press) var(--ease-out)}
+.form-close svg{width:18px;height:18px}
+.form-close:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){ .form-close:hover{background:rgba(23,17,12,.06);color:var(--ink)} }
+.form-panel h2{font-size:clamp(1.75rem,4vw,2.25rem);line-height:1.1;letter-spacing:-.03em;margin-bottom:28px;padding-right:40px}
+.form-grid{display:grid;gap:20px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:grid;gap:8px;min-width:0}
+.field>label,.field>.field-label{font:500 .9375rem/1.4 var(--body);color:var(--ink)}
+.field .opt{color:var(--ash);font-weight:400}
+.input{width:100%;font:400 1rem/1.4 var(--body);color:var(--ink);background:rgba(23,17,12,.05);border:1px solid transparent;border-radius:12px;padding:12px 16px;outline:none;
+  transition:border-color var(--dur-press) ease,background-color var(--dur-press) ease}
+.input::placeholder{color:#9A8D80}
+.input:focus{border-color:rgba(23,17,12,.35);background:#fff}
+.input[aria-invalid="true"]{border-color:#C2412D;background:#FFF6F3}
+textarea.input{min-height:112px;resize:vertical}
+.err{font:400 .8125rem/1.4 var(--body);color:#B1361F}
+.err:empty{display:none}
+/* segmented controls: the selected pill slides between options (it moves on screen, so ease-in-out) */
+.seg{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:4px;border-radius:12px;background:rgba(23,17,12,.05)}
+.seg-pill{position:absolute;top:4px;bottom:4px;left:4px;border-radius:8px;background:#fff;box-shadow:0 0 0 1px rgba(23,17,12,.06),0 1px 2px rgba(23,17,12,.08),0 4px 10px -4px rgba(23,17,12,.14);opacity:0;
+  transition:transform var(--dur-move) var(--ease-in-out),width var(--dur-move) var(--ease-in-out),opacity var(--dur-press) ease}
+.seg.has-value .seg-pill{opacity:1}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{position:relative;z-index:1;display:grid;place-items:center;min-height:44px;padding:8px 12px;border-radius:8px;font:500 .9375rem/1.4 var(--body);color:var(--ash);cursor:pointer;-webkit-user-select:none;user-select:none;transition:color var(--dur-press) ease}
+.seg input:checked+label{color:var(--ink);font-weight:600}
+.seg input:focus-visible+label{outline:2px solid var(--ember);outline-offset:-2px}
+.seg[aria-invalid="true"]{box-shadow:inset 0 0 0 1px #C2412D}
+.form-submit{width:100%;justify-content:center;margin-top:8px;font-size:1.0625rem}
+.form-submit[disabled]{opacity:.7;cursor:default}
+.form-note{font:400 .8125rem/1.4 var(--body);color:var(--ash);text-align:center}
+.form-done{display:grid;gap:12px;text-align:left;padding-block:8px 4px}
+.form-done h2{margin-bottom:0}
+.form-done p{color:var(--ash);font-size:1.0625rem;max-width:36ch}
+.form-done .btn{justify-self:start;margin-top:12px;font-size:1rem}
+@media (max-width:560px){
+  .form-scroll{padding:16px 12px;place-items:end center}
+  .form-panel{padding:28px 20px 24px;border-radius:18px}
+  .form-row{grid-template-columns:1fr}
+  .form-close{top:12px;right:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .form-panel,.form-dialog.is-closing .form-panel{transform:none}
+  .seg-pill{transition:opacity var(--dur-press) ease}
 }
 
+@media (max-width:960px){.founders{grid-template-columns:minmax(0,1fr)}.founder{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
+@media (max-width:760px){
+  :root{--gutter:20px}
+  .hero{min-height:80svh;padding-block:48px}
+  .team{padding-top:16px}
+  .founders{gap:24px}
+  .clients{padding-block:48px 64px}
+}
+@media (max-width:480px){.founder{grid-template-columns:minmax(0,1fr)}.founder .photo{aspect-ratio:4/3}.founder .photo img{object-position:50% 35%}}
+
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  .btn,.chip{transition:background-color var(--dur-press) ease,color var(--dur-press) ease,border-color var(--dur-press) ease}
+  .btn:active,.chip:active{transform:none}
 }
 </style>
 
-<div class="page" id="page">
-<header class="site-head" id="top">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="Campfire home"><img src="assets/campfire-logo.png" alt="campfire" width="886" height="231"></a>
-    <nav class="nav" aria-label="Primary">
-      <a href="#team">Team</a>
-      <a href="#work">Work</a>
-      <a class="btn btn-ghost" href="https://calendly.com/gavin-joincampfire/call" target="_blank" rel="noopener">Book a call</a>
-    </nav>
-  </div>
-</header>
-
 <main>
-  <section class="hero is-loading" id="hero">
-    <div class="wrap">
-      <div class="hero-copy">
-        <h1><span class="ln">Social Media</span> <span class="ln">Marketing</span></h1>
-        <p class="lede">Campfire is a social media marketing agency. UGC is our core, alongside AI video and creator ads. We find the creators, approve every script and video, and keep posting until your view goals are hit.</p>
-        <div class="hero-actions">
-          <a class="btn btn-ink btn-xl" href="https://calendly.com/gavin-joincampfire/call" target="_blank" rel="noopener">Book a call <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
-          <a class="textlink" href="#work">See videos</a>
-        </div>
-        <div class="proof">
-          <div class="faces"><img src="assets/toby-face.jpg" alt="" width="38" height="38"><img src="assets/gavin-face.jpg" alt="" width="38" height="38"></div>
-          <p>Run by Toby Leng and Gavin Cheng, who have collectively generated <b>250M+ views</b>.</p>
-        </div>
-      </div>
+  <section class="hero">
+    <div class="hero-inner">
+      <h1><img src="assets/campfire-logo.png" alt="Campfire" width="886" height="231"></h1>
+      <p class="tagline">Social Media Marketing at scale</p>
+      <a class="btn" href="#work-with-us" data-open-form aria-haspopup="dialog">Work with Us <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+    </div>
+  </section>
 
-      <div class="fan" aria-label="Campfire creators">
-        <div class="phone p1"><img src="assets/hero-lizzie.jpg" alt="Lizzie, a Campfire creator" width="540" height="960"></div>
-        <div class="phone p2"><img src="assets/hero-alisha.jpg" alt="Alisha, a Campfire creator" width="540" height="960"></div>
-        <div class="phone p3"><img src="assets/hero-lydia.jpg" alt="Lydia, a Campfire creator" width="540" height="960"></div>
+  <section class="team" id="team">
+    <div class="wrap">
+      <div class="team-head">
+        <h2>Our team</h2>
+        <p class="lede">We've collectively generated over 250 million views and have built audiences ourselves alongside running campaigns for anyone else. Every Campfire creator will learn how to go viral.</p>
+      </div>
+      <div class="founders">
+        <article class="founder">
+          <div class="photo"><img src="assets/toby.jpg" alt="Toby Leng" width="960" height="1200" loading="lazy"></div>
+          <div class="meta">
+            <h3>Toby Leng</h3>
+            <div class="links">
+              <a class="chip" href="https://www.instagram.com/toby.lengg/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.75" y="1.75" width="12.5" height="12.5" rx="3.5"/><circle cx="8" cy="8" r="3"/><circle cx="11.9" cy="4.1" r=".6" fill="currentColor" stroke="none"/></svg>Instagram</a>
+              <a class="chip" href="https://www.linkedin.com/in/tobyleng/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1.5" y="5.5" width="2.6" height="9"/><circle cx="2.8" cy="2.8" r="1.5"/><path d="M6.2 5.5h2.5v1.3c.4-.8 1.4-1.5 2.8-1.5 2.4 0 3 1.5 3 3.6v5.6h-2.6V9.6c0-1.1-.2-2-1.4-2-1.3 0-1.7.9-1.7 2.1v4.8H6.2z"/></svg>LinkedIn</a>
+            </div>
+          </div>
+        </article>
+        <article class="founder">
+          <div class="photo"><img src="assets/gavin.jpg" alt="Gavin Cheng" width="960" height="1200" loading="lazy"></div>
+          <div class="meta">
+            <h3>Gavin Cheng</h3>
+            <div class="links">
+              <a class="chip" href="https://www.instagram.com/gavinchengg/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.75" y="1.75" width="12.5" height="12.5" rx="3.5"/><circle cx="8" cy="8" r="3"/><circle cx="11.9" cy="4.1" r=".6" fill="currentColor" stroke="none"/></svg>Instagram</a>
+              <a class="chip" href="https://www.linkedin.com/in/gavinchengg/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1.5" y="5.5" width="2.6" height="9"/><circle cx="2.8" cy="2.8" r="1.5"/><path d="M6.2 5.5h2.5v1.3c.4-.8 1.4-1.5 2.8-1.5 2.4 0 3 1.5 3 3.6v5.6h-2.6V9.6c0-1.1-.2-2-1.4-2-1.3 0-1.7.9-1.7 2.1v4.8H6.2z"/></svg>LinkedIn</a>
+            </div>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
   <section class="clients" aria-label="Brands we've worked with">
-    <div class="wrap"><p class="label">Brands we've worked with</p></div>
+    <div class="wrap"><h2 class="label">Brands we've worked with</h2></div>
     <div class="belt">
       <div class="belt-track">
         <ul>
-          <li class="client"><img src="assets/logo-turbo.jpg" alt="" width="48" height="48"><div><b>Turbo AI</b><span>AI study app</span></div></li>
-          <li class="client"><img src="assets/logo-quizard.jpg" alt="" width="48" height="48"><div><b>Quizard AI</b><span>AI homework helper</span></div></li>
-          <li class="client"><img src="assets/logo-unstuck.jpg" alt="" width="48" height="48"><div><b>Unstuck AI</b><span>AI study tool</span></div></li>
-          <li class="client"><img src="assets/logo-phantom.jpg" alt="" width="48" height="48"><div><b>Phantom</b><span>Crypto wallet</span></div></li>
-          <li class="client"><img src="assets/logo-playad.jpg" alt="" width="48" height="48"><div><b>Playad</b><span>AI marketing tool</span></div></li>
-          <li class="client"><img src="assets/logo-ditto.jpg" alt="" width="48" height="48"><div><b>Ditto</b><span>Campus matchmaker</span></div></li>
+          <li class="client"><img src="assets/logo-turbo.jpg" alt="" width="36" height="36"><div><b>Turbo AI</b><span>AI study app</span></div></li>
+          <li class="client"><img src="assets/logo-quizard.jpg" alt="" width="36" height="36"><div><b>Quizard AI</b><span>AI homework helper</span></div></li>
+          <li class="client"><img src="assets/logo-unstuck.jpg" alt="" width="36" height="36"><div><b>Unstuck AI</b><span>AI study tool</span></div></li>
+          <li class="client"><img src="assets/logo-phantom.jpg" alt="" width="36" height="36"><div><b>Phantom</b><span>Crypto wallet</span></div></li>
+          <li class="client"><img src="assets/logo-playad.jpg" alt="" width="36" height="36"><div><b>Playad</b><span>AI marketing tool</span></div></li>
+          <li class="client"><img src="assets/logo-ditto.jpg" alt="" width="36" height="36"><div><b>Ditto</b><span>Campus matchmaker</span></div></li>
         </ul>
       </div>
     </div>
   </section>
-
-    <section class="team" id="team">
-      <div class="wrap">
-        <div class="team-head">
-          <h2>Our team</h2>
-          <p class="lede">We've collectively generated over 250 million views and have built audiences ourselves alongside running campaigns for anyone else. Every Campfire creator will learn how to go viral.</p>
-        </div>
-        <div class="founders">
-          <article class="founder">
-            <div class="photo"><img src="assets/toby.jpg" alt="Toby Leng" width="960" height="1200" loading="lazy"></div>
-            <div class="meta">
-              <h3>Toby Leng</h3>
-              <div class="links">
-                <a class="chip" href="https://www.instagram.com/toby.lengg/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.75" y="1.75" width="12.5" height="12.5" rx="3.5"/><circle cx="8" cy="8" r="3"/><circle cx="11.9" cy="4.1" r=".6" fill="currentColor" stroke="none"/></svg>Instagram</a>
-                <a class="chip" href="https://www.linkedin.com/in/tobyleng/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1.5" y="5.5" width="2.6" height="9"/><circle cx="2.8" cy="2.8" r="1.5"/><path d="M6.2 5.5h2.5v1.3c.4-.8 1.4-1.5 2.8-1.5 2.4 0 3 1.5 3 3.6v5.6h-2.6V9.6c0-1.1-.2-2-1.4-2-1.3 0-1.7.9-1.7 2.1v4.8H6.2z"/></svg>LinkedIn</a>
-              </div>
-            </div>
-          </article>
-          <article class="founder">
-            <div class="photo"><img src="assets/gavin.jpg" alt="Gavin Cheng" width="960" height="1200" loading="lazy"></div>
-            <div class="meta">
-              <h3>Gavin Cheng</h3>
-              <div class="links">
-                <a class="chip" href="https://www.instagram.com/gavinchengg/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.75" y="1.75" width="12.5" height="12.5" rx="3.5"/><circle cx="8" cy="8" r="3"/><circle cx="11.9" cy="4.1" r=".6" fill="currentColor" stroke="none"/></svg>Instagram</a>
-                <a class="chip" href="https://www.linkedin.com/in/gavinchengg/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1.5" y="5.5" width="2.6" height="9"/><circle cx="2.8" cy="2.8" r="1.5"/><path d="M6.2 5.5h2.5v1.3c.4-.8 1.4-1.5 2.8-1.5 2.4 0 3 1.5 3 3.6v5.6h-2.6V9.6c0-1.1-.2-2-1.4-2-1.3 0-1.7.9-1.7 2.1v4.8H6.2z"/></svg>LinkedIn</a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="work" id="work">
-    <div class="wrap"><h2 class="label">Content Examples</h2></div>
-    <div class="reels" role="group" aria-label="AI and creator content">
-      <figure class="reel" style="--i:0" aria-label="AI video"><video src="assets/ai-1.mp4" poster="assets/ai-1.jpg" muted loop playsinline preload="metadata" disablepictureinpicture disableremoteplayback aria-hidden="true"></video><button class="sound" type="button" aria-pressed="false" aria-label="Unmute video"><svg class="off" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13.5 7.5l5 5M18.5 7.5l-5 5"/></svg><svg class="on" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13.5 7.2a4 4 0 0 1 0 5.6M15.8 5a7 7 0 0 1 0 10"/></svg></button></figure>
-      <figure class="reel" style="--i:1" aria-label="Campaign video"><video src="assets/vid-1.mp4" poster="assets/vid-1.jpg" muted loop playsinline preload="metadata" disablepictureinpicture disableremoteplayback aria-hidden="true"></video><button class="sound" type="button" aria-pressed="false" aria-label="Unmute video"><svg class="off" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13.5 7.5l5 5M18.5 7.5l-5 5"/></svg><svg class="on" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13.5 7.2a4 4 0 0 1 0 5.6M15.8 5a7 7 0 0 1 0 10"/></svg></button></figure>
-      <figure class="reel" style="--i:2" aria-label="Campaign video"><video src="assets/tt-3.mp4" poster="assets/tt-3.jpg" muted loop playsinline preload="metadata" disablepictureinpicture disableremoteplayback aria-hidden="true"></video><button class="sound" type="button" aria-pressed="false" aria-label="Unmute video"><svg class="off" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13.5 7.5l5 5M18.5 7.5l-5 5"/></svg><svg class="on" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13.5 7.2a4 4 0 0 1 0 5.6M15.8 5a7 7 0 0 1 0 10"/></svg></button></figure>
-      <figure class="reel" style="--i:3" aria-label="AI video"><video src="assets/ai-2.mp4" poster="assets/ai-2.jpg" muted loop playsinline preload="metadata" disablepictureinpicture disableremoteplayback aria-hidden="true"></video><button class="sound" type="button" aria-pressed="false" aria-label="Unmute video"><svg class="off" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13.5 7.5l5 5M18.5 7.5l-5 5"/></svg><svg class="on" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13.5 7.2a4 4 0 0 1 0 5.6M15.8 5a7 7 0 0 1 0 10"/></svg></button></figure>
-      <figure class="reel" style="--i:4" aria-label="Campaign video"><video src="assets/vid-2.mp4" poster="assets/vid-2.jpg" muted loop playsinline preload="metadata" disablepictureinpicture disableremoteplayback aria-hidden="true"></video><button class="sound" type="button" aria-pressed="false" aria-label="Unmute video"><svg class="off" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13.5 7.5l5 5M18.5 7.5l-5 5"/></svg><svg class="on" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13.5 7.2a4 4 0 0 1 0 5.6M15.8 5a7 7 0 0 1 0 10"/></svg></button></figure>
-    </div>
-    </section>
-
-
-
-    <section class="contact" id="contact">
-      <div class="wrap">
-        <div class="inner">
-          <h2>Book a call</h2>
-          <div class="actions">
-            <a class="btn btn-ember" href="https://calendly.com/gavin-joincampfire/call" target="_blank" rel="noopener">Reach out <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
-          </div>
-        </div>
-        <footer class="foot">
-          <img src="assets/campfire-logo.png" alt="campfire" width="886" height="231">
-          <nav aria-label="Footer">
-            <a href="https://www.instagram.com/toby.lengg/" target="_blank" rel="noopener">Toby / IG</a>
-            <a href="https://www.linkedin.com/in/tobyleng/" target="_blank" rel="noopener">Toby / LinkedIn</a>
-            <a href="https://www.instagram.com/gavinchengg/" target="_blank" rel="noopener">Gavin / IG</a>
-            <a href="https://www.linkedin.com/in/gavinchengg/" target="_blank" rel="noopener">Gavin / LinkedIn</a>
-          </nav>
-          <span>© 2026 Campfire</span>
-        </footer>
-      </div>
-    </section>
 </main>
-</div>
 
+<dialog class="form-dialog" id="brand-dialog" aria-labelledby="form-title">
+  <div class="form-scrim" data-close-form></div>
+  <div class="form-scroll" data-close-form>
+    <div class="form-panel">
+      <button class="form-close" type="button" data-close-form aria-label="Close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+
+      <form id="brand-form" novalidate>
+        <h2 id="form-title">Tell us about your brand</h2>
+        <div class="form-grid">
+          <div class="form-row">
+            <div class="field">
+              <label for="f-name">Your name</label>
+              <input class="input" id="f-name" name="name" autocomplete="name" required>
+              <p class="err" id="e-name"></p>
+            </div>
+            <div class="field">
+              <label for="f-company">Your company</label>
+              <input class="input" id="f-company" name="company" autocomplete="organization" required>
+              <p class="err" id="e-company"></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f-website">Your website</label>
+            <input class="input" id="f-website" name="website" inputmode="url" autocomplete="url" placeholder="yourbrand.com" required>
+            <p class="err" id="e-website"></p>
+          </div>
+
+          <div class="field" role="group" aria-labelledby="l-contact">
+            <span class="field-label" id="l-contact">Best way to reach you</span>
+            <div class="seg has-value" data-seg>
+              <span class="seg-pill" aria-hidden="true"></span>
+              <input type="radio" name="via" id="via-email" value="email" checked><label for="via-email">Email</label>
+              <input type="radio" name="via" id="via-phone" value="phone"><label for="via-phone">Phone</label>
+              <input type="radio" name="via" id="via-x" value="x"><label for="via-x">X</label>
+            </div>
+            <label class="sr-only" for="f-contact" id="l-contact-input">Email address</label>
+            <input class="input" id="f-contact" name="contact" type="email" autocomplete="email" placeholder="you@yourbrand.com" required>
+            <p class="err" id="e-contact"></p>
+          </div>
+
+          <div class="field" role="radiogroup" aria-labelledby="l-budget">
+            <span class="field-label" id="l-budget">Monthly budget</span>
+            <div class="seg" data-seg id="seg-budget">
+              <span class="seg-pill" aria-hidden="true"></span>
+              <input type="radio" name="budget" id="b-50" value="$50K"><label for="b-50">$50K</label>
+              <input type="radio" name="budget" id="b-100" value="$100K"><label for="b-100">$100K</label>
+              <input type="radio" name="budget" id="b-500" value="$500K"><label for="b-500">$500K</label>
+              <input type="radio" name="budget" id="b-1m" value="$1M+"><label for="b-1m">$1M+</label>
+            </div>
+            <p class="err" id="e-budget"></p>
+          </div>
+
+          <div class="field">
+            <label for="f-notes">Anything else? <span class="opt">· Optional</span></label>
+            <textarea class="input" id="f-notes" name="notes" rows="4"></textarea>
+          </div>
+
+          <button class="btn form-submit" type="submit">Send inquiry</button>
+          <p class="err form-note" id="e-submit" role="alert"></p>
+        </div>
+      </form>
+
+      <div class="form-done" id="form-done" hidden>
+        <h2 tabindex="-1">Thanks, we got it</h2>
+        <p>We'll look over your brand and get back to you at the contact you gave us.</p>
+        <button class="btn" type="button" data-close-form>Done</button>
+      </div>
+    </div>
+  </div>
+</dialog>
 
 <script>
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
-  // fan the hero videos out once the page has painted
-  const hero = document.getElementById('hero');
-  requestAnimationFrame(() => setTimeout(() => hero.classList.remove('is-loading'), 120));
-
-  // conveyor belt: three identical copies so the loop never shows a gap
-  const track = document.querySelector('.belt-track');
+  // brands belt: three identical copies so the loop never shows a gap
+  const belt = document.querySelector('.belt');
+  const track = belt.querySelector('.belt-track');
   const list = track.querySelector('ul');
   for (let i = 0; i < 2; i++) {
     const copy = list.cloneNode(true);
@@ -337,165 +317,200 @@ p{margin:0}
     track.appendChild(copy);
   }
 
-  const head = document.querySelector('.site-head');
-  const page = document.getElementById('page');
-  const reels = document.querySelector('.reels');
+  // drifts at a constant rate (linear: the motion is time itself), pauses under the mouse,
+  // drags 1:1 with the pointer and glides a little on release, and swipes with two fingers.
+  // With reduced motion it holds still but can still be dragged.
+  const SPEED = 28; // px per second
+  const st = { offset: 0, vel: 0, hover: false, drag: null, justDragged: false };
+  belt.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') st.hover = true; });
+  belt.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') st.hover = false; });
+  belt.addEventListener('pointerdown', e => {
+    if (e.button !== 0) return;
+    st.drag = { id: e.pointerId, x0: e.clientX, last: e.clientX, t: performance.now(), moved: false };
+    st.vel = 0;
+  });
+  addEventListener('pointermove', e => {
+    const d = st.drag;
+    if (!d || e.pointerId !== d.id) return;
+    if (!d.moved && Math.abs(e.clientX - d.x0) > 5) { d.moved = true; belt.classList.add('dragging'); }
+    if (d.moved) {
+      const dx = e.clientX - d.last, now = performance.now();
+      st.offset -= dx;
+      st.vel = -dx / Math.max(1, now - d.t) * 16;
+      d.t = now;
+    }
+    d.last = e.clientX;
+  });
+  const end = e => {
+    const d = st.drag;
+    if (!d || e.pointerId !== d.id) return;
+    if (d.moved) { belt.classList.remove('dragging'); st.justDragged = true; setTimeout(() => st.justDragged = false, 0); }
+    if (performance.now() - d.t > 80) st.vel = 0;
+    st.drag = null;
+  };
+  addEventListener('pointerup', end);
+  addEventListener('pointercancel', end);
+  belt.addEventListener('click', e => { if (st.justDragged) { e.preventDefault(); e.stopPropagation(); } }, true);
+  belt.addEventListener('dragstart', e => e.preventDefault());
+  belt.addEventListener('wheel', e => {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    st.offset += e.deltaX * (e.deltaMode === 1 ? 16 : 1);
+    st.vel = 0;
+  }, { passive: false });
 
-  const onScroll = () => head.classList.toggle('scrolled', scrollY > 8);
-  addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
-  // ---- belts: drift on their own, pause under the mouse, drag with the mouse, swipe with two fingers
-  const makeBelt = (el, speed, frame) => {
-    const st = { offset: 0, vel: 0, hover: false, drag: null, justDragged: false };
-    el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') st.hover = true; });
-    el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') st.hover = false; });
-    el.addEventListener('pointerdown', e => {
-      if (e.button !== 0 || e.target.closest('button')) return;
-      st.drag = { id: e.pointerId, x0: e.clientX, last: e.clientX, t: performance.now(), moved: false };
-      st.vel = 0;
-    });
-    addEventListener('pointermove', e => {
-      const d = st.drag;
-      if (!d || e.pointerId !== d.id) return;
-      if (!d.moved && Math.abs(e.clientX - d.x0) > 5) { d.moved = true; el.classList.add('dragging'); }
-      if (d.moved) {
-        const dx = e.clientX - d.last, now = performance.now();
-        st.offset -= dx;                                  // drag right, the belt moves right
-        st.vel = -dx / Math.max(1, now - d.t) * 16;       // px per frame, for a little glide on release
-        d.t = now;
-      }
-      d.last = e.clientX;
-    });
-    const end = e => {
-      const d = st.drag;
-      if (!d || e.pointerId !== d.id) return;
-      if (d.moved) { el.classList.remove('dragging'); st.justDragged = true; setTimeout(() => st.justDragged = false, 0); }
-      if (performance.now() - d.t > 80) st.vel = 0;       // held still before letting go: no glide
-      st.drag = null;
-    };
-    addEventListener('pointerup', end);
-    addEventListener('pointercancel', end);
-    // a drag shouldn't also count as a click on whatever it started on
-    el.addEventListener('click', e => { if (st.justDragged) { e.preventDefault(); e.stopPropagation(); } }, true);
-    el.addEventListener('dragstart', e => e.preventDefault());
-    // two-finger trackpad swipe (and shift + wheel) scrolls sideways
-    el.addEventListener('wheel', e => {
-      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
-      e.preventDefault();
-      st.offset += e.deltaX * (e.deltaMode === 1 ? 16 : 1);
-      st.vel = 0;
-    }, { passive: false });
-
-    let last = 0;
-    const tick = t => {
-      const dt = last ? Math.min(t - last, 64) / 1000 : 0; last = t;
-      if (!st.drag) {
-        if (Math.abs(st.vel) > .05) { st.offset += st.vel * dt * 60; st.vel *= Math.pow(.93, dt * 60); } else st.vel = 0;
-        if (!st.hover && !reduce) st.offset += speed * dt;
-      }
-      frame(st.offset);
-      requestAnimationFrame(tick);
-    };
+  const wrap = (v, m) => ((v % m) + m) % m;
+  let last = 0, visible = true;
+  new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(belt);
+  const tick = t => {
+    const dt = last ? Math.min(t - last, 64) / 1000 : 0; last = t;
+    if (!st.drag) {
+      if (Math.abs(st.vel) > .05) { st.offset += st.vel * dt * 60; st.vel *= Math.pow(.93, dt * 60); } else st.vel = 0;
+      if (!st.hover && !reduce && visible) st.offset += SPEED * dt;
+    }
+    const lap = list.offsetWidth || 1;
+    track.style.transform = `translate3d(${-wrap(st.offset, lap).toFixed(2)}px,0,0)`;
     requestAnimationFrame(tick);
   };
-  const wrap = (v, m) => ((v % m) + m) % m;
+  requestAnimationFrame(tick);
 
-  // companies belt: three copies of the list, shifted by one list-width per lap
-  makeBelt(document.querySelector('.belt'), 32, off => {
-    const lap = list.offsetWidth || 1;
-    track.style.transform = `translate3d(${-wrap(off, lap).toFixed(2)}px,0,0)`;
+  // ---- work with us form ----
+  // Where submissions go. Empty in the sandbox: the form validates and shows its thank-you, but sends nothing.
+  const FORM_ENDPOINT = '';
+  const dlg = document.getElementById('brand-dialog');
+  const form = document.getElementById('brand-form');
+  const done = document.getElementById('form-done');
+  const panel = dlg.querySelector('.form-panel');
+  let opener = null;
+
+  const openForm = () => {
+    opener = document.activeElement;
+    form.hidden = false; done.hidden = true;
+    dlg.classList.remove('is-closing');
+    dlg.showModal();
+    // add the open state on the next frame so the entrance transition runs; the timeout covers a tab that isn't painting yet
+    const show = () => { if (!dlg.classList.contains('is-open')) { dlg.classList.add('is-open'); placePills(); } };
+    requestAnimationFrame(show); setTimeout(show, 50);
+    document.getElementById('f-name').focus({ preventScroll: true });
+    if (location.hash !== '#work-with-us') history.replaceState(null, '', '#work-with-us');
+  };
+  const closeForm = () => {
+    if (!dlg.open || dlg.classList.contains('is-closing')) return;
+    dlg.classList.add('is-closing'); dlg.classList.remove('is-open');
+    const finish = () => { dlg.classList.remove('is-closing'); dlg.close(); if (opener) opener.focus({ preventScroll: true }); };
+    if (reduce) finish(); else setTimeout(finish, 190);
+    if (location.hash === '#work-with-us') history.replaceState(null, '', location.pathname + location.search);
+  };
+  document.querySelectorAll('[data-open-form]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openForm(); }));
+  dlg.addEventListener('cancel', e => { e.preventDefault(); closeForm(); });          // Esc
+  dlg.addEventListener('click', e => {
+    const t = e.target;
+    if (t.closest('[data-close-form]') && (!t.closest('.form-panel') || t.closest('button[data-close-form]'))) closeForm();
   });
+  if (location.hash === '#work-with-us') openForm();
 
-  // video belt: cards wrap around individually; only the ones on screen play
-  const reelCards = [...reels.querySelectorAll('.reel')];
-  reelCards.forEach(c => { const v = c.querySelector('video'); v.muted = true; v.defaultMuted = true; });
-  const setPlaying = (c, on) => {
-    if (c._on === on) return;
-    c._on = on;
-    const v = c.querySelector('video');
-    if (on) v.play().catch(() => { c._on = false; }); else v.pause();
+  // segmented controls: slide the white pill under the checked option
+  const segs = [...document.querySelectorAll('[data-seg]')];
+  const placePills = () => segs.forEach(seg => {
+    const pill = seg.querySelector('.seg-pill');
+    const lab = seg.querySelector('input:checked + label');
+    seg.classList.toggle('has-value', !!lab);
+    if (!lab) return;
+    pill.style.width = lab.offsetWidth + 'px';
+    pill.style.transform = `translateX(${lab.offsetLeft - 4}px)`;
+  });
+  segs.forEach(seg => seg.addEventListener('change', placePills));
+  addEventListener('resize', placePills);
+
+  // the contact field follows the chosen channel
+  const contact = document.getElementById('f-contact');
+  const contactLabel = document.getElementById('l-contact-input');
+  const VIA = {
+    email: { type: 'email', ac: 'email', ph: 'you@yourbrand.com', label: 'Email address', mode: 'email' },
+    phone: { type: 'tel', ac: 'tel', ph: '+1 555 123 4567', label: 'Phone number', mode: 'tel' },
+    x:     { type: 'text', ac: 'off', ph: '@yourhandle', label: 'X handle', mode: 'text' }
   };
-  let step = 1, base0 = 0;
-  const sizeBelt = () => {
-    step = reelCards[1].offsetLeft - reelCards[0].offsetLeft;
-    base0 = reelCards[0].offsetLeft;
-    // add a second set if the screen is wider than one lap
-    if (step * reelCards.length < reels.clientWidth + step * 1.5 && !reels.dataset.doubled) {
-      reels.dataset.doubled = '1';
-      const n = reelCards.length;
-      reelCards.slice(0, n).forEach((c, i) => {
-        const copy = c.cloneNode(true);
-        copy.style.setProperty('--i', n + i);
-        copy.setAttribute('aria-hidden', 'true');
-        copy.querySelector('.sound').tabIndex = -1;
-        copy._on = undefined;
-        reels.appendChild(copy);
-        copy.querySelector('video').muted = true;
-        reelCards.push(copy);
-      });
+  form.querySelectorAll('input[name="via"]').forEach(r => r.addEventListener('change', () => {
+    const v = VIA[r.value];
+    contact.type = v.type; contact.autocomplete = v.ac; contact.placeholder = v.ph; contact.inputMode = v.mode;
+    contactLabel.textContent = v.label;
+    contact.value = ''; setErr('contact', ''); touched.delete('contact');
+    contact.focus();
+  }));
+
+  // validation: on blur and on submit, never while someone is still typing a field for the first time;
+  // once a field shows an error it re-checks on every keystroke so the error clears the moment it's fixed
+  const touched = new Set();
+  const setErr = (k, msg) => {
+    const el = k === 'budget' ? document.getElementById('seg-budget') : form.elements[k];
+    if (el && el.setAttribute) el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    const box = document.getElementById('e-' + k); if (box) box.textContent = msg;
+    if (k !== 'budget' && el && el.setAttribute) { if (msg) el.setAttribute('aria-describedby', 'e-' + k); else el.removeAttribute('aria-describedby'); }
+  };
+  const clean = v => (v || '').trim();
+  const check = k => {
+    const v = clean(form.elements[k] ? form.elements[k].value : '');
+    if (k === 'name') return v ? '' : 'Add your name';
+    if (k === 'company') return v ? '' : 'Add your company name';
+    if (k === 'website') {
+      if (!v) return 'Add your website';
+      return /^(https?:\/\/)?[^\s.]+\.[^\s]{2,}/i.test(v) ? '' : 'Enter a web address, like yourbrand.com';
     }
+    if (k === 'contact') {
+      const via = form.elements.via.value;
+      if (!v) return via === 'email' ? 'Add your email' : via === 'phone' ? 'Add your phone number' : 'Add your X handle';
+      if (via === 'email') return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'Enter an email like you@yourbrand.com';
+      if (via === 'phone') return v.replace(/\D/g, '').length >= 7 ? '' : 'Enter a phone number with at least 7 digits';
+      return /^@?[A-Za-z0-9_]{1,15}$/.test(v) ? '' : 'Enter an X handle like @yourbrand';
+    }
+    if (k === 'budget') return form.elements.budget.value ? '' : 'Pick a monthly budget';
+    return '';
   };
-  sizeBelt();
-  addEventListener('resize', sizeBelt);
-  makeBelt(reels, 38, off => {
-    const lap = step * reelCards.length;
-    const rr = reels.getBoundingClientRect();
-    const rowVisible = rr.bottom > 0 && rr.top < innerHeight && !document.hidden;
-    const viewW = reels.clientWidth, cardW = reelCards[0].offsetWidth;
-    reelCards.forEach((c, i) => {
-      const base = base0 + i * step;
-      let x = wrap(base - off, lap);              // position within one lap
-      if (x > lap - step) x -= lap;               // re-enter from the left edge
-      c.style.transform = `translate3d(${(x - base).toFixed(2)}px,0,0)`;
-      const onScreen = rowVisible && x + cardW > 0 && x < viewW;
-      if (!reduce || c.classList.contains('has-sound')) setPlaying(c, onScreen);
+  ['name', 'company', 'website', 'contact'].forEach(k => {
+    const el = form.elements[k];
+    el.addEventListener('blur', () => {
+      // accept messy input, show it back clean
+      el.value = clean(el.value);
+      if (k === 'contact' && form.elements.via.value === 'email') el.value = el.value.toLowerCase();
+      if (k === 'contact' && form.elements.via.value === 'x' && el.value && !el.value.startsWith('@')) el.value = '@' + el.value;
+      if (k === 'website') el.value = el.value.replace(/^https?:\/\//i, '').replace(/\/$/, '');
+      if (el.value) { touched.add(k); setErr(k, check(k)); }
     });
+    el.addEventListener('input', () => { if (touched.has(k)) setErr(k, check(k)); });
   });
+  form.querySelectorAll('input[name="budget"]').forEach(r => r.addEventListener('change', () => setErr('budget', '')));
 
-  // sound: one video at a time, restarted from the top so it's heard from the beginning
-  const toggleSound = btn => {
-    const card = btn.closest('.reel'), v = card.querySelector('video');
-    const turnOn = v.muted;
-    for (const c of reelCards) {
-      c.querySelector('video').muted = true;
-      c.classList.remove('has-sound');
-      const b = c.querySelector('.sound');
-      b.setAttribute('aria-pressed', 'false');
-      b.setAttribute('aria-label', 'Unmute video');
+  const submitBtn = form.querySelector('.form-submit');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const keys = ['name', 'company', 'website', 'contact', 'budget'];
+    let first = null;
+    keys.forEach(k => { touched.add(k); const m = check(k); setErr(k, m); if (m && !first) first = k; });
+    if (first) {
+      const el = first === 'budget' ? form.querySelector('input[name="budget"]') : form.elements[first];
+      el.focus();
+      return;
     }
-    if (turnOn) {
-      v.muted = false;
-      v.currentTime = 0;
-      card.classList.add('has-sound');
-      btn.setAttribute('aria-pressed', 'true');
-      btn.setAttribute('aria-label', 'Mute video');
-      card._on = true;
-      v.play().catch(() => { card._on = false; });
-    }
-  };
-  // a press that starts on the speaker always counts as a tap on it, even if the pointer slides a little
-  let press = null, skipClick = false;
-  reels.addEventListener('pointerdown', e => {
-    const btn = e.target.closest('.sound');
-    if (btn && e.button === 0) { press = { btn, x: e.clientX, y: e.clientY }; e.stopPropagation(); }
+    // disable at once; show "Sending…" only if it takes longer than 300ms, and then hold it at least 500ms
+    submitBtn.disabled = true;
+    document.getElementById('e-submit').textContent = '';
+    let shownAt = 0;
+    const t = setTimeout(() => { submitBtn.textContent = 'Sending…'; shownAt = performance.now(); }, 300);
+    const data = Object.fromEntries(new FormData(form));
+    let ok = true;
+    try {
+      if (FORM_ENDPOINT) {
+        const res = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+        ok = res.ok;
+      }
+    } catch (err) { ok = false; }
+    clearTimeout(t);
+    if (shownAt) await new Promise(r => setTimeout(r, Math.max(0, 500 - (performance.now() - shownAt))));
+    submitBtn.disabled = false; submitBtn.textContent = 'Send inquiry';
+    if (!ok) { document.getElementById('e-submit').textContent = "That didn't send. Check your connection and try again; everything you typed is still here."; return; }
+    form.reset(); touched.clear(); placePills();
+    form.hidden = true; done.hidden = false;
+    done.querySelector('h2').focus();
   });
-  addEventListener('pointerup', e => {
-    if (!press) return;
-    const { btn, x, y } = press; press = null;
-    if (Math.hypot(e.clientX - x, e.clientY - y) < 40) {
-      toggleSound(btn);
-      skipClick = true; setTimeout(() => skipClick = false, 400);
-    }
-  });
-  addEventListener('pointercancel', () => press = null);
-  // keyboard (Enter / Space) still works through click
-  reels.addEventListener('click', e => {
-    const btn = e.target.closest('.sound');
-    if (!btn) return;
-    if (skipClick) { skipClick = false; return; }
-    toggleSound(btn);
-  });
-
 })();
 </script>
