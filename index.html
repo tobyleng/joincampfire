@@ -50,6 +50,21 @@ a{color:inherit}
 h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.035em;line-height:.98;margin:0;text-wrap:balance}
 p{margin:0}
 
+/* ---------- smoke: two slow layers of warm haze behind everything, thicker toward the bottom ---------- */
+/* each layer drifts up by exactly one tile, so the loop has no seam; linear because the motion is time itself */
+.smoke{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+  -webkit-mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.7) 35%,rgba(0,0,0,.25) 70%,transparent 100%);
+  mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.7) 35%,rgba(0,0,0,.25) 70%,transparent 100%)}
+.smoke::before,.smoke::after{content:"";position:absolute;left:-10%;right:-10%;top:0;will-change:transform}
+.smoke::before{height:calc(100% + 1024px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1024' height='1024'%3E%3Cfilter id='s' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0039 0.0068' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.40  0 0 0 0 0.34  0 0 0 0 0.29  0 0 0 1.7 -0.66'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23s%29'/%3E%3C/svg%3E") 0 0/1024px 1024px repeat;opacity:.32;animation:smoke-a 150s linear infinite}
+.smoke::after{height:calc(100% + 1400px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1400' height='1400'%3E%3Cfilter id='s' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0029 0.0049' numOctaves='3' seed='23' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.40  0 0 0 0 0.34  0 0 0 0 0.29  0 0 0 1.7 -0.66'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23s%29'/%3E%3C/svg%3E") 0 0/1400px 1400px repeat;opacity:.24;animation:smoke-b 220s linear infinite}
+@keyframes smoke-a{to{transform:translate3d(0,-1024px,0)}}
+@keyframes smoke-b{to{transform:translate3d(0,-1400px,0)}}
+main{position:relative;z-index:1}
+
+/* ---------- sparks off the logo ---------- */
+.sparks{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+
 /* ---------- buttons: press scales to .97, colour eases; hover only where a real pointer hovers ---------- */
 .btn{display:inline-flex;align-items:center;gap:8px;font:600 1.25rem/1.4 var(--body);text-decoration:none;padding:.6em 1.2em;border-radius:12px;border:1px solid transparent;background:var(--ink);color:var(--cream);white-space:nowrap;
   transition:background-color var(--dur-press) ease,color var(--dur-press) ease,scale var(--dur-press) var(--ease-out)}
@@ -159,11 +174,14 @@ textarea.input{min-height:112px;resize:vertical}
 }
 
 @media (prefers-reduced-motion:reduce){
+  .smoke::before,.smoke::after{animation:none}
   .btn,.chip{transition:background-color var(--dur-press) ease,color var(--dur-press) ease,border-color var(--dur-press) ease}
   .btn:active:not(:disabled),.chip:active,.form-close:active{scale:none}
 }
 </style>
 
+<div class="smoke" aria-hidden="true"></div>
+<canvas class="sparks" aria-hidden="true"></canvas>
 <main>
   <section class="hero">
     <div class="hero-inner">
@@ -276,6 +294,63 @@ textarea.input{min-height:112px;resize:vertical}
 <script>
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---- sparks: hovering the logo throws sparks off the flame and the tops of the letters ----
+  // Hover only where a real pointer hovers; a tap on a touch screen throws one short burst instead.
+  // Nothing runs while no spark is alive, and reduced motion turns it off.
+  const logo = document.querySelector('.hero h1 img');
+  const cv = document.querySelector('.sparks');
+  const sctx = cv.getContext('2d');
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  let sparks = [], hovering = false, running = false, carry = 0, lastT = 0, cw = 0, ch = 0;
+  const sizeCanvas = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    cw = innerWidth; ch = innerHeight;
+    cv.width = cw * dpr; cv.height = ch * dpr;
+    sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  sizeCanvas(); addEventListener('resize', sizeCanvas);
+  // the flame on the "i" sits about 72-77% across the wordmark, in its top third
+  const spawn = () => {
+    const r = logo.getBoundingClientRect();
+    const fromFlame = Math.random() < .6;
+    const x = fromFlame ? r.left + r.width * (.725 + Math.random() * .045) : r.left + r.width * (.03 + Math.random() * .94);
+    const y = fromFlame ? r.top + r.height * (Math.random() * .12) : r.top + r.height * (.34 + Math.random() * .06);
+    const speed = (fromFlame ? 3.2 : 2.4) + Math.random() * 3;
+    const ang = -Math.PI / 2 + (Math.random() - .5) * (fromFlame ? .9 : 1.3);
+    sparks.push({ x, y, vx: Math.cos(ang) * speed, vy: Math.sin(ang) * speed, life: 0, max: 34 + Math.random() * 46, w: 1.3 + Math.random() * 1.7 });
+  };
+  const COLORS = [[255, 214, 128], [245, 148, 71], [232, 99, 43], [184, 54, 26]];
+  const colorAt = t => { const i = Math.min(COLORS.length - 2, Math.floor(t * (COLORS.length - 1))), f = t * (COLORS.length - 1) - i; return COLORS[i].map((v, k) => Math.round(v + (COLORS[i + 1][k] - v) * f)); };
+  const frame = t => {
+    const dt = lastT ? Math.min(t - lastT, 50) / 16.67 : 1; lastT = t;
+    if (hovering) { carry += dt * .9; while (carry >= 1) { spawn(); carry--; } }   // about 54 sparks a second while hovering
+    sctx.clearRect(0, 0, cw, ch);
+    sctx.lineCap = 'round';
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const p = sparks[i];
+      p.life += dt;
+      if (p.life >= p.max) { sparks.splice(i, 1); continue; }
+      p.vy += .07 * dt; p.vx *= Math.pow(.985, dt); p.vy *= Math.pow(.985, dt);
+      p.x += p.vx * dt; p.y += p.vy * dt;
+      const k = p.life / p.max, [r, g, b] = colorAt(k), a = Math.pow(1 - k, 1.3);
+      sctx.strokeStyle = `rgba(${r},${g},${b},${a})`;
+      sctx.lineWidth = p.w;
+      sctx.beginPath(); sctx.moveTo(p.x - p.vx * 2.2, p.y - p.vy * 2.2); sctx.lineTo(p.x, p.y); sctx.stroke();
+    }
+    if (sparks.length || hovering) requestAnimationFrame(frame);
+    else { running = false; lastT = 0; sctx.clearRect(0, 0, cw, ch); }
+  };
+  const start = () => { if (!running) { running = true; lastT = 0; requestAnimationFrame(frame); } };
+  const burst = n => { for (let i = 0; i < n; i++) spawn(); start(); };
+  if (!reduce) {
+    if (finePointer) {
+      logo.addEventListener('pointerenter', () => { hovering = true; burst(18); });
+      logo.addEventListener('pointerleave', () => { hovering = false; });
+    } else {
+      logo.addEventListener('pointerdown', () => burst(36));
+    }
+  }
 
   // ---- work with us form ----
   // Where submissions go. Empty in the sandbox: the form validates and shows its thank-you, but sends nothing.
