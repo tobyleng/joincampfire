@@ -67,41 +67,43 @@ main{position:relative;z-index:1}
 .btn:active:not(:disabled){scale:.97}
 @media (hover:hover) and (pointer:fine){ .btn:hover{background:var(--log)} }
 
-/* ---------- top: the logo, what we do, one action ---------- */
-/* Two regions share the leftover height: the logo's (top of the page down to the button) gets two parts, the team's
-   (button down to the brands) one. Each centres its content, so top→logo = logo→button and button→founders =
-   founders→"300M", and the logo and button stay the centrepiece of the screen. Sizes follow the screen height so it all fits. */
-main{flex:1;display:flex;flex-direction:column}
-.hero{flex:2 1 auto;display:flex;flex-direction:column;align-items:center;text-align:center}
-.hero h1{flex:1 1 auto;display:grid;place-items:center;margin:0;width:100%}
-.hero h1 img{width:clamp(280px,min(86vw,134vh - 200px),1240px);height:auto}
-.hero .btn{font-size:clamp(1.25rem,1.1rem + .5vw,1.5rem);padding:.7em 1.4em;border-radius:14px}
+/* ---------- layout: three rows, the button in the middle one ---------- */
+/* The top and bottom rows split the height equally, so Work with Us sits at the exact centre of the screen.
+   The logo sits at the foot of the top row, just above the button. The bottom row holds the founders (centred
+   between the button and "300M"), the brands and the footer. If a short screen can't fit the bottom row in half
+   the height, it takes what it needs and the button rides up a little rather than anything overlapping. */
+/* a fixed screen height (not a minimum) so the two 1fr rows really are halves of the screen, and a too-tall bottom row borrows from the top one */
+main{flex:1 0 auto;height:100svh;display:grid;grid-template-rows:1fr auto 1fr;justify-items:center}
+.logo{display:grid;align-items:end;justify-items:center;width:100%;margin:0;padding:clamp(16px,3vh,32px) 0 clamp(14px,2.6vh,28px)}
+.logo img{width:clamp(280px,min(86vw,134vh - 200px),1240px);height:auto}
+.cta .btn{font-size:clamp(1.25rem,1.1rem + .5vw,1.5rem);padding:.7em 1.4em;border-radius:14px}
+.lower{display:flex;flex-direction:column;width:100%}
 
 /* ---------- team ---------- */
-.team{flex:1 1 auto;display:grid;align-content:center}
+.team{flex:1 1 auto;display:grid;align-content:center;padding-block:clamp(16px,3vh,32px)}
 /* each founder: a round photo framing head and shoulders, with the name and links to its right.
    The circle's size follows the screen height so the page always fits on one screen. */
-.founders{--ph:clamp(96px,17vh - 4px,190px);display:flex;justify-content:center;gap:clamp(48px,7vw,112px)}
-.founder{display:grid;grid-template-columns:var(--ph) auto;align-items:center;column-gap:clamp(16px,1.6vw,24px);min-width:0}
+.founders{--ph:clamp(104px,19vh - 4px,210px);display:flex;flex-wrap:wrap;justify-content:center;gap:24px clamp(48px,7vw,112px)}
+.founder{display:grid;grid-template-columns:var(--ph) auto;align-items:center;column-gap:clamp(16px,1.8vw,28px);min-width:0}
 .founder .photo{width:var(--ph);aspect-ratio:1;border-radius:50%;overflow:hidden;background:rgba(23,17,12,.06);box-shadow:var(--shadow)}
 .founder .photo img{width:100%;height:100%;object-fit:cover;object-position:var(--focus,50% 50%);transform:scale(var(--zoom,1));transform-origin:var(--focus,50% 50%)}
-.founder .meta{display:grid;justify-items:start;gap:10px;min-width:0;text-align:left}
-.founder h3{font-size:clamp(1.35rem,2.2vw,1.85rem);white-space:nowrap}
+.founder .meta{display:grid;justify-items:start;gap:12px;min-width:0;text-align:left}
+.founder h3{font-size:clamp(1.5rem,2.4vw,2.05rem);white-space:nowrap}
 .links{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px;width:max-content}
-.chip{position:relative;display:inline-flex;align-items:center;gap:8px;font:500 .875rem/1.4 var(--body);text-decoration:none;color:var(--ink);padding:6px 12px;border-radius:8px;border:1px solid var(--line);
+.chip{position:relative;display:inline-flex;align-items:center;gap:8px;font:500 .9375rem/1.4 var(--body);text-decoration:none;color:var(--ink);padding:7px 13px;border-radius:9px;border:1px solid var(--line);
   transition:border-color var(--dur-press) ease,background-color var(--dur-press) ease,scale var(--dur-press) var(--ease-out)}
-.chip svg{width:14px;height:14px}
+.chip svg{width:15px;height:15px}
 .chip:active{scale:.97}
 @media (hover:hover) and (pointer:fine){ .chip:hover{border-color:var(--ink);background:rgba(23,17,12,.05)} }
-/* touch: the chips are 34px tall, so grow what a finger can hit to 44px without changing how they look */
+/* touch: the chips are 37px tall, so grow what a finger can hit to 44px without changing how they look */
 @media (pointer:coarse){ .chip::before{content:"";position:absolute;inset:50% auto auto 50%;width:max(100%,44px);height:max(100%,44px);translate:-50% -50%} }
 
 
 /* ---------- brands: each company's own wordmark, recoloured to the logo orange, standing still ---------- */
 .brands{position:relative;z-index:1;display:grid;justify-items:center;text-align:center;padding-block:0 4px}
 .brands .wrap{display:grid;justify-items:center;gap:clamp(10px,1.6vh,14px)}
-.brands h2{font:600 clamp(1rem,1.6vw,1.125rem)/1.3 var(--display);letter-spacing:-.01em;color:var(--ink)}
-.brands ul{--bh:clamp(20px,2.6vh,26px);list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 40px;max-width:56rem}
+.brands h2{font:600 clamp(1.0625rem,1.8vw,1.3rem)/1.3 var(--display);letter-spacing:-.01em;color:var(--ink)}
+.brands ul{--bh:clamp(22px,3vh,30px);list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 44px;max-width:60rem}
 /* the wordmarks are filled with a darker shade of the logo orange so they read on the warm bottom of the page */
 .brands li{display:flex;align-items:center}
 .brands li img{display:block;height:var(--bh);width:auto}
@@ -109,7 +111,7 @@ main{flex:1;display:flex;flex-direction:column}
 .brands li img.b-ditto{height:calc(var(--bh) * .74)}
 .brands li img.b-unstuck{height:calc(var(--bh) * 1.12)}
 .brands li img.b-phantom{height:calc(var(--bh) * .94)}
-.foot{position:relative;z-index:1;padding-block:8px 16px;text-align:center;font:400 .8125rem/1.4 var(--body);color:var(--ash)}
+.foot{position:relative;z-index:1;padding-block:10px 16px;text-align:center;font:400 .875rem/1.4 var(--body);color:var(--ash)}
 
 /* ---------- work with us: an in-page form in a modal ---------- */
 /* modal and its overlay share one duration and one curve; the exit is shorter than the entrance */
@@ -176,18 +178,18 @@ textarea.input{min-height:112px;resize:vertical}
 }
 
 @media (max-width:860px){
-  .brands ul{--bh:20px;gap:12px 24px;max-width:22rem}
+  .brands ul{--bh:22px;gap:12px 24px;max-width:23rem}
   /* phones: the two founders stack, each still a circle with the name to its right */
-  .founders{--ph:clamp(84px,24vw,112px);flex-direction:column;align-items:center;gap:20px}
-  .founder{grid-template-columns:var(--ph) 11.5rem}
-  .founder h3{font-size:clamp(1.2rem,5vw,1.6rem)}
-  .hero h1 img{width:min(92vw,520px)}
+  .founders{--ph:clamp(92px,26vw,120px);flex-direction:column;align-items:center;gap:20px}
+  .founder{grid-template-columns:var(--ph) 12.5rem}
+  .founder h3{font-size:clamp(1.3rem,5.4vw,1.7rem)}
+  .logo img{width:min(92vw,520px)}
 }
 @media (max-width:760px){
   :root{--gutter:20px}
 }
 @media (max-width:480px){
-  .chip{padding:6px 10px;gap:6px;font-size:.8125rem}
+  .chip{padding:7px 10px;gap:6px;font-size:.875rem}
   .links{gap:6px}
 }
 
@@ -200,52 +202,50 @@ textarea.input{min-height:112px;resize:vertical}
 <canvas class="smoke" aria-hidden="true"></canvas>
 <canvas class="sparks" aria-hidden="true"></canvas>
 <main>
-  <section class="hero">
-      <h1><img src="assets/campfire-logo@3x.webp" alt="Campfire" width="2658" height="693"></h1>
-      <a class="btn" href="#work-with-us" data-open-form aria-haspopup="dialog">Work with Us <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
-  </section>
-
-  <section class="team" id="team" aria-label="Our team">
-    <div class="wrap">
-      <div class="founders">
-        <article class="founder">
-          <div class="photo" style="--focus:50% 58%;--zoom:1.12"><img src="assets/toby.jpg" alt="Toby Leng" width="960" height="1200"></div>
-          <div class="meta">
-            <h3>Toby Leng</h3>
-            <div class="links">
-              <a class="chip" href="https://www.instagram.com/toby.lengg/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.75" y="1.75" width="12.5" height="12.5" rx="3.5"/><circle cx="8" cy="8" r="3"/><circle cx="11.9" cy="4.1" r=".6" fill="currentColor" stroke="none"/></svg>Instagram</a>
-              <a class="chip" href="https://www.linkedin.com/in/tobyleng/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1.5" y="5.5" width="2.6" height="9"/><circle cx="2.8" cy="2.8" r="1.5"/><path d="M6.2 5.5h2.5v1.3c.4-.8 1.4-1.5 2.8-1.5 2.4 0 3 1.5 3 3.6v5.6h-2.6V9.6c0-1.1-.2-2-1.4-2-1.3 0-1.7.9-1.7 2.1v4.8H6.2z"/></svg>LinkedIn</a>
+  <h1 class="logo"><img src="assets/campfire-logo@3x.webp" alt="Campfire" width="2658" height="693"></h1>
+  <div class="cta"><a class="btn" href="#work-with-us" data-open-form aria-haspopup="dialog">Work with Us <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
+  <div class="lower">
+    <section class="team" id="team" aria-label="Our team">
+      <div class="wrap">
+        <div class="founders">
+          <article class="founder">
+            <div class="photo" style="--focus:50% 58%;--zoom:1.12"><img src="assets/toby.jpg" alt="Toby Leng" width="960" height="1200"></div>
+            <div class="meta">
+              <h3>Toby Leng</h3>
+              <div class="links">
+                <a class="chip" href="https://www.instagram.com/toby.lengg/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.75" y="1.75" width="12.5" height="12.5" rx="3.5"/><circle cx="8" cy="8" r="3"/><circle cx="11.9" cy="4.1" r=".6" fill="currentColor" stroke="none"/></svg>Instagram</a>
+                <a class="chip" href="https://www.linkedin.com/in/tobyleng/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1.5" y="5.5" width="2.6" height="9"/><circle cx="2.8" cy="2.8" r="1.5"/><path d="M6.2 5.5h2.5v1.3c.4-.8 1.4-1.5 2.8-1.5 2.4 0 3 1.5 3 3.6v5.6h-2.6V9.6c0-1.1-.2-2-1.4-2-1.3 0-1.7.9-1.7 2.1v4.8H6.2z"/></svg>LinkedIn</a>
+              </div>
             </div>
-          </div>
-        </article>
-        <article class="founder">
-          <div class="photo" style="--focus:48% 66%;--zoom:1.12"><img src="assets/gavin.jpg" alt="Gavin Cheng" width="960" height="1200"></div>
-          <div class="meta">
-            <h3>Gavin Cheng</h3>
-            <div class="links">
-              <a class="chip" href="https://www.instagram.com/gavinchengg/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.75" y="1.75" width="12.5" height="12.5" rx="3.5"/><circle cx="8" cy="8" r="3"/><circle cx="11.9" cy="4.1" r=".6" fill="currentColor" stroke="none"/></svg>Instagram</a>
-              <a class="chip" href="https://www.linkedin.com/in/gavinchengg/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1.5" y="5.5" width="2.6" height="9"/><circle cx="2.8" cy="2.8" r="1.5"/><path d="M6.2 5.5h2.5v1.3c.4-.8 1.4-1.5 2.8-1.5 2.4 0 3 1.5 3 3.6v5.6h-2.6V9.6c0-1.1-.2-2-1.4-2-1.3 0-1.7.9-1.7 2.1v4.8H6.2z"/></svg>LinkedIn</a>
+          </article>
+          <article class="founder">
+            <div class="photo" style="--focus:48% 66%;--zoom:1.12"><img src="assets/gavin.jpg" alt="Gavin Cheng" width="960" height="1200"></div>
+            <div class="meta">
+              <h3>Gavin Cheng</h3>
+              <div class="links">
+                <a class="chip" href="https://www.instagram.com/gavinchengg/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.75" y="1.75" width="12.5" height="12.5" rx="3.5"/><circle cx="8" cy="8" r="3"/><circle cx="11.9" cy="4.1" r=".6" fill="currentColor" stroke="none"/></svg>Instagram</a>
+                <a class="chip" href="https://www.linkedin.com/in/gavinchengg/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1.5" y="5.5" width="2.6" height="9"/><circle cx="2.8" cy="2.8" r="1.5"/><path d="M6.2 5.5h2.5v1.3c.4-.8 1.4-1.5 2.8-1.5 2.4 0 3 1.5 3 3.6v5.6h-2.6V9.6c0-1.1-.2-2-1.4-2-1.3 0-1.7.9-1.7 2.1v4.8H6.2z"/></svg>LinkedIn</a>
+              </div>
             </div>
-          </div>
-        </article>
+          </article>
+        </div>
       </div>
-    </div>
-  </section>
-
+    </section>
+    <section class="brands" aria-labelledby="brands-title">
+      <div class="wrap">
+        <h2 id="brands-title">300M views generated</h2>
+        <ul aria-label="Brands we've worked with">
+          <li><img src="assets/brand-turbo.svg" alt="Turbo AI" width="114" height="22"></li>
+          <li><img class="b-unstuck" src="assets/brand-unstuck.svg" alt="Unstuck AI" width="117" height="34"></li>
+          <li><img class="b-phantom" src="assets/brand-phantom.svg" alt="Phantom" width="152" height="30"></li>
+          <li><img src="assets/brand-playad.svg" alt="Playad" width="92" height="25"></li>
+          <li><img class="b-ditto" src="assets/brand-ditto.png" alt="Ditto" width="494" height="168"></li>
+        </ul>
+      </div>
+    </section>
+    <footer class="foot">© 2026 Campfire</footer>
+  </div>
 </main>
-  <section class="brands" aria-labelledby="brands-title">
-    <div class="wrap">
-      <h2 id="brands-title">300M views generated</h2>
-      <ul aria-label="Brands we've worked with">
-        <li><img src="assets/brand-turbo.svg" alt="Turbo AI" width="114" height="22"></li>
-        <li><img class="b-unstuck" src="assets/brand-unstuck.svg" alt="Unstuck AI" width="117" height="34"></li>
-        <li><img class="b-phantom" src="assets/brand-phantom.svg" alt="Phantom" width="152" height="30"></li>
-        <li><img src="assets/brand-playad.svg" alt="Playad" width="92" height="25"></li>
-        <li><img class="b-ditto" src="assets/brand-ditto.png" alt="Ditto" width="494" height="168"></li>
-      </ul>
-    </div>
-  </section>
-<footer class="foot">© 2026 Campfire</footer>
 
 <dialog class="form-dialog" id="brand-dialog" aria-labelledby="form-title">
   <div class="form-scrim" data-close-form></div>
@@ -402,7 +402,7 @@ textarea.input{min-height:112px;resize:vertical}
   // ---- sparks: hovering the logo throws sparks off the flame and the tops of the letters ----
   // Hover only where a real pointer hovers; a tap on a touch screen throws one short burst instead.
   // Nothing runs while no spark is alive, and reduced motion turns it off.
-  const logo = document.querySelector('.hero h1 img');
+  const logo = document.querySelector('.logo img');
   const cv = document.querySelector('.sparks');
   const sctx = cv.getContext('2d');
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
