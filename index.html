@@ -50,22 +50,11 @@ a{color:inherit}
 h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.035em;line-height:.98;margin:0;text-wrap:balance}
 p{margin:0}
 
-/* ---------- smoke: illustrated plumes rising up both sides of the page ---------- */
-/* --art picks the drawing (assets/smoke-1 … smoke-5); swapping that one line swaps the whole style.
-   Six loose columns, three a side, two plumes each half a cycle apart, every plume its own size, speed and sway so
-   nothing lines up into a pattern; negative delays mean it is already running on load. The drawings fade in at the base and out at the top on their own. */
-.smoke{--art:url("assets/smoke-1-ribbons.svg");--o:.42;position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.plume{position:absolute;left:var(--x);bottom:0;height:calc(var(--h,1) * min(50vh,480px));aspect-ratio:1/3;translate:-50% 100%;
-  background:var(--art) 50% 100%/contain no-repeat;opacity:0;
-  animation:plume-rise var(--d) linear var(--t) infinite;will-change:transform,opacity}
-.plume.flip{scale:-1 1}
-@keyframes plume-rise{
-  0%{transform:translate3d(0,0,0) scale(.9);opacity:0}
-  15%{opacity:var(--o)}
-  50%{transform:translate3d(var(--w),calc((-100vh - 100%) / 2),0) scale(1)}
-  75%{opacity:calc(var(--o) * .8)}
-  100%{transform:translate3d(0,calc(-100vh - 100%),0) scale(1.12);opacity:0}
-}
+/* ---------- smoke from a fire just below the page ---------- */
+/* Drawn live on a canvas: columns of smoke leave the bottom edge, curl, merge and thin out as they climb, with the fire's
+   glow along the bottom. It sits behind everything and fades in once the first frame is ready. */
+.smoke{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.4s ease}
+.smoke.is-on{opacity:1}
 main{position:relative;z-index:1}
 
 /* ---------- sparks off the logo ---------- */
@@ -183,8 +172,6 @@ textarea.input{min-height:112px;resize:vertical}
 }
 
 @media (max-width:860px){
-  .plume.inner{display:none}
-  .plume{height:calc(var(--h,1) * min(44vh,380px))}
   .brands ul{--bh:20px;gap:12px 24px;max-width:22rem}
   .founders{--ph:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:520px;margin-inline:auto}
   .founder{gap:10px}
@@ -201,26 +188,12 @@ textarea.input{min-height:112px;resize:vertical}
 }
 
 @media (prefers-reduced-motion:reduce){
-  .plume{animation-play-state:paused}
   .btn,.chip{transition:background-color var(--dur-press) ease,color var(--dur-press) ease,border-color var(--dur-press) ease}
   .btn:active:not(:disabled),.chip:active,.form-close:active{scale:none}
 }
 </style>
 
-<div class="smoke" aria-hidden="true">
-  <span class="plume" style="--x:3%;--d:38s;--t:-0.0s;--w:18px;--h:1.0"></span>
-  <span class="plume flip" style="--x:4.5%;--d:38s;--t:-19.0s;--w:18px;--h:0.86"></span>
-  <span class="plume flip" style="--x:12%;--d:34s;--t:-11.0s;--w:-22px;--h:0.82"></span>
-  <span class="plume" style="--x:13.5%;--d:34s;--t:-28.0s;--w:-22px;--h:0.71"></span>
-  <span class="plume inner" style="--x:22%;--d:41s;--t:-6.0s;--w:16px;--h:0.92"></span>
-  <span class="plume inner flip" style="--x:23.5%;--d:41s;--t:-26.5s;--w:16px;--h:0.79"></span>
-  <span class="plume inner flip" style="--x:78%;--d:39s;--t:-15.0s;--w:-18px;--h:0.9"></span>
-  <span class="plume inner" style="--x:76.5%;--d:39s;--t:-34.5s;--w:-18px;--h:0.77"></span>
-  <span class="plume" style="--x:88%;--d:35s;--t:-3.0s;--w:20px;--h:0.8"></span>
-  <span class="plume flip" style="--x:86.5%;--d:35s;--t:-20.5s;--w:20px;--h:0.69"></span>
-  <span class="plume flip" style="--x:97%;--d:37s;--t:-20.0s;--w:-16px;--h:1.0"></span>
-  <span class="plume" style="--x:95.5%;--d:37s;--t:-38.5s;--w:-16px;--h:0.86"></span>
-</div>
+<canvas class="smoke" aria-hidden="true"></canvas>
 <canvas class="sparks" aria-hidden="true"></canvas>
 <main>
   <section class="hero">
@@ -345,6 +318,81 @@ textarea.input{min-height:112px;resize:vertical}
 <script>
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---- smoke: a WebGL shader paints smoke rising from a fire under the bottom edge ----
+  // Layered noise is pushed upward over time and warped by itself, which gives the curling, merging look of real smoke.
+  // It renders at half resolution (smoke is soft, so nobody can tell) and stops when the tab is hidden.
+  (() => {
+    const cv = document.querySelector('.smoke');
+    const gl = cv.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false, depth: false });
+    if (!gl) return;
+    const vs = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+    const fs = `
+      #ifdef GL_FRAGMENT_PRECISION_HIGH
+      precision highp float;
+      #else
+      precision mediump float;
+      #endif
+      uniform vec2 uRes; uniform float uT;
+      float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+      float noise(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3. - 2. * f);
+        return mix(mix(hash(i), hash(i + vec2(1., 0.)), u.x), mix(hash(i + vec2(0., 1.)), hash(i + vec2(1., 1.)), u.x), u.y); }
+      float fbm(vec2 p){ float v = 0., a = .5; mat2 m = mat2(1.6, 1.2, -1.2, 1.6);
+        for (int i = 0; i < 5; i++){ v += a * noise(p); p = m * p; a *= .5; } return v; }
+      void main(){
+        float asp = uRes.x / uRes.y;
+        vec2 f = gl_FragCoord.xy / uRes.y;          // x: 0..aspect, y: 0 at the bottom edge .. 1 at the top
+        float y = f.y, t = uT;
+        vec2 p = vec2(f.x * 2.2, y * 2. - t * .16);  // the whole field drifts upward
+        vec2 q = vec2(fbm(p + vec2(0., -t * .05)), fbm(p + vec2(5.2, 1.3)));
+        vec2 r = vec2(fbm(p + 2.2 * q + vec2(1.7, 9.2) - vec2(0., t * .1)), fbm(p + 2.2 * q + vec2(8.3, 2.8) - vec2(0., t * .08)));
+        float n = fbm(p * 1.1 + 1.8 * r);
+        // columns of smoke leaving the fire: narrow and dense at the base, bending with the turbulence and
+        // spreading into loose wisps as they climb, until neighbouring columns merge and fade
+        float cols = 0.;
+        for (int i = 0; i < 5; i++){
+          float fi = float(i);
+          float sx = (fi + .5) / 5. * asp + .05 * sin(t * .08 + fi * 2.3);
+          float bend = (r.x - .5) * .9 * y + .08 * sin(y * 3.2 - t * .45 + fi * 1.9) * y;
+          float w = .03 + .3 * y;
+          float dx = (f.x - sx - bend) / w;
+          cols += exp(-dx * dx) * (.8 + .2 * sin(fi * 3.7 + t * .17));
+        }
+        cols = min(cols, 1.2);
+        float rise = exp(-y * 1.7);
+        float body = .3 + .7 * smoothstep(.3, .75, n);   // solid near the base, wispy higher up
+        body = mix(body, smoothstep(.38, .78, n), smoothstep(0., .5, y));
+        float d = cols * body * rise + .12 * smoothstep(.4, .85, n) * exp(-y * 4.);   // plus a low haze over the fire
+        float a = clamp(d * .7, 0., .55);
+        vec3 smoke = mix(vec3(.46, .40, .35), vec3(.78, .43, .22), exp(-y * 6.) * .8);  // lit orange right above the fire
+        float glow = exp(-y * 14.) * .3;                // the fire itself, just out of sight below the edge
+        vec3 c = smoke * a + vec3(.93, .45, .17) * glow * (1. - a);
+        gl_FragColor = vec4(c, a + glow * (1. - a));
+      }`;
+    const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : null; };
+    const v = sh(gl.VERTEX_SHADER, vs), fr = sh(gl.FRAGMENT_SHADER, fs);
+    if (!v || !fr) return;
+    const prog = gl.createProgram(); gl.attachShader(prog, v); gl.attachShader(prog, fr); gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+    gl.useProgram(prog);
+    const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const uRes = gl.getUniformLocation(prog, 'uRes'), uT = gl.getUniformLocation(prog, 'uT');
+    const SCALE = .5;
+    const size = () => {
+      const w = Math.max(1, Math.round(innerWidth * SCALE)), h = Math.max(1, Math.round(innerHeight * SCALE));
+      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); }
+      gl.uniform2f(uRes, w, h);
+    };
+    const T0 = 30;                                   // start mid-burn so the smoke is already up on load
+    const draw = (ms) => { size(); gl.uniform1f(uT, T0 + ms / 1000); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+    draw(0);
+    requestAnimationFrame(() => cv.classList.add('is-on'));
+    if (reduce) { addEventListener('resize', () => draw(0)); return; }   // reduced motion: one still frame
+    const loop = (ms) => { draw(ms); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  })();
 
   // ---- sparks: hovering the logo throws sparks off the flame and the tops of the letters ----
   // Hover only where a real pointer hovers; a tap on a touch screen throws one short burst instead.
