@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Instrument+Sans:wght@400;500;600&display=swap">
 <style>
-/* Layout: one cream page in three parts. The logo and the one action centred on the first screen, then the team, then a quiet strip of brands as the close. */
+/* Layout: one screen. The logo, the one action and the two founders sit as a single group centred in the viewport, on cream that warms to a light orange at the bottom. */
 :root{
   color-scheme: light;
   --cream:#FDF8EC;        /* logo ground */
@@ -41,7 +41,8 @@
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--cream);color:var(--ink);font:400 1rem/1.5 var(--body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+html{background:var(--cream)}
+body{margin:0;min-height:100svh;background:linear-gradient(180deg,var(--cream) 0%,var(--cream) 30%,#FCF1E0 62%,#F9E2C9 100%);color:var(--ink);font:400 1rem/1.5 var(--body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 img{max-width:100%;display:block}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--ember);outline-offset:3px;border-radius:4px}
@@ -51,47 +52,36 @@ p{margin:0}
 
 /* ---------- buttons: press scales to .97, colour eases; hover only where a real pointer hovers ---------- */
 .btn{display:inline-flex;align-items:center;gap:8px;font:600 1.25rem/1.4 var(--body);text-decoration:none;padding:.6em 1.2em;border-radius:12px;border:1px solid transparent;background:var(--ink);color:var(--cream);white-space:nowrap;
-  transition:background-color var(--dur-press) ease,color var(--dur-press) ease,transform var(--dur-press) var(--ease-out)}
+  transition:background-color var(--dur-press) ease,color var(--dur-press) ease,scale var(--dur-press) var(--ease-out)}
 .btn svg{width:.9em;height:.9em}
-.btn:active{transform:scale(.97)}
+.btn:active:not(:disabled){scale:.97}
 @media (hover:hover) and (pointer:fine){ .btn:hover{background:var(--log)} }
 
 /* ---------- top: the logo, what we do, one action ---------- */
-.hero{display:grid;place-items:center;padding-block:96px 56px;text-align:center}
-.hero-inner{display:grid;justify-items:center;gap:24px}
+main{min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(40px,9vh,100px);padding-block:clamp(32px,6vh,72px) clamp(40px,8vh,96px)}
+.hero{display:grid;place-items:center;text-align:center}
+.hero-inner{display:grid;justify-items:center;gap:clamp(20px,3.6vh,36px)}
 .hero h1{margin:0}
-.hero h1 img{width:clamp(260px,46vw,620px);height:auto}
-.hero .btn{margin-top:8px}
+.hero h1 img{width:clamp(260px,min(54vw,72vh),780px);height:auto}
 
 /* ---------- team ---------- */
 .team{padding-block:0}
-.founders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
-.founder{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:center;min-width:0}
+/* photo size follows the screen height so the whole page always fits on one screen */
+.founders{--ph:clamp(140px,25vh,260px);display:grid;grid-template-columns:repeat(2,max-content);justify-content:center;gap:clamp(32px,6vw,96px)}
+.founder{display:grid;grid-template-columns:var(--ph) auto;gap:24px;align-items:center;min-width:0}
 .founder .photo{aspect-ratio:4/5;max-width:100%;border-radius:16px;overflow:hidden;background:rgba(23,17,12,.06);box-shadow:var(--shadow)}
 .founder .photo img{width:100%;height:100%;object-fit:cover}
 .founder .meta{display:grid;gap:16px;min-width:0}
 .founder h3{font-size:clamp(1.7rem,2.8vw,2.3rem)}
 .links{display:flex;flex-wrap:wrap;gap:8px}
 .chip{position:relative;display:inline-flex;align-items:center;gap:8px;font:500 .875rem/1.4 var(--body);text-decoration:none;color:var(--ink);padding:6px 12px;border-radius:8px;border:1px solid var(--line);
-  transition:border-color var(--dur-press) ease,background-color var(--dur-press) ease,transform var(--dur-press) var(--ease-out)}
+  transition:border-color var(--dur-press) ease,background-color var(--dur-press) ease,scale var(--dur-press) var(--ease-out)}
 .chip svg{width:14px;height:14px}
-.chip:active{transform:scale(.97)}
+.chip:active{scale:.97}
 @media (hover:hover) and (pointer:fine){ .chip:hover{border-color:var(--ink);background:rgba(23,17,12,.05)} }
 /* touch: the chips are 34px tall, so grow what a finger can hit to 44px without changing how they look */
 @media (pointer:coarse){ .chip::before{content:"";position:absolute;inset:50% auto auto 50%;width:max(100%,44px);height:max(100%,44px);translate:-50% -50%} }
 
-/* ---------- brands: the close, kept small ---------- */
-.clients{padding-block:64px 80px;display:grid;gap:16px}
-.clients>.wrap{width:100%}
-.label{font:500 .875rem/1.25rem var(--body);color:var(--ash)}
-.belt{overflow:hidden;cursor:grab;-webkit-user-select:none;user-select:none;touch-action:pan-y;overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
-.belt.dragging{cursor:grabbing}
-.belt-track{display:flex;width:max-content;will-change:transform}
-.belt ul{list-style:none;margin:0;padding:0 40px 0 0;display:flex;gap:40px;flex:none}
-.client{display:flex;align-items:center;gap:12px;flex:none}
-.client img{width:36px;height:36px;border-radius:9px;flex:none;box-shadow:var(--shadow);-webkit-user-drag:none}
-.client b{display:block;font:600 .9375rem/1.2 var(--display);letter-spacing:-.01em;white-space:nowrap}
-.client span{display:block;font-size:.75rem;color:var(--ash);line-height:1.3;white-space:nowrap}
 
 /* ---------- work with us: an in-page form in a modal ---------- */
 /* modal and its overlay share one duration and one curve; the exit is shorter than the entrance */
@@ -108,9 +98,9 @@ dialog.form-dialog::backdrop{background:transparent}
 .form-dialog.is-closing .form-scrim{opacity:0;transition-duration:var(--dur-modal-out)}
 .form-dialog.is-closing .form-panel{opacity:0;transform:scale(.97);transition-duration:var(--dur-modal-out)}
 .form-close{position:absolute;top:20px;right:20px;width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:10px;background:transparent;color:var(--ash);cursor:pointer;
-  transition:background-color var(--dur-press) ease,color var(--dur-press) ease,transform var(--dur-press) var(--ease-out)}
+  transition:background-color var(--dur-press) ease,color var(--dur-press) ease,scale var(--dur-press) var(--ease-out)}
 .form-close svg{width:18px;height:18px}
-.form-close:active{transform:scale(.97)}
+.form-close:active{scale:.97}
 @media (hover:hover) and (pointer:fine){ .form-close:hover{background:rgba(23,17,12,.06);color:var(--ink)} }
 .form-panel h2{font-size:clamp(1.75rem,4vw,2.25rem);line-height:1.1;letter-spacing:-.03em;margin-bottom:28px;padding-right:40px}
 .form-grid{display:grid;gap:20px}
@@ -154,18 +144,23 @@ textarea.input{min-height:112px;resize:vertical}
   .seg-pill{transition:opacity var(--dur-press) ease}
 }
 
-@media (max-width:960px){.founders{grid-template-columns:minmax(0,1fr)}.founder{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
+@media (max-width:860px){
+  .founders{--ph:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:520px;margin-inline:auto}
+  .founder{grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}
+  .founder .meta{gap:10px}
+  .founder h3{font-size:clamp(1.3rem,5vw,1.7rem)}
+}
 @media (max-width:760px){
   :root{--gutter:20px}
-  .hero{padding-block:64px 40px}
-  .founders{gap:24px}
-  .clients{padding-block:48px 64px}
 }
-@media (max-width:480px){.founder{grid-template-columns:minmax(0,1fr)}.founder .photo{aspect-ratio:4/3}.founder .photo img{object-position:50% 35%}}
+@media (max-width:480px){
+  .chip{padding:6px 10px;gap:6px;font-size:.8125rem}
+  .links{gap:6px}
+}
 
 @media (prefers-reduced-motion:reduce){
   .btn,.chip{transition:background-color var(--dur-press) ease,color var(--dur-press) ease,border-color var(--dur-press) ease}
-  .btn:active,.chip:active{transform:none}
+  .btn:active:not(:disabled),.chip:active,.form-close:active{scale:none}
 }
 </style>
 
@@ -204,21 +199,6 @@ textarea.input{min-height:112px;resize:vertical}
     </div>
   </section>
 
-  <section class="clients" aria-label="Brands we've worked with">
-    <div class="wrap"><h2 class="label">Brands we've worked with</h2></div>
-    <div class="belt">
-      <div class="belt-track">
-        <ul>
-          <li class="client"><img src="assets/logo-turbo.jpg" alt="" width="36" height="36"><div><b>Turbo AI</b><span>AI study app</span></div></li>
-          <li class="client"><img src="assets/logo-quizard.jpg" alt="" width="36" height="36"><div><b>Quizard AI</b><span>AI homework helper</span></div></li>
-          <li class="client"><img src="assets/logo-unstuck.jpg" alt="" width="36" height="36"><div><b>Unstuck AI</b><span>AI study tool</span></div></li>
-          <li class="client"><img src="assets/logo-phantom.jpg" alt="" width="36" height="36"><div><b>Phantom</b><span>Crypto wallet</span></div></li>
-          <li class="client"><img src="assets/logo-playad.jpg" alt="" width="36" height="36"><div><b>Playad</b><span>AI marketing tool</span></div></li>
-          <li class="client"><img src="assets/logo-ditto.jpg" alt="" width="36" height="36"><div><b>Ditto</b><span>Campus matchmaker</span></div></li>
-        </ul>
-      </div>
-    </div>
-  </section>
 </main>
 
 <dialog class="form-dialog" id="brand-dialog" aria-labelledby="form-title">
@@ -296,73 +276,6 @@ textarea.input{min-height:112px;resize:vertical}
 <script>
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // brands belt: three identical copies so the loop never shows a gap
-  const belt = document.querySelector('.belt');
-  const track = belt.querySelector('.belt-track');
-  const list = track.querySelector('ul');
-  for (let i = 0; i < 2; i++) {
-    const copy = list.cloneNode(true);
-    copy.setAttribute('aria-hidden', 'true');
-    track.appendChild(copy);
-  }
-
-  // drifts at a constant rate (linear: the motion is time itself), pauses under the mouse,
-  // drags 1:1 with the pointer and glides a little on release, and swipes with two fingers.
-  // With reduced motion it holds still but can still be dragged.
-  const SPEED = 28; // px per second
-  const st = { offset: 0, vel: 0, hover: false, drag: null, justDragged: false };
-  belt.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') st.hover = true; });
-  belt.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') st.hover = false; });
-  belt.addEventListener('pointerdown', e => {
-    if (e.button !== 0) return;
-    st.drag = { id: e.pointerId, x0: e.clientX, last: e.clientX, t: performance.now(), moved: false };
-    st.vel = 0;
-  });
-  addEventListener('pointermove', e => {
-    const d = st.drag;
-    if (!d || e.pointerId !== d.id) return;
-    if (!d.moved && Math.abs(e.clientX - d.x0) > 5) { d.moved = true; belt.classList.add('dragging'); }
-    if (d.moved) {
-      const dx = e.clientX - d.last, now = performance.now();
-      st.offset -= dx;
-      st.vel = -dx / Math.max(1, now - d.t) * 16;
-      d.t = now;
-    }
-    d.last = e.clientX;
-  });
-  const end = e => {
-    const d = st.drag;
-    if (!d || e.pointerId !== d.id) return;
-    if (d.moved) { belt.classList.remove('dragging'); st.justDragged = true; setTimeout(() => st.justDragged = false, 0); }
-    if (performance.now() - d.t > 80) st.vel = 0;
-    st.drag = null;
-  };
-  addEventListener('pointerup', end);
-  addEventListener('pointercancel', end);
-  belt.addEventListener('click', e => { if (st.justDragged) { e.preventDefault(); e.stopPropagation(); } }, true);
-  belt.addEventListener('dragstart', e => e.preventDefault());
-  belt.addEventListener('wheel', e => {
-    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
-    e.preventDefault();
-    st.offset += e.deltaX * (e.deltaMode === 1 ? 16 : 1);
-    st.vel = 0;
-  }, { passive: false });
-
-  const wrap = (v, m) => ((v % m) + m) % m;
-  let last = 0, visible = true;
-  new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(belt);
-  const tick = t => {
-    const dt = last ? Math.min(t - last, 64) / 1000 : 0; last = t;
-    if (!st.drag) {
-      if (Math.abs(st.vel) > .05) { st.offset += st.vel * dt * 60; st.vel *= Math.pow(.93, dt * 60); } else st.vel = 0;
-      if (!st.hover && !reduce && visible) st.offset += SPEED * dt;
-    }
-    const lap = list.offsetWidth || 1;
-    track.style.transform = `translate3d(${-wrap(st.offset, lap).toFixed(2)}px,0,0)`;
-    requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
 
   // ---- work with us form ----
   // Where submissions go. Empty in the sandbox: the form validates and shows its thank-you, but sends nothing.
