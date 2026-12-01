@@ -1,0 +1,41 @@
+/* shared layout for the concept mockups (1440x900) */
+:root{--cream:#FDF8EC;--ink:#17110C;--ember:#E8632B;--log:#B8361A;--ash:#6F6155;
+  --display:"Outfit","Futura",system-ui,sans-serif;--body:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
+  --pt:52px;--logo-w:860px;--refl-h:112px;--hz:calc(var(--pt) + var(--logo-w) * 0.2607);
+  --wall-bg:var(--cream);--floor-bg:var(--cream);--text:var(--ink);--muted:var(--ash);--chip-line:rgba(23,17,12,.13);--ph:150px}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{width:1440px;height:900px;overflow:hidden;position:relative;color:var(--text);font:400 16px/1.5 var(--body);background:var(--wall-bg)}
+img{display:block}
+.wall{position:absolute;left:0;right:0;top:0;height:var(--hz);background:var(--wall-bg)}
+.floor{position:absolute;left:0;right:0;top:var(--hz);bottom:0;background:var(--floor-bg)}
+.horizon{position:absolute;left:0;right:0;top:var(--hz);height:2px;background:var(--horizon,linear-gradient(180deg,rgba(23,17,12,.05),rgba(255,255,255,.6)))}
+.smoke{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.fx{position:absolute;inset:0;z-index:1;pointer-events:none}
+main{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;padding-top:var(--pt)}
+.logo-box{position:relative;width:var(--logo-w)}
+.logo-box>img{width:100%}
+.refl{width:var(--logo-w);height:var(--refl-h);overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.35) 45%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.35) 45%,transparent 100%)}
+.refl img{width:100%;transform:scaleY(-1);opacity:var(--refl-o,.3);filter:blur(var(--refl-blur,1.2px))}
+.cta{position:relative;margin-top:var(--cta-mt,4px)}
+.btn{display:inline-flex;align-items:center;gap:12px;font:600 19px/1 var(--body);text-decoration:none;white-space:nowrap;color:#FDF8EC;padding:19px 32px;border-radius:999px;
+  background:linear-gradient(180deg,#3B2B22 0%,#1E140F 55%,#120C08 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -2px 6px rgba(0,0,0,.35),0 16px 30px -12px rgba(23,17,12,.6),0 3px 6px rgba(23,17,12,.16)}
+.btn .arr{width:17px;height:17px}
+.btn .fl{height:22px;width:auto;margin-left:-4px}
+.team{margin-top:var(--team-mt,40px)}
+.founders{display:grid;grid-template-columns:repeat(2,var(--ph));gap:110px;justify-content:center}
+.founder{display:grid;justify-items:center;gap:12px;text-align:center;min-width:0}
+.photo{width:var(--ph);aspect-ratio:4/5;border-radius:16px;overflow:hidden;box-shadow:var(--photo-shadow,0 0 0 1px rgba(23,17,12,.08),0 2px 4px rgba(23,17,12,.08),0 12px 28px -6px rgba(23,17,12,.18))}
+.photo img{width:100%;height:100%;object-fit:cover}
+.founder h3{margin:0;font:700 24px/1 var(--display);letter-spacing:-.035em;white-space:nowrap;color:var(--text)}
+.links{display:flex;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:7px;font:500 13px/1 var(--body);color:var(--text);padding:8px 11px;border-radius:8px;border:1px solid var(--chip-line);text-decoration:none;white-space:nowrap}
+.chip svg{width:13px;height:13px}
+.brands{position:absolute;left:0;right:0;bottom:44px;z-index:2;display:grid;justify-items:center;gap:12px}
+.brands h2{margin:0;font:600 17px/1.2 var(--display);letter-spacing:-.01em;color:var(--text)}
+.brands ul{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:40px}
+.brands li img{height:23px;width:auto;filter:var(--brand-filter,none)}
+.brands li img.b-ditto{height:17px}.brands li img.b-unstuck{height:26px}.brands li img.b-phantom{height:22px}
+.foot{position:absolute;left:0;right:0;bottom:14px;z-index:2;text-align:center;font:400 13px/1.4 var(--body);color:var(--muted)}
+.ember{position:absolute;border-radius:50%;background:radial-gradient(circle,#FFE2A8 0%,#FF9A3D 45%,rgba(232,99,43,0) 72%)}

@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><title>07-big-hero</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="mock.css"><style>:root{--wall-bg:linear-gradient(180deg,#FDF8EC 0%,#FCF3E4 100%);
+ --floor-bg:linear-gradient(180deg,#F5E4CC 0%,#F8EAD6 14%,#F6DFC2 55%,#F1C9A0 100%);--pt:120px;--logo-w:1080px;--refl-h:170px;--refl-o:.34;--cta-mt:22px;--team-mt:56px}
+.btn{padding:21px 36px;font-size:20px}
+.pairs{display:flex;gap:56px}
+.pair{display:flex;align-items:center;gap:14px}
+.pair img{width:58px;height:58px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #FDF8EC,0 6px 16px -6px rgba(23,17,12,.35)}
+.pair b{display:block;font:700 20px/1.1 var(--display);letter-spacing:-.03em}
+.pair span{display:flex;gap:10px;margin-top:6px;color:var(--ash)}
+.pair span svg{width:16px;height:16px}</style></head><body>
+<div class="wall"></div><div class="floor"></div><div class="horizon"></div>
+<canvas class="smoke" data-strength=".42" data-glow=".18"></canvas>
+<main>
+  <div class="logo-box"><img src="../assets/campfire-logo@3x.webp"></div>
+  <div class="refl"><img src="../assets/campfire-logo@3x.webp"></div>
+  <div class="cta"><a class="btn">Work with Us <svg class="arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
+  <section class="team row"><div class="pairs">
+<div class="pair"><img src="../assets/toby-face.jpg"><div><b>Toby Leng</b><span><a><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.75" y="1.75" width="12.5" height="12.5" rx="3.5"/><circle cx="8" cy="8" r="3"/><circle cx="11.9" cy="4.1" r=".6" fill="currentColor" stroke="none"/></svg></a><a><svg viewBox="0 0 16 16" fill="currentColor"><rect x="1.5" y="5.5" width="2.6" height="9"/><circle cx="2.8" cy="2.8" r="1.5"/><path d="M6.2 5.5h2.5v1.3c.4-.8 1.4-1.5 2.8-1.5 2.4 0 3 1.5 3 3.6v5.6h-2.6V9.6c0-1.1-.2-2-1.4-2-1.3 0-1.7.9-1.7 2.1v4.8H6.2z"/></svg></a></span></div></div>
+<div class="pair"><img src="../assets/gavin-face.jpg"><div><b>Gavin Cheng</b><span><a><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.75" y="1.75" width="12.5" height="12.5" rx="3.5"/><circle cx="8" cy="8" r="3"/><circle cx="11.9" cy="4.1" r=".6" fill="currentColor" stroke="none"/></svg></a><a><svg viewBox="0 0 16 16" fill="currentColor"><rect x="1.5" y="5.5" width="2.6" height="9"/><circle cx="2.8" cy="2.8" r="1.5"/><path d="M6.2 5.5h2.5v1.3c.4-.8 1.4-1.5 2.8-1.5 2.4 0 3 1.5 3 3.6v5.6h-2.6V9.6c0-1.1-.2-2-1.4-2-1.3 0-1.7.9-1.7 2.1v4.8H6.2z"/></svg></a></span></div></div></div></section>
+</main>
+<section class="brands"><h2>300M views generated</h2><ul>
+<li><img src="../assets/brand-turbo.svg"></li><li><img class="b-unstuck" src="../assets/brand-unstuck.svg"></li><li><img class="b-phantom" src="../assets/brand-phantom.svg"></li><li><img src="../assets/brand-playad.svg"></li><li><img class="b-ditto" src="../assets/brand-ditto.png"></li></ul></section>
+<footer class="foot">© 2026 Campfire</footer>
+<script src="mock.js"></script></body></html>

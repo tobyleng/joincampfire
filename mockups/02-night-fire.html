@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><title>02-night-fire</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="mock.css"><style>:root{--wall-bg:radial-gradient(ellipse 90% 70% at 50% 100%,#3B1D0D 0%,#1A0F09 55%,#110A06 100%);
+ --floor-bg:radial-gradient(ellipse 46% 60% at 50% 0%,rgba(232,99,43,.30),rgba(232,99,43,0) 70%),linear-gradient(180deg,#1C110B 0%,#120B07 40%,#0B0604 100%);
+ --horizon:linear-gradient(180deg,rgba(255,150,80,.18),rgba(0,0,0,0));--text:#FDF8EC;--muted:#9C8E80;--chip-line:rgba(253,248,236,.18);
+ --refl-o:.55;--refl-blur:1.6px;--brand-filter:brightness(1.9) saturate(1.05);
+ --photo-shadow:0 0 0 1px rgba(255,255,255,.07),0 22px 44px -14px rgba(0,0,0,.8),0 0 50px -12px rgba(232,99,43,.45)}
+.logo-box>img{filter:drop-shadow(0 0 22px rgba(255,120,40,.35)) drop-shadow(0 0 70px rgba(232,99,43,.28))}
+.btn{color:#fff;background:linear-gradient(180deg,#FFA157 0%,#EE6B2D 48%,#B8361A 100%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -3px 8px rgba(120,20,0,.35),0 0 0 1px rgba(255,150,70,.45),0 14px 34px -8px rgba(232,99,43,.75),0 0 70px -10px rgba(255,120,40,.65)}
+.btn .fl{filter:brightness(0) invert(1) drop-shadow(0 0 6px rgba(255,230,180,.9))}</style></head><body>
+<div class="wall"></div><div class="floor"></div><div class="horizon"></div>
+<canvas class="smoke" data-strength=".38" data-color=".80,.73,.66" data-glow=".5"></canvas><div class="fx" data-n="70" data-area=".05,.95,.45,1"></div>
+<main>
+  <div class="logo-box"><img src="../assets/campfire-logo@3x.webp"></div>
+  <div class="refl"><img src="../assets/campfire-logo@3x.webp"></div>
+  <div class="cta"><a class="btn"><img class="fl" src="flame.png">Work with Us <svg class="arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
+  <section class="team"><div class="founders"><article class="founder"><div class="photo"><img src="../assets/toby.jpg"></div><h3>Toby Leng</h3><div class="links"><a class="chip"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.75" y="1.75" width="12.5" height="12.5" rx="3.5"/><circle cx="8" cy="8" r="3"/><circle cx="11.9" cy="4.1" r=".6" fill="currentColor" stroke="none"/></svg>Instagram</a><a class="chip"><svg viewBox="0 0 16 16" fill="currentColor"><rect x="1.5" y="5.5" width="2.6" height="9"/><circle cx="2.8" cy="2.8" r="1.5"/><path d="M6.2 5.5h2.5v1.3c.4-.8 1.4-1.5 2.8-1.5 2.4 0 3 1.5 3 3.6v5.6h-2.6V9.6c0-1.1-.2-2-1.4-2-1.3 0-1.7.9-1.7 2.1v4.8H6.2z"/></svg>LinkedIn</a></div></article><article class="founder"><div class="photo"><img src="../assets/gavin.jpg"></div><h3>Gavin Cheng</h3><div class="links"><a class="chip"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.75" y="1.75" width="12.5" height="12.5" rx="3.5"/><circle cx="8" cy="8" r="3"/><circle cx="11.9" cy="4.1" r=".6" fill="currentColor" stroke="none"/></svg>Instagram</a><a class="chip"><svg viewBox="0 0 16 16" fill="currentColor"><rect x="1.5" y="5.5" width="2.6" height="9"/><circle cx="2.8" cy="2.8" r="1.5"/><path d="M6.2 5.5h2.5v1.3c.4-.8 1.4-1.5 2.8-1.5 2.4 0 3 1.5 3 3.6v5.6h-2.6V9.6c0-1.1-.2-2-1.4-2-1.3 0-1.7.9-1.7 2.1v4.8H6.2z"/></svg>LinkedIn</a></div></article></div></section>
+</main>
+<section class="brands"><h2>300M views generated</h2><ul>
+<li><img src="../assets/brand-turbo.svg"></li><li><img class="b-unstuck" src="../assets/brand-unstuck.svg"></li><li><img class="b-phantom" src="../assets/brand-phantom.svg"></li><li><img src="../assets/brand-playad.svg"></li><li><img class="b-ditto" src="../assets/brand-ditto.png"></li></ul></section>
+<footer class="foot">© 2026 Campfire</footer>
+<script src="mock.js"></script></body></html>
