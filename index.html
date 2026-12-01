@@ -68,25 +68,26 @@ main{position:relative;z-index:1}
 @media (hover:hover) and (pointer:fine){ .btn:hover{background:var(--log)} }
 
 /* ---------- top: the logo, what we do, one action ---------- */
-/* Two regions share the leftover height equally: the logo's (top of the page down to the button) and the team's
-   (button down to the brands). Each centres its content, so all four gaps come out the same:
-   top→logo = logo→button = button→photos = links→"300M". Sizes follow the screen height so it all fits. */
+/* Two regions share the leftover height: the logo's (top of the page down to the button) gets two parts, the team's
+   (button down to the brands) one. Each centres its content, so top→logo = logo→button and button→founders =
+   founders→"300M", and the logo and button stay the centrepiece of the screen. Sizes follow the screen height so it all fits. */
 main{flex:1;display:flex;flex-direction:column}
-.hero{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;text-align:center}
+.hero{flex:2 1 auto;display:flex;flex-direction:column;align-items:center;text-align:center}
 .hero h1{flex:1 1 auto;display:grid;place-items:center;margin:0;width:100%}
 .hero h1 img{width:clamp(280px,min(86vw,134vh - 200px),1240px);height:auto}
 .hero .btn{font-size:clamp(1.25rem,1.1rem + .5vw,1.5rem);padding:.7em 1.4em;border-radius:14px}
 
 /* ---------- team ---------- */
 .team{flex:1 1 auto;display:grid;align-content:center}
-/* photo width follows the screen height so the page always fits on one screen */
-.founders{--ph:clamp(110px,24vh - 40px,260px);display:grid;grid-template-columns:repeat(2,var(--ph));justify-content:center;gap:clamp(40px,8vw,120px)}
-.founder{display:grid;justify-items:center;gap:14px;text-align:center;min-width:0}
-.founder .photo{width:100%;aspect-ratio:4/5;max-width:100%;border-radius:16px;overflow:hidden;background:rgba(23,17,12,.06);box-shadow:var(--shadow)}
-.founder .photo img{width:100%;height:100%;object-fit:cover}
-.founder .meta{display:grid;justify-items:center;gap:10px;min-width:0}
+/* each founder: a round photo framing head and shoulders, with the name and links to its right.
+   The circle's size follows the screen height so the page always fits on one screen. */
+.founders{--ph:clamp(96px,17vh - 4px,190px);display:flex;justify-content:center;gap:clamp(48px,7vw,112px)}
+.founder{display:grid;grid-template-columns:var(--ph) auto;align-items:center;column-gap:clamp(16px,1.6vw,24px);min-width:0}
+.founder .photo{width:var(--ph);aspect-ratio:1;border-radius:50%;overflow:hidden;background:rgba(23,17,12,.06);box-shadow:var(--shadow)}
+.founder .photo img{width:100%;height:100%;object-fit:cover;object-position:var(--focus,50% 50%);transform:scale(var(--zoom,1));transform-origin:var(--focus,50% 50%)}
+.founder .meta{display:grid;justify-items:start;gap:10px;min-width:0;text-align:left}
 .founder h3{font-size:clamp(1.35rem,2.2vw,1.85rem);white-space:nowrap}
-.links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:max-content;max-width:calc(var(--ph) + 140px)}
+.links{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px;width:max-content}
 .chip{position:relative;display:inline-flex;align-items:center;gap:8px;font:500 .875rem/1.4 var(--body);text-decoration:none;color:var(--ink);padding:6px 12px;border-radius:8px;border:1px solid var(--line);
   transition:border-color var(--dur-press) ease,background-color var(--dur-press) ease,scale var(--dur-press) var(--ease-out)}
 .chip svg{width:14px;height:14px}
@@ -176,9 +177,9 @@ textarea.input{min-height:112px;resize:vertical}
 
 @media (max-width:860px){
   .brands ul{--bh:20px;gap:12px 24px;max-width:22rem}
-  .founders{--ph:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:520px;margin-inline:auto}
-  .founder{gap:10px}
-  .links{width:auto;max-width:100%}
+  /* phones: the two founders stack, each still a circle with the name to its right */
+  .founders{--ph:clamp(84px,24vw,112px);flex-direction:column;align-items:center;gap:20px}
+  .founder{grid-template-columns:var(--ph) 11.5rem}
   .founder h3{font-size:clamp(1.2rem,5vw,1.6rem)}
   .hero h1 img{width:min(92vw,520px)}
 }
@@ -208,7 +209,7 @@ textarea.input{min-height:112px;resize:vertical}
     <div class="wrap">
       <div class="founders">
         <article class="founder">
-          <div class="photo"><img src="assets/toby.jpg" alt="Toby Leng" width="960" height="1200"></div>
+          <div class="photo" style="--focus:50% 58%;--zoom:1.12"><img src="assets/toby.jpg" alt="Toby Leng" width="960" height="1200"></div>
           <div class="meta">
             <h3>Toby Leng</h3>
             <div class="links">
@@ -218,7 +219,7 @@ textarea.input{min-height:112px;resize:vertical}
           </div>
         </article>
         <article class="founder">
-          <div class="photo"><img src="assets/gavin.jpg" alt="Gavin Cheng" width="960" height="1200"></div>
+          <div class="photo" style="--focus:48% 66%;--zoom:1.12"><img src="assets/gavin.jpg" alt="Gavin Cheng" width="960" height="1200"></div>
           <div class="meta">
             <h3>Gavin Cheng</h3>
             <div class="links">
