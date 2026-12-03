@@ -17,6 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Instrument+Sans:wght@400;500;600&display=swap">
+<!-- Umami Cloud analytics: visits, referrers and UTM tags. Counts only on joincampfire.co, so local previews stay out of the numbers. -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ca8744e8-fd66-4d18-87d6-88bd0a084274" data-domains="joincampfire.co"></script>
 <style>
 /* Layout: one screen. The logo, the one action, the two founders and the brands, on cream that warms to a light orange at the bottom. */
 :root{
@@ -216,7 +218,7 @@ textarea.input{min-height:76px;resize:vertical}
 <canvas class="sparks" aria-hidden="true"></canvas>
 <main>
   <h1 class="logo"><img src="assets/campfire-logo@3x.webp" alt="Campfire" width="2658" height="693"></h1>
-  <div class="cta"><a class="btn" href="#work-with-us" data-open-form aria-haspopup="dialog">Work with Us <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
+  <div class="cta"><a class="btn" href="#work-with-us" data-open-form aria-haspopup="dialog" data-umami-event="work-with-us-click">Work with Us <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
   <div class="lower">
     <section class="team" id="team" aria-label="Our team">
       <div class="wrap">
@@ -226,8 +228,8 @@ textarea.input{min-height:76px;resize:vertical}
             <div class="meta">
               <h3>Toby Leng</h3>
               <div class="links">
-                <a class="chip" href="https://www.instagram.com/toby.lengg/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.75" y="1.75" width="12.5" height="12.5" rx="3.5"/><circle cx="8" cy="8" r="3"/><circle cx="11.9" cy="4.1" r=".6" fill="currentColor" stroke="none"/></svg>Instagram</a>
-                <a class="chip" href="https://www.linkedin.com/in/tobyleng/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1.5" y="5.5" width="2.6" height="9"/><circle cx="2.8" cy="2.8" r="1.5"/><path d="M6.2 5.5h2.5v1.3c.4-.8 1.4-1.5 2.8-1.5 2.4 0 3 1.5 3 3.6v5.6h-2.6V9.6c0-1.1-.2-2-1.4-2-1.3 0-1.7.9-1.7 2.1v4.8H6.2z"/></svg>LinkedIn</a>
+                <a class="chip" href="https://www.instagram.com/toby.lengg/" target="_blank" rel="noopener" data-umami-event="founder-social-click" data-umami-event-founder="toby" data-umami-event-network="instagram"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.75" y="1.75" width="12.5" height="12.5" rx="3.5"/><circle cx="8" cy="8" r="3"/><circle cx="11.9" cy="4.1" r=".6" fill="currentColor" stroke="none"/></svg>Instagram</a>
+                <a class="chip" href="https://www.linkedin.com/in/tobyleng/" target="_blank" rel="noopener" data-umami-event="founder-social-click" data-umami-event-founder="toby" data-umami-event-network="linkedin"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1.5" y="5.5" width="2.6" height="9"/><circle cx="2.8" cy="2.8" r="1.5"/><path d="M6.2 5.5h2.5v1.3c.4-.8 1.4-1.5 2.8-1.5 2.4 0 3 1.5 3 3.6v5.6h-2.6V9.6c0-1.1-.2-2-1.4-2-1.3 0-1.7.9-1.7 2.1v4.8H6.2z"/></svg>LinkedIn</a>
               </div>
             </div>
           </article>
@@ -236,8 +238,8 @@ textarea.input{min-height:76px;resize:vertical}
             <div class="meta">
               <h3>Gavin Cheng</h3>
               <div class="links">
-                <a class="chip" href="https://www.instagram.com/gavinchengg/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.75" y="1.75" width="12.5" height="12.5" rx="3.5"/><circle cx="8" cy="8" r="3"/><circle cx="11.9" cy="4.1" r=".6" fill="currentColor" stroke="none"/></svg>Instagram</a>
-                <a class="chip" href="https://www.linkedin.com/in/gavinchengg/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1.5" y="5.5" width="2.6" height="9"/><circle cx="2.8" cy="2.8" r="1.5"/><path d="M6.2 5.5h2.5v1.3c.4-.8 1.4-1.5 2.8-1.5 2.4 0 3 1.5 3 3.6v5.6h-2.6V9.6c0-1.1-.2-2-1.4-2-1.3 0-1.7.9-1.7 2.1v4.8H6.2z"/></svg>LinkedIn</a>
+                <a class="chip" href="https://www.instagram.com/gavinchengg/" target="_blank" rel="noopener" data-umami-event="founder-social-click" data-umami-event-founder="gavin" data-umami-event-network="instagram"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.75" y="1.75" width="12.5" height="12.5" rx="3.5"/><circle cx="8" cy="8" r="3"/><circle cx="11.9" cy="4.1" r=".6" fill="currentColor" stroke="none"/></svg>Instagram</a>
+                <a class="chip" href="https://www.linkedin.com/in/gavinchengg/" target="_blank" rel="noopener" data-umami-event="founder-social-click" data-umami-event-founder="gavin" data-umami-event-network="linkedin"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1.5" y="5.5" width="2.6" height="9"/><circle cx="2.8" cy="2.8" r="1.5"/><path d="M6.2 5.5h2.5v1.3c.4-.8 1.4-1.5 2.8-1.5 2.4 0 3 1.5 3 3.6v5.6h-2.6V9.6c0-1.1-.2-2-1.4-2-1.3 0-1.7.9-1.7 2.1v4.8H6.2z"/></svg>LinkedIn</a>
               </div>
             </div>
           </article>
@@ -643,6 +645,8 @@ textarea.input{min-height:76px;resize:vertical}
     if (shownAt) await new Promise(r => setTimeout(r, Math.max(0, 500 - (performance.now() - shownAt))));
     submitBtn.disabled = false; submitBtn.textContent = 'Send inquiry';
     if (!ok) { document.getElementById('e-submit').textContent = "That didn't send. Check your connection and try again; everything you typed is still here."; return; }
+    // Umami: count the finished inquiry (budget only, nothing personal); skipped if the tracker is blocked or not loaded
+    try { window.umami && umami.track('inquiry-sent', { budget: data.budget }); } catch (err) {}
     form.reset(); touched.clear(); syncCustom(); placePills();
     form.hidden = true; done.hidden = false;
     done.querySelector('h2').focus();
