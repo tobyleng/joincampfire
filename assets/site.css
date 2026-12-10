@@ -101,8 +101,6 @@ p{margin:0;text-wrap:pretty}
 .legal a{color:var(--log)}
 .legal strong{color:var(--ink);font-weight:600}
 
-/* a value Toby still has to supply before this goes live */
-.fill{display:inline-block;padding:2px 8px;border:1.5px dashed var(--log);border-radius:6px;color:var(--log);font-weight:600;background:rgba(232,99,43,.06)}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
