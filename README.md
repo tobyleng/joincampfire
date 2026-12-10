@@ -13,8 +13,9 @@ To preview locally: `sh build.sh && python3 -m http.server 4317 --directory dist
 
 ## Branches
 
-- `apple-review`: the full company site (services, work, process, team, company details for Cracked Marketing LLC,
-  privacy and terms), built for Apple Developer Program enrollment review.
-- `one-screen-live`: the one-screen site that was live before (logo, Work with Us, founders, brands).
-  To go back to it after Apple approves: `git checkout main && git checkout one-screen-live -- index.html && ./deploy.sh`
-  (the legal pages can stay; link them from the footer).
+- `main`: what's live. The one-screen home page (logo, Work with Us, founders, brands), plus `/privacy/` and `/terms/`,
+  which stay up so apps published under Cracked Marketing LLC have a privacy policy URL.
+- `apple-review`: the full company site (services, work, process, team, Cracked Marketing LLC company record) that was
+  live from 2026-12-10 until Apple approved the developer enrollment. To bring it back:
+  `git checkout apple-review -- index.html && ./deploy.sh`
+- `one-screen-live`: the one-screen site as it was before the Apple review.
