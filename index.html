@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Campfire</title>
+<meta name="description" content="Campfire: social media marketing at scale.">
+<link rel="canonical" href="https://joincampfire.co/">
+<meta name="theme-color" content="#FDF8EC">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Campfire">
+<meta property="og:url" content="https://joincampfire.co/">
+<meta property="og:title" content="Campfire">
+<meta property="og:description" content="Social media marketing at scale.">
+<meta property="og:image" content="https://joincampfire.co/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://joincampfire.co/assets/og-image.jpg">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Instrument+Sans:wght@400;500;600&display=swap">
+<!-- Umami Cloud analytics: visits, referrers and UTM tags. Counts only on joincampfire.co, so local previews stay out of the numbers. -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ca8744e8-fd66-4d18-87d6-88bd0a084274" data-domains="joincampfire.co"></script>
+<style>
+/* Layout: one screen. The logo, the one action, the two founders and the brands, on cream that warms to a light orange at the bottom. */
+:root{
+  color-scheme: light;
+  --cream:#FDF8EC;        /* logo ground */
+  --ink:#17110C;          /* warm black */
+  --ember:#E8632B;        /* logo orange */
+  --log:#B8361A;          /* deep wood red */
+  --ash:#6F6155;          /* muted text on cream */
+  --line:rgba(23,17,12,.13);
+  --shadow:0 0 0 1px rgba(23,17,12,.08),0 2px 4px rgba(23,17,12,.08),0 12px 28px -6px rgba(23,17,12,.16);
+
+  /* motion: one set of named durations and curves, used everywhere */
+  --dur-press:150ms;      /* press, hover, colour */
+  --ease-out:cubic-bezier(.32,.72,0,1);
+
+  --display:"Outfit", "Futura", "Avenir Next", system-ui, sans-serif;
+  --body:"Instrument Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
+
+  --gutter:40px;
+  --wrap:1180px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--cream)}
+body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--cream) 0%,var(--cream) 18%,#FBEBD5 50%,#F7DBBB 78%,#F2C9A0 100%);color:var(--ink);font:400 1rem/1.5 var(--body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ember);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gutter)}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.035em;line-height:.98;margin:0;text-wrap:balance}
+p{margin:0}
+
+/* ---------- smoke from a fire just below the page ---------- */
+/* Drawn live on a canvas: columns of smoke leave the bottom edge, curl, merge and thin out as they climb, with the fire's
+   glow along the bottom. It sits behind everything and fades in once the first frame is ready. */
+.smoke{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.4s ease}
+.smoke.is-on{opacity:1}
+main{position:relative;z-index:1}
+
+/* ---------- sparks off the logo ---------- */
+.sparks{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+
+/* ---------- buttons: press scales to .97, colour eases; hover only where a real pointer hovers ---------- */
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 1.25rem/1.4 var(--body);text-decoration:none;padding:.6em 1.2em;border-radius:12px;border:1px solid transparent;background:var(--ink);color:var(--cream);white-space:nowrap;
+  transition:background-color var(--dur-press) ease,color var(--dur-press) ease,scale var(--dur-press) var(--ease-out)}
+.btn svg{width:.9em;height:.9em}
+.btn:active:not(:disabled){scale:.97}
+@media (hover:hover) and (pointer:fine){ .btn:hover{background:var(--log)} }
+
+/* ---------- layout: three rows, the button in the middle one ---------- */
+/* The top and bottom rows split the height equally, so Work with Us sits at the exact centre of the screen.
+   The logo sits at the foot of the top row, just above the button. The bottom row holds the founders (centred
+   between the button and "300M"), the brands and the footer. If a short screen can't fit the bottom row in half
+   the height, it takes what it needs and the button rides up a little rather than anything overlapping. */
+/* a fixed screen height (not a minimum) so the two 1fr rows really are halves of the screen, and a too-tall bottom row borrows from the top one */
+main{flex:1 0 auto;height:100svh;display:grid;grid-template-rows:1fr auto 1fr;justify-items:center}
+.logo{display:grid;align-items:end;justify-items:center;width:100%;margin:0;padding:clamp(16px,3vh,32px) 0 clamp(14px,2.6vh,28px)}
+.logo img{width:clamp(280px,min(86vw,134vh - 200px),1240px);height:auto}
+.cta .btn{font-size:clamp(1.0625rem,.9rem + .3vw,1.1875rem);padding:.7em 1.35em;border-radius:12px}
+/* the button sits a nudge below the exact centre: the margins move it down without resizing any row, so the logo stays put,
+   and the bottom row gives up the same nudge so the founders stay evenly spaced between the button and "300M" */
+:root{--nudge:clamp(12px,2.6vh,30px)}
+.cta{margin-top:var(--nudge);margin-bottom:calc(var(--nudge) * -1)}
+.lower{display:flex;flex-direction:column;width:100%;padding-top:var(--nudge)}
+
+/* ---------- team ---------- */
+.team{flex:1 1 auto;display:grid;align-content:center;padding-block:clamp(16px,3vh,32px)}
+/* each founder: a round photo framing head and shoulders, with the name and links to its right.
+   The circle's size follows the screen height so the page always fits on one screen. */
+.founders{--ph:clamp(104px,19vh - 4px,210px);display:flex;flex-wrap:wrap;justify-content:center;gap:24px clamp(48px,7vw,112px)}
+.founder{display:grid;grid-template-columns:var(--ph) auto;align-items:center;column-gap:clamp(16px,1.8vw,28px);min-width:0}
+.founder .photo{width:var(--ph);aspect-ratio:1;border-radius:50%;overflow:hidden;background:rgba(23,17,12,.06);box-shadow:var(--shadow)}
+.founder .photo img{width:100%;height:100%;object-fit:cover;object-position:var(--focus,50% 50%);transform:scale(var(--zoom,1));transform-origin:var(--focus,50% 50%)}
+.founder .meta{display:grid;justify-items:start;gap:12px;min-width:0;text-align:left}
+.founder h3{font-size:clamp(1.5rem,2.4vw,2.05rem);white-space:nowrap}
+.links{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px;width:max-content}
+.chip{position:relative;display:inline-flex;align-items:center;gap:8px;font:500 .9375rem/1.4 var(--body);text-decoration:none;color:var(--ink);padding:7px 13px;border-radius:9px;border:1px solid var(--line);
+  transition:border-color var(--dur-press) ease,background-color var(--dur-press) ease,scale var(--dur-press) var(--ease-out)}
+.chip svg{width:15px;height:15px}
+.chip:active{scale:.97}
+@media (hover:hover) and (pointer:fine){ .chip:hover{border-color:var(--ink);background:rgba(23,17,12,.05)} }
+/* touch: the chips are 37px tall, so grow what a finger can hit to 44px without changing how they look */
+@media (pointer:coarse){ .chip::before{content:"";position:absolute;inset:50% auto auto 50%;width:max(100%,44px);height:max(100%,44px);translate:-50% -50%} }
+
+
+/* ---------- brands: each company's own wordmark, recoloured to the logo orange, standing still ---------- */
+.brands{position:relative;z-index:1;display:grid;justify-items:center;text-align:center;padding-block:0 4px}
+.brands .wrap{display:grid;justify-items:center;gap:clamp(10px,1.6vh,14px)}
+.brands h2{font:600 clamp(1.0625rem,1.8vw,1.3rem)/1.3 var(--display);letter-spacing:-.01em;color:var(--ink)}
+.brands ul{--bh:clamp(22px,3vh,30px);list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 44px;max-width:60rem}
+/* the wordmarks are filled with a darker shade of the logo orange so they read on the warm bottom of the page */
+.brands li{display:flex;align-items:center}
+.brands li img{display:block;height:var(--bh);width:auto}
+/* Ditto's file is cropped tight to its letters, the others carry an icon or padding, so it runs smaller to match */
+.brands li img.b-ditto{height:calc(var(--bh) * .74)}
+.brands li img.b-unstuck{height:calc(var(--bh) * 1.12)}
+.brands li img.b-phantom{height:calc(var(--bh) * .94)}
+.foot{position:relative;z-index:1;padding-block:10px 16px;text-align:center;font:400 .875rem/1.4 var(--body);color:var(--ash)}
+
+/* ---------- work with us: an in-page form in a modal ---------- */
+/* modal and its overlay share one duration and one curve; the exit is shorter than the entrance */
+/* the panel is an off-white a step brighter than the page cream, so it reads as a sheet lifted off the page; text is the warm black */
+:root{--panel:#FFFEFB;--on-panel:var(--ink);--on-panel-2:var(--ash);--field:rgba(23,17,12,.05);--field-focus:#fff;--bad:#B1361F}
+:root{--dur-modal-in:260ms;--dur-modal-out:190ms;--dur-move:220ms;--ease-in-out:cubic-bezier(.77,0,.175,1)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+dialog.form-dialog{padding:0;border:0;margin:0;max-width:none;max-height:none;width:100%;height:100%;background:transparent;overflow:hidden}
+dialog.form-dialog::backdrop{background:transparent}
+.form-scrim{position:fixed;inset:0;background:rgba(23,17,12,.42);opacity:0;transition:opacity var(--dur-modal-in) var(--ease-out)}
+.form-scroll{position:fixed;inset:0;overflow-y:auto;display:grid;place-items:center;padding:clamp(10px,2.2vh,32px) 20px;overscroll-behavior:contain}
+.form-panel{position:relative;width:min(100%,560px);background:var(--panel);color:var(--on-panel);border-radius:20px;padding:clamp(20px,3.4vh,28px) 32px clamp(22px,3.6vh,30px);box-shadow:0 0 0 1px rgba(23,17,12,.06),0 2px 4px rgba(23,17,12,.06),0 24px 56px -12px rgba(23,17,12,.3);
+  opacity:0;transform:scale(.97);transition:opacity var(--dur-modal-in) var(--ease-out),transform var(--dur-modal-in) var(--ease-out)}
+.form-dialog.is-open .form-scrim{opacity:1}
+.form-dialog.is-open .form-panel{opacity:1;transform:none}
+.form-dialog.is-closing .form-scrim{opacity:0;transition-duration:var(--dur-modal-out)}
+.form-dialog.is-closing .form-panel{opacity:0;transform:scale(.97);transition-duration:var(--dur-modal-out)}
+.form-close{position:absolute;top:16px;right:16px;width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:10px;background:transparent;color:var(--on-panel-2);cursor:pointer;
+  transition:background-color var(--dur-press) ease,color var(--dur-press) ease,scale var(--dur-press) var(--ease-out)}
+.form-close svg{width:18px;height:18px}
+.form-close:active{scale:.97}
+@media (hover:hover) and (pointer:fine){ .form-close:hover{background:rgba(23,17,12,.06);color:var(--on-panel)} }
+/* sized so the whole form, Custom budget box included, fits on a laptop screen without scrolling */
+.form-panel h2{font-size:clamp(1.5rem,3vw,1.75rem);line-height:1.1;letter-spacing:-.03em;margin-bottom:clamp(12px,2.2vh,18px);padding-right:40px}
+.form-grid{display:grid;gap:clamp(10px,1.8vh,14px)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:grid;gap:6px;min-width:0}
+.field>label,.field>.field-label{font:500 .875rem/1.4 var(--body);color:var(--on-panel)}
+.field .opt{color:var(--on-panel-2);font-weight:400}
+.input{width:100%;font:400 .9375rem/1.4 var(--body);color:var(--on-panel);background:var(--field);border:1px solid transparent;border-radius:10px;padding:9px 14px;outline:none;
+  transition:border-color var(--dur-press) ease,background-color var(--dur-press) ease}
+.input::placeholder{color:#9A8D80}
+.input:focus{border-color:rgba(23,17,12,.35);background:var(--field-focus)}
+.input[aria-invalid="true"]{border-color:var(--bad);background:#FFF6F3}
+textarea.input{min-height:76px;resize:vertical}
+.err{font:400 .8125rem/1.4 var(--body);color:var(--bad)}
+.err:empty{display:none}
+/* segmented controls: the selected pill slides between options (it moves on screen, so ease-in-out) */
+.seg{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:3px;border-radius:10px;background:var(--field)}
+.seg-pill{position:absolute;top:3px;bottom:3px;left:3px;border-radius:7px;background:#fff;box-shadow:0 0 0 1px rgba(23,17,12,.06),0 1px 2px rgba(23,17,12,.08),0 4px 10px -4px rgba(23,17,12,.14);opacity:0;
+  transition:transform var(--dur-move) var(--ease-in-out),width var(--dur-move) var(--ease-in-out),opacity var(--dur-press) ease}
+.seg.has-value .seg-pill{opacity:1}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{position:relative;z-index:1;display:grid;place-items:center;min-height:36px;padding:6px 12px;border-radius:7px;font:500 .875rem/1.4 var(--body);color:var(--on-panel-2);cursor:pointer;-webkit-user-select:none;user-select:none;transition:color var(--dur-press) ease}
+.seg input:checked+label{color:var(--ink);font-weight:600}
+.seg input:focus-visible+label{outline:2px solid var(--ember);outline-offset:-2px}
+.seg[aria-invalid="true"]{box-shadow:inset 0 0 0 1px var(--bad)}
+/* Custom budget: picking "Custom" opens a box for their own figure, easing in just under the options */
+.custom-budget{animation:cb-in 180ms var(--ease-out)}
+@keyframes cb-in{from{opacity:0;transform:translateY(-4px)}}
+.form-submit{width:100%;justify-content:center;margin-top:4px;font-size:1rem;padding-block:.65em}
+/* on touch screens the budget and contact options stay a comfortable 44px to tap */
+@media (pointer:coarse){ .seg label{min-height:44px} }
+.form-submit[disabled]{opacity:.7;cursor:default}
+.form-note{font:400 .8125rem/1.4 var(--body);color:var(--bad);text-align:center}
+.form-done{display:grid;gap:12px;text-align:left;padding-block:8px 4px}
+.form-done h2{margin-bottom:0}
+.form-done p{color:var(--on-panel-2);font-size:1.0625rem;max-width:36ch}
+.form-done .btn{justify-self:start;margin-top:12px;font-size:1rem}
+@media (max-width:560px){
+  .form-scroll{padding:10px 12px;place-items:end center}
+  .form-panel{padding:clamp(18px,3vh,28px) 20px clamp(18px,3vh,24px);border-radius:18px}
+  .form-row{grid-template-columns:1fr}
+  .form-close{top:12px;right:12px}
+  /* five budget options on a phone: tighter padding so "Custom" fits its column */
+  .seg label{padding:8px 4px;font-size:.875rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .custom-budget{animation:none}
+  .form-panel,.form-dialog.is-closing .form-panel{transform:none}
+  .seg-pill{transition:opacity var(--dur-press) ease}
+}
+
+@media (max-width:860px){
+  .brands ul{--bh:22px;gap:12px 24px;max-width:23rem}
+  /* phones: the two founders stack, each still a circle with the name to its right */
+  .founders{--ph:clamp(92px,26vw,120px);flex-direction:column;align-items:center;gap:20px}
+  .founder{grid-template-columns:var(--ph) 12.5rem}
+  .founder h3{font-size:clamp(1.3rem,5.4vw,1.7rem)}
+  .logo img{width:min(92vw,520px)}
+}
+@media (max-width:760px){
+  :root{--gutter:20px}
+}
+@media (max-width:480px){
+  .chip{padding:7px 10px;gap:6px;font-size:.875rem}
+  .links{gap:6px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .btn,.chip{transition:background-color var(--dur-press) ease,color var(--dur-press) ease,border-color var(--dur-press) ease}
+  .btn:active:not(:disabled),.chip:active,.form-close:active{scale:none}
+}
+</style>
+
+<canvas class="smoke" aria-hidden="true"></canvas>
+<canvas class="sparks" aria-hidden="true"></canvas>
+<main>
+  <h1 class="logo"><img src="assets/campfire-logo@3x.webp" alt="Campfire" width="2658" height="693"></h1>
+  <div class="cta"><a class="btn" href="#work-with-us" data-open-form aria-haspopup="dialog" data-umami-event="work-with-us-click">Work with Us <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
+  <div class="lower">
+    <section class="team" id="team" aria-label="Our team">
+      <div class="wrap">
+        <div class="founders">
+          <article class="founder">
+            <div class="photo" style="--focus:50% 45%;--zoom:1.25"><img src="assets/toby.jpg" alt="Toby Leng" width="960" height="1280"></div>
+            <div class="meta">
+              <h3>Toby Leng</h3>
+              <div class="links">
+                <a class="chip" href="https://www.instagram.com/toby.lengg/" target="_blank" rel="noopener" data-umami-event="founder-social-click" data-umami-event-founder="toby" data-umami-event-network="instagram"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.75" y="1.75" width="12.5" height="12.5" rx="3.5"/><circle cx="8" cy="8" r="3"/><circle cx="11.9" cy="4.1" r=".6" fill="currentColor" stroke="none"/></svg>Instagram</a>
+                <a class="chip" href="https://www.linkedin.com/in/tobyleng/" target="_blank" rel="noopener" data-umami-event="founder-social-click" data-umami-event-founder="toby" data-umami-event-network="linkedin"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1.5" y="5.5" width="2.6" height="9"/><circle cx="2.8" cy="2.8" r="1.5"/><path d="M6.2 5.5h2.5v1.3c.4-.8 1.4-1.5 2.8-1.5 2.4 0 3 1.5 3 3.6v5.6h-2.6V9.6c0-1.1-.2-2-1.4-2-1.3 0-1.7.9-1.7 2.1v4.8H6.2z"/></svg>LinkedIn</a>
+              </div>
+            </div>
+          </article>
+          <article class="founder">
+            <div class="photo" style="--focus:48% 66%;--zoom:1.12"><img src="assets/gavin.jpg" alt="Gavin Cheng" width="960" height="1200"></div>
+            <div class="meta">
+              <h3>Gavin Cheng</h3>
+              <div class="links">
+                <a class="chip" href="https://www.instagram.com/gavinchengg/" target="_blank" rel="noopener" data-umami-event="founder-social-click" data-umami-event-founder="gavin" data-umami-event-network="instagram"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.75" y="1.75" width="12.5" height="12.5" rx="3.5"/><circle cx="8" cy="8" r="3"/><circle cx="11.9" cy="4.1" r=".6" fill="currentColor" stroke="none"/></svg>Instagram</a>
+                <a class="chip" href="https://www.linkedin.com/in/gavinchengg/" target="_blank" rel="noopener" data-umami-event="founder-social-click" data-umami-event-founder="gavin" data-umami-event-network="linkedin"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1.5" y="5.5" width="2.6" height="9"/><circle cx="2.8" cy="2.8" r="1.5"/><path d="M6.2 5.5h2.5v1.3c.4-.8 1.4-1.5 2.8-1.5 2.4 0 3 1.5 3 3.6v5.6h-2.6V9.6c0-1.1-.2-2-1.4-2-1.3 0-1.7.9-1.7 2.1v4.8H6.2z"/></svg>LinkedIn</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="brands" aria-labelledby="brands-title">
+      <div class="wrap">
+        <h2 id="brands-title">300M views generated</h2>
+        <ul aria-label="Brands we've worked with">
+          <li><img src="assets/brand-turbo.svg" alt="Turbo AI" width="114" height="22"></li>
+          <li><img class="b-unstuck" src="assets/brand-unstuck.svg" alt="Unstuck AI" width="117" height="34"></li>
+          <li><img class="b-phantom" src="assets/brand-phantom.svg" alt="Phantom" width="152" height="30"></li>
+          <li><img src="assets/brand-playad.svg" alt="Playad" width="92" height="25"></li>
+          <li><img class="b-ditto" src="assets/brand-ditto.png" alt="Ditto" width="494" height="168"></li>
+        </ul>
+      </div>
+    </section>
+    <footer class="foot">© 2026 Campfire</footer>
+  </div>
+</main>
+
+<dialog class="form-dialog" id="brand-dialog" aria-labelledby="form-title">
+  <div class="form-scrim" data-close-form></div>
+  <div class="form-scroll" data-close-form>
+    <div class="form-panel">
+      <button class="form-close" type="button" data-close-form aria-label="Close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+
+      <form id="brand-form" novalidate>
+        <h2 id="form-title">Tell us about your brand</h2>
+        <div class="form-grid">
+          <div class="form-row">
+            <div class="field">
+              <label for="f-name">Your name</label>
+              <input class="input" id="f-name" name="name" autocomplete="name" required>
+              <p class="err" id="e-name"></p>
+            </div>
+            <div class="field">
+              <label for="f-company">Your company</label>
+              <input class="input" id="f-company" name="company" autocomplete="organization" required>
+              <p class="err" id="e-company"></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f-website">Your website</label>
+            <input class="input" id="f-website" name="website" inputmode="url" autocomplete="url" placeholder="yourbrand.com" required>
+            <p class="err" id="e-website"></p>
+          </div>
+
+          <div class="field" role="group" aria-labelledby="l-contact">
+            <span class="field-label" id="l-contact">Best way to reach you</span>
+            <div class="seg has-value" data-seg>
+              <span class="seg-pill" aria-hidden="true"></span>
+              <input type="radio" name="via" id="via-email" value="email" checked><label for="via-email">Email</label>
+              <input type="radio" name="via" id="via-phone" value="phone"><label for="via-phone">Phone</label>
+              <input type="radio" name="via" id="via-x" value="x"><label for="via-x">X</label>
+            </div>
+            <label class="sr-only" for="f-contact" id="l-contact-input">Email address</label>
+            <input class="input" id="f-contact" name="contact" type="email" autocomplete="email" placeholder="you@yourbrand.com" required>
+            <p class="err" id="e-contact"></p>
+          </div>
+
+          <div class="field" role="radiogroup" aria-labelledby="l-budget">
+            <span class="field-label" id="l-budget">Monthly budget</span>
+            <div class="seg" data-seg id="seg-budget">
+              <span class="seg-pill" aria-hidden="true"></span>
+              <input type="radio" name="budget" id="b-50" value="$50K"><label for="b-50">$50K</label>
+              <input type="radio" name="budget" id="b-100" value="$100K"><label for="b-100">$100K</label>
+              <input type="radio" name="budget" id="b-500" value="$500K"><label for="b-500">$500K</label>
+              <input type="radio" name="budget" id="b-1m" value="$1M+"><label for="b-1m">$1M+</label>
+              <input type="radio" name="budget" id="b-custom" value="custom" aria-controls="custom-budget"><label for="b-custom">Custom</label>
+            </div>
+            <div class="custom-budget" id="custom-budget" hidden>
+              <label class="sr-only" for="f-budget-custom">Your monthly budget</label>
+              <input class="input" id="f-budget-custom" name="budget_custom" autocomplete="off" maxlength="16" placeholder="Your monthly budget, like $250K">
+            </div>
+            <p class="err" id="e-budget"></p>
+          </div>
+
+          <div class="field">
+            <label for="f-help">How can we help? <span class="opt">· Optional</span></label>
+            <textarea class="input" id="f-help" name="help" rows="3"></textarea>
+          </div>
+
+          <div class="hp" aria-hidden="true"><label>Leave this empty <input name="hp" tabindex="-1" autocomplete="off"></label></div>
+          <button class="btn form-submit" type="submit">Send inquiry</button>
+          <p class="err form-note" id="e-submit" role="alert"></p>
+        </div>
+      </form>
+
+      <div class="form-done" id="form-done" hidden>
+        <h2 tabindex="-1">Thanks, we got it</h2>
+        <p>We'll look over your brand and get back to you at the contact you gave us.</p>
+        <button class="btn" type="button" data-close-form>Done</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---- smoke: a WebGL shader paints smoke rising from a fire under the bottom edge ----
+  // Layered noise is pushed upward over time and warped by itself, which gives the curling, merging look of real smoke.
+  // It renders at half resolution (smoke is soft, so nobody can tell) and stops when the tab is hidden.
+  (() => {
+    const cv = document.querySelector('.smoke');
+    const gl = cv.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false, depth: false });
+    if (!gl) return;
+    const vs = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+    const fs = `
+      #ifdef GL_FRAGMENT_PRECISION_HIGH
+      precision highp float;
+      #else
+      precision mediump float;
+      #endif
+      uniform vec2 uRes; uniform float uT;
+      float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+      float noise(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3. - 2. * f);
+        return mix(mix(hash(i), hash(i + vec2(1., 0.)), u.x), mix(hash(i + vec2(0., 1.)), hash(i + vec2(1., 1.)), u.x), u.y); }
+      float fbm(vec2 p){ float v = 0., a = .5; mat2 m = mat2(1.6, 1.2, -1.2, 1.6);
+        for (int i = 0; i < 5; i++){ v += a * noise(p); p = m * p; a *= .5; } return v; }
+      void main(){
+        float asp = uRes.x / uRes.y;
+        vec2 f = gl_FragCoord.xy / uRes.y;          // x: 0..aspect, y: 0 at the bottom edge .. 1 at the top
+        float y = f.y, t = uT;
+        vec2 p = vec2(f.x * 2.2, y * 2. - t * .16);  // the whole field drifts upward
+        vec2 q = vec2(fbm(p + vec2(0., -t * .05)), fbm(p + vec2(5.2, 1.3)));
+        vec2 r = vec2(fbm(p + 2.2 * q + vec2(1.7, 9.2) - vec2(0., t * .1)), fbm(p + 2.2 * q + vec2(8.3, 2.8) - vec2(0., t * .08)));
+        float n = fbm(p * 1.1 + 1.8 * r);
+        // columns of smoke leaving the fire: narrow and dense at the base, bending with the turbulence and
+        // spreading into loose wisps as they climb, until neighbouring columns merge and fade
+        float cols = 0.;
+        for (int i = 0; i < 5; i++){
+          float fi = float(i);
+          float sx = (fi + .5) / 5. * asp + .05 * sin(t * .08 + fi * 2.3);
+          float bend = (r.x - .5) * .9 * y + .08 * sin(y * 3.2 - t * .45 + fi * 1.9) * y;
+          float w = .03 + .3 * y;
+          float dx = (f.x - sx - bend) / w;
+          cols += exp(-dx * dx) * (.8 + .2 * sin(fi * 3.7 + t * .17));
+        }
+        cols = min(cols, 1.2);
+        float rise = exp(-y * 1.7);
+        float body = .3 + .7 * smoothstep(.3, .75, n);   // solid near the base, wispy higher up
+        body = mix(body, smoothstep(.38, .78, n), smoothstep(0., .5, y));
+        float d = cols * body * rise + .12 * smoothstep(.4, .85, n) * exp(-y * 4.);   // plus a low haze over the fire
+        float a = clamp(d * .7, 0., .55);
+        vec3 smoke = mix(vec3(.46, .40, .35), vec3(.78, .43, .22), exp(-y * 6.) * .8);  // lit orange right above the fire
+        float glow = exp(-y * 14.) * .3;                // the fire itself, just out of sight below the edge
+        vec3 c = smoke * a + vec3(.93, .45, .17) * glow * (1. - a);
+        gl_FragColor = vec4(c, a + glow * (1. - a));
+      }`;
+    const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : null; };
+    const v = sh(gl.VERTEX_SHADER, vs), fr = sh(gl.FRAGMENT_SHADER, fs);
+    if (!v || !fr) return;
+    const prog = gl.createProgram(); gl.attachShader(prog, v); gl.attachShader(prog, fr); gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+    gl.useProgram(prog);
+    const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const uRes = gl.getUniformLocation(prog, 'uRes'), uT = gl.getUniformLocation(prog, 'uT');
+    const SCALE = .5;
+    const size = () => {
+      const w = Math.max(1, Math.round(innerWidth * SCALE)), h = Math.max(1, Math.round(innerHeight * SCALE));
+      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); }
+      gl.uniform2f(uRes, w, h);
+    };
+    const T0 = 30;                                   // start mid-burn so the smoke is already up on load
+    const draw = (ms) => { size(); gl.uniform1f(uT, T0 + ms / 1000); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+    draw(0);
+    requestAnimationFrame(() => cv.classList.add('is-on'));
+    if (reduce) { addEventListener('resize', () => draw(0)); return; }   // reduced motion: one still frame
+    const loop = (ms) => { draw(ms); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  })();
+
+  // ---- sparks: hovering the logo throws sparks off the flame and the tops of the letters ----
+  // Hover only where a real pointer hovers; a tap on a touch screen throws one short burst instead.
+  // Nothing runs while no spark is alive, and reduced motion turns it off.
+  const logo = document.querySelector('.logo img');
+  const cv = document.querySelector('.sparks');
+  const sctx = cv.getContext('2d');
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  let sparks = [], hovering = false, running = false, carry = 0, lastT = 0, cw = 0, ch = 0;
+  const sizeCanvas = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    cw = innerWidth; ch = innerHeight;
+    cv.width = cw * dpr; cv.height = ch * dpr;
+    sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  sizeCanvas(); addEventListener('resize', sizeCanvas);
+  // sparks leave from wherever the pointer is, picking up a little of its movement
+  let mx = 0, my = 0, pvx = 0, pvy = 0;
+  const spawn = (x = mx, y = my) => {
+    const speed = 2.6 + Math.random() * 3.4;
+    const ang = -Math.PI / 2 + (Math.random() - .5) * 1.6;
+    sparks.push({ x: x + (Math.random() - .5) * 6, y: y + (Math.random() - .5) * 6,
+      vx: Math.cos(ang) * speed + pvx * .25, vy: Math.sin(ang) * speed + pvy * .25,
+      life: 0, max: 30 + Math.random() * 44, w: 1.3 + Math.random() * 1.7 });
+  };
+  const COLORS = [[255, 214, 128], [245, 148, 71], [232, 99, 43], [184, 54, 26]];
+  const colorAt = t => { const i = Math.min(COLORS.length - 2, Math.floor(t * (COLORS.length - 1))), f = t * (COLORS.length - 1) - i; return COLORS[i].map((v, k) => Math.round(v + (COLORS[i + 1][k] - v) * f)); };
+  const frame = t => {
+    const dt = lastT ? Math.min(t - lastT, 50) / 16.67 : 1; lastT = t;
+    if (hovering) { carry += dt * .9; while (carry >= 1) { spawn(); carry--; } }   // about 54 sparks a second while hovering
+    pvx *= .8; pvy *= .8;
+    sctx.clearRect(0, 0, cw, ch);
+    sctx.lineCap = 'round';
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const p = sparks[i];
+      p.life += dt;
+      if (p.life >= p.max) { sparks.splice(i, 1); continue; }
+      p.vy += .07 * dt; p.vx *= Math.pow(.985, dt); p.vy *= Math.pow(.985, dt);
+      p.x += p.vx * dt; p.y += p.vy * dt;
+      const k = p.life / p.max, [r, g, b] = colorAt(k), a = Math.pow(1 - k, 1.3);
+      sctx.strokeStyle = `rgba(${r},${g},${b},${a})`;
+      sctx.lineWidth = p.w;
+      sctx.beginPath(); sctx.moveTo(p.x - p.vx * 2.2, p.y - p.vy * 2.2); sctx.lineTo(p.x, p.y); sctx.stroke();
+    }
+    if (sparks.length || hovering) requestAnimationFrame(frame);
+    else { running = false; lastT = 0; sctx.clearRect(0, 0, cw, ch); }
+  };
+  const start = () => { if (!running) { running = true; lastT = 0; requestAnimationFrame(frame); } };
+  const burst = n => { for (let i = 0; i < n; i++) spawn(); start(); };
+  const track = e => { pvx = e.clientX - mx; pvy = e.clientY - my; mx = e.clientX; my = e.clientY; };
+  if (!reduce) {
+    if (finePointer) {
+      logo.addEventListener('pointerenter', e => { mx = e.clientX; my = e.clientY; pvx = pvy = 0; hovering = true; burst(14); });
+      logo.addEventListener('pointermove', track);
+      logo.addEventListener('pointerleave', () => { hovering = false; });
+    } else {
+      logo.addEventListener('pointerdown', e => { mx = e.clientX; my = e.clientY; pvx = pvy = 0; burst(36); });
+    }
+  }
+
+  // ---- work with us form ----
+  // Where submissions go: a Google Apps Script web app (owned by toby@joincampfire.co) that adds a row to the
+  // "Campfire - Work with Us inquiries" sheet. Empty = validate and thank, but send nothing.
+  const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwfI9jNW940gRsH4ySAjfblcs5N6JfYAHi375MAq6yg_IsF4WAyD5uMHoA_xf0yFAYR/exec';
+  const dlg = document.getElementById('brand-dialog');
+  const form = document.getElementById('brand-form');
+  const done = document.getElementById('form-done');
+  const panel = dlg.querySelector('.form-panel');
+  let opener = null;
+
+  const openForm = () => {
+    opener = document.activeElement;
+    form.hidden = false; done.hidden = true;
+    dlg.classList.remove('is-closing');
+    dlg.showModal();
+    // add the open state on the next frame so the entrance transition runs; the timeout covers a tab that isn't painting yet
+    const show = () => { if (!dlg.classList.contains('is-open')) { dlg.classList.add('is-open'); placePills(); } };
+    requestAnimationFrame(show); setTimeout(show, 50);
+    document.getElementById('f-name').focus({ preventScroll: true });
+    if (location.hash !== '#work-with-us') history.replaceState(null, '', '#work-with-us');
+  };
+  const closeForm = () => {
+    if (!dlg.open || dlg.classList.contains('is-closing')) return;
+    dlg.classList.add('is-closing'); dlg.classList.remove('is-open');
+    const finish = () => { dlg.classList.remove('is-closing'); dlg.close(); if (opener) opener.focus({ preventScroll: true }); };
+    if (reduce) finish(); else setTimeout(finish, 190);
+    if (location.hash === '#work-with-us') history.replaceState(null, '', location.pathname + location.search);
+  };
+  document.querySelectorAll('[data-open-form]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openForm(); }));
+  dlg.addEventListener('cancel', e => { e.preventDefault(); closeForm(); });          // Esc
+  dlg.addEventListener('click', e => {
+    const t = e.target;
+    if (t.closest('[data-close-form]') && (!t.closest('.form-panel') || t.closest('button[data-close-form]'))) closeForm();
+  });
+  if (location.hash === '#work-with-us') openForm();
+
+  // segmented controls: slide the white pill under the checked option
+  const segs = [...document.querySelectorAll('[data-seg]')];
+  const placePills = () => segs.forEach(seg => {
+    const pill = seg.querySelector('.seg-pill');
+    const lab = seg.querySelector('input:checked + label');
+    seg.classList.toggle('has-value', !!lab);
+    if (!lab) return;
+    pill.style.width = lab.offsetWidth + 'px';
+    pill.style.transform = `translateX(${lab.offsetLeft - 3}px)`;
+  });
+  segs.forEach(seg => seg.addEventListener('change', placePills));
+  addEventListener('resize', placePills);
+
+  // the contact field follows the chosen channel
+  const contact = document.getElementById('f-contact');
+  const contactLabel = document.getElementById('l-contact-input');
+  const VIA = {
+    email: { type: 'email', ac: 'email', ph: 'you@yourbrand.com', label: 'Email address', mode: 'email' },
+    phone: { type: 'tel', ac: 'tel', ph: '+1 555 123 4567', label: 'Phone number', mode: 'tel' },
+    x:     { type: 'text', ac: 'off', ph: '@yourhandle', label: 'X handle', mode: 'text' }
+  };
+  form.querySelectorAll('input[name="via"]').forEach(r => r.addEventListener('change', () => {
+    const v = VIA[r.value];
+    contact.type = v.type; contact.autocomplete = v.ac; contact.placeholder = v.ph; contact.inputMode = v.mode;
+    contactLabel.textContent = v.label;
+    contact.value = ''; setErr('contact', ''); touched.delete('contact');
+    contact.focus();
+  }));
+
+  // validation: on blur and on submit, never while someone is still typing a field for the first time;
+  // once a field shows an error it re-checks on every keystroke so the error clears the moment it's fixed
+  const touched = new Set();
+  const setErr = (k, msg) => {
+    const el = k === 'budget' ? document.getElementById('seg-budget') : form.elements[k];
+    if (el && el.setAttribute) el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    const box = document.getElementById('e-' + k); if (box) box.textContent = msg;
+    if (k !== 'budget' && el && el.setAttribute) { if (msg) el.setAttribute('aria-describedby', 'e-' + k); else el.removeAttribute('aria-describedby'); }
+    if (k === 'budget') {
+      const bad = !!msg && form.elements.budget.value === 'custom';
+      customBudget.setAttribute('aria-invalid', bad ? 'true' : 'false');
+      if (bad) customBudget.setAttribute('aria-describedby', 'e-budget'); else customBudget.removeAttribute('aria-describedby');
+    }
+  };
+  const clean = v => (v || '').trim();
+  const check = k => {
+    const v = clean(form.elements[k] ? form.elements[k].value : '');
+    if (k === 'name') return v ? '' : 'Add your name';
+    if (k === 'company') return v ? '' : 'Add your company name';
+    if (k === 'website') {
+      if (!v) return 'Add your website';
+      return /^(https?:\/\/)?[^\s.]+\.[^\s]{2,}/i.test(v) ? '' : 'Enter a web address, like yourbrand.com';
+    }
+    if (k === 'contact') {
+      const via = form.elements.via.value;
+      if (!v) return via === 'email' ? 'Add your email' : via === 'phone' ? 'Add your phone number' : 'Add your X handle';
+      if (via === 'email') return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'Enter an email like you@yourbrand.com';
+      if (via === 'phone') return v.replace(/\D/g, '').length >= 7 ? '' : 'Enter a phone number with at least 7 digits';
+      return /^@?[A-Za-z0-9_]{1,15}$/.test(v) ? '' : 'Enter an X handle like @yourbrand';
+    }
+    if (k === 'budget') {
+      if (!form.elements.budget.value) return 'Pick a monthly budget';
+      if (form.elements.budget.value === 'custom' && !/\d/.test(customBudget.value)) return 'Enter your monthly budget, like $250K';
+      return '';
+    }
+    return '';
+  };
+  ['name', 'company', 'website', 'contact'].forEach(k => {
+    const el = form.elements[k];
+    el.addEventListener('blur', () => {
+      // accept messy input, show it back clean
+      el.value = clean(el.value);
+      if (k === 'contact' && form.elements.via.value === 'email') el.value = el.value.toLowerCase();
+      if (k === 'contact' && form.elements.via.value === 'x' && el.value && !el.value.startsWith('@')) el.value = '@' + el.value;
+      if (k === 'website') el.value = el.value.replace(/^https?:\/\//i, '').replace(/\/$/, '');
+      if (el.value) { touched.add(k); setErr(k, check(k)); }
+    });
+    el.addEventListener('input', () => { if (touched.has(k)) setErr(k, check(k)); });
+  });
+  // "Custom" opens a box for their own monthly figure; any other option closes it
+  const customBudget = document.getElementById('f-budget-custom');
+  const customBox = document.getElementById('custom-budget');
+  const syncCustom = () => {
+    const on = form.elements.budget.value === 'custom';
+    customBox.hidden = !on;
+    if (!on) customBudget.value = '';
+    return on;
+  };
+  form.querySelectorAll('input[name="budget"]').forEach(r => r.addEventListener('change', () => {
+    setErr('budget', '');
+    if (syncCustom()) customBudget.focus();
+  }));
+  customBudget.addEventListener('blur', () => {
+    let v = clean(customBudget.value);
+    if (/^\d/.test(v)) v = '$' + v;                 // "250K" reads back as "$250K"
+    customBudget.value = v;
+    if (v) setErr('budget', check('budget'));
+  });
+  customBudget.addEventListener('input', () => { if (touched.has('budget')) setErr('budget', check('budget')); });
+
+  const submitBtn = form.querySelector('.form-submit');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const keys = ['name', 'company', 'website', 'contact', 'budget'];
+    let first = null;
+    keys.forEach(k => { touched.add(k); const m = check(k); setErr(k, m); if (m && !first) first = k; });
+    if (first) {
+      const el = first === 'budget' ? (form.elements.budget.value === 'custom' ? customBudget : form.querySelector('input[name="budget"]')) : form.elements[first];
+      el.focus();
+      return;
+    }
+    // disable at once; show "Sending…" only if it takes longer than 300ms, and then hold it at least 500ms
+    submitBtn.disabled = true;
+    document.getElementById('e-submit').textContent = '';
+    let shownAt = 0;
+    const t = setTimeout(() => { submitBtn.textContent = 'Sending…'; shownAt = performance.now(); }, 300);
+    const data = Object.fromEntries(new FormData(form));
+    if (data.budget === 'custom') data.budget = clean(customBudget.value);   // the sheet gets their own figure
+    delete data.budget_custom;
+    let ok = true;
+    try {
+      if (FORM_ENDPOINT) {
+        // sent as plain text so the browser makes a simple request (Apps Script can't answer a CORS preflight)
+        data.page = location.href;
+        const res = await fetch(FORM_ENDPOINT, { method: 'POST', body: JSON.stringify(data) });
+        ok = res.ok && (await res.json().catch(() => ({}))).ok === true;
+      }
+    } catch (err) { ok = false; }
+    clearTimeout(t);
+    if (shownAt) await new Promise(r => setTimeout(r, Math.max(0, 500 - (performance.now() - shownAt))));
+    submitBtn.disabled = false; submitBtn.textContent = 'Send inquiry';
+    if (!ok) { document.getElementById('e-submit').textContent = "That didn't send. Check your connection and try again; everything you typed is still here."; return; }
+    // Umami: count the finished inquiry (budget only, nothing personal); skipped if the tracker is blocked or not loaded
+    try { window.umami && umami.track('inquiry-sent', { budget: data.budget }); } catch (err) {}
+    form.reset(); touched.clear(); syncCustom(); placePills();
+    form.hidden = true; done.hidden = false;
+    done.querySelector('h2').focus();
+  });
+})();
+</script>
+
+</html>
